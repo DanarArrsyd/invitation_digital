@@ -77,6 +77,9 @@
   --tr-card: #ffffff;
   --tr-brass: #a08552;
   --tr-brass-soft: #d6c493;
+  --tr-canvas: #faf8f1;
+  --tr-surface: #fffdf7;
+  --tr-warm-line: #dedfd2;
 }
 
 :root {
@@ -123,9 +126,9 @@
  * (which never render [data-admin-theme]) keep the defaults.
  */
 :root:has([data-admin-theme]) {
-  --background: var(--tr-paper);
+  --background: var(--tr-canvas);
   --foreground: var(--tr-ink);
-  --card: var(--tr-card);
+  --card: var(--tr-surface);
   --card-foreground: var(--tr-ink);
   --popover: var(--tr-card);
   --popover-foreground: var(--tr-ink);
@@ -137,8 +140,8 @@
   --muted-foreground: var(--tr-muted);
   --accent: var(--tr-mist);
   --accent-foreground: var(--tr-ink);
-  --border: var(--tr-line);
-  --input: #d2d7ce;
+  --border: var(--tr-warm-line);
+  --input: #b7bcaf;
   --ring: var(--tr-sage);
   --radius: 0.75rem;
   --sidebar: var(--tr-forest);
@@ -216,4 +219,11 @@
     flex-shrink: 0;
     vertical-align: -0.125em;
   }
+}
+
+
+.admin-display {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }

@@ -98,7 +98,7 @@ export function SingleOfferLanding({
           </p>
           <div className={styles.heroPrice}>
             <strong>{SINGLE_OFFER_PRICE}</strong>
-            <span>Sekali bayar<br />Fitur standar termasuk</span>
+            <span>Sekali bayar<br />per undangan</span>
           </div>
           <div className={styles.actions}>
             <a className={styles.primaryButton} href="#desain">
