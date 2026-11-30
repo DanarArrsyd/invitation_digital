@@ -71,7 +71,6 @@ export function CobaltRiviera({ invitation, guest }: ThemeComponentProps) {
       <ThemeStyles />
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         label={invitation.type === "wedding" ? "Cobalt Riviera" : "Undangan perayaan"}
         intro={copy.eventName}
         displayName={coupleDisplayName}

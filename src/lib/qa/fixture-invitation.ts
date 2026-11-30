@@ -253,7 +253,7 @@ export function buildQaFixture(
 
   const guest: Guest | null = options.guestName === null
     ? null
-    : { id: "qa-guest", displayName: long ? LONG.guest : options.guestName, token: "", notes: null };
+    : { id: "qa-guest", displayName: long ? LONG.guest : options.guestName, token: "" };
 
   return { invitation, guest };
 }

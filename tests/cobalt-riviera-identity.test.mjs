@@ -292,7 +292,7 @@ test("the cover is a cobalt sea whose two foam-edged waves recede on the first t
     view.document.querySelector("audio").play = async () => { plays += 1; };
     await act(async () => view.document.querySelector(".cr-cover-open").click());
     assert.equal(plays, 1, "music starts in the same tap");
-    assert.deepEqual(calls, [["cobalt", null]]);
+    assert.deepEqual(calls, [["cobalt"]]);
     assert.equal(view.document.getElementById("cr-content").hidden, false);
     assert.equal(view.document.getElementById("cr-cover").hasAttribute("inert"), true, "the cover stops taking taps at once");
   } finally { await view.cleanup(); }

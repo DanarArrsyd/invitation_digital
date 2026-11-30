@@ -187,7 +187,7 @@ for (const width of [320, 1440]) {
       assert.equal(document.getElementById("cr-content").hidden, false);
       assert.equal(document.activeElement, document.getElementById("cr-content"));
       assert.equal(document.querySelector(".cr-gate")?.getAttribute("data-opened"), "true");
-      assert.deepEqual(calls, [["cobalt-shell", "guest-token"]]);
+      assert.deepEqual(calls, [["cobalt-shell"]]);
       assert.equal(attempts, 1);
       assert.ok(document.querySelector('button[aria-label="Putar musik"]'));
       for (const link of document.querySelectorAll(".cr-route-nav a")) {

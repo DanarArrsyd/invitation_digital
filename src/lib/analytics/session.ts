@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-const SESSION_COOKIE = "session_id";
+import { BROWSER_SESSION_COOKIE } from "./request";
 
 /**
  * Reads the anonymous session_id cookie set by proxy.ts. Server Components
@@ -10,5 +10,5 @@ const SESSION_COOKIE = "session_id";
  */
 export async function getSessionId(): Promise<string> {
   const store = await cookies();
-  return store.get(SESSION_COOKIE)?.value ?? crypto.randomUUID();
+  return store.get(BROWSER_SESSION_COOKIE)?.value ?? crypto.randomUUID();
 }

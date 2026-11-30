@@ -1,6 +1,7 @@
 import { TemurayaMark } from "@/components/brand/temuraya-mark";
 import { AppSidebar } from "@/components/admin/app-sidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { isCheckoutEnabled } from "@/lib/marketing/single-offer";
 import { getCurrentAdmin } from "@/server/auth/current-admin";
 
 import { logout } from "../actions";
@@ -12,7 +13,7 @@ export default async function AdminShellLayout({ children }: { children: React.R
 
   return (
     <SidebarProvider data-admin-theme="">
-      <AppSidebar userEmail={admin?.email ?? null} logoutAction={logout} />
+      <AppSidebar userEmail={admin?.email ?? null} logoutAction={logout} showOrders={isCheckoutEnabled()} />
       <SidebarInset>
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/90 px-3 backdrop-blur sm:px-5">
           <SidebarTrigger aria-label="Buka/tutup navigasi" />

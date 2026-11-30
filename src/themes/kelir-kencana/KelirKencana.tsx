@@ -71,7 +71,6 @@ export function KelirKencana({ invitation, guest }: ThemeComponentProps) {
       <ThemeStyles />
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         intro={`Pagelaran ${copy.eventName}`}
         displayName={coupleDisplayName}
         eventDate={eventDate}

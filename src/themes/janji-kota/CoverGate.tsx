@@ -14,11 +14,10 @@ function formatEventDate(value: string | null): string | null {
 }
 
 export function CoverGate({
-  invitationId, guestToken, label, displayName, eventDate, guestDisplayName,
+  invitationId, label, displayName, eventDate, guestDisplayName,
   musicEnabled, musicUrl, navItems, children,
 }: {
   invitationId: string;
-  guestToken: string | null;
   label: string;
   displayName: string;
   eventDate: string | null;
@@ -29,7 +28,7 @@ export function CoverGate({
   children: ReactNode;
 }) {
   const { opened, playing, canPlayMusic, audioRef, contentRef, openInvitation, toggleMusic } =
-    useInvitationCover({ invitationId, guestToken, musicEnabled, musicUrl });
+    useInvitationCover({ invitationId, musicEnabled, musicUrl });
   const dateLabel = formatEventDate(eventDate);
   const names = displayName.split(/\s+&\s+/);
 

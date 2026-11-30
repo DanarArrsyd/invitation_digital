@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,9 +6,13 @@ import { notFound } from "next/navigation";
 import { OrderLink } from "@/components/marketing/order-link";
 import { PackageGrid, ServiceTermsNote } from "@/components/marketing/package-grid";
 import { PhoneMockup } from "@/components/marketing/phone-mockup";
+import { SINGLE_OFFER_FEATURES } from "@/components/marketing/single-offer-landing";
+import styles from "@/components/marketing/storefront.module.css";
 import { mk } from "@/components/marketing/styles";
 import { TemplateCard } from "@/components/marketing/template-card";
 import { EVENT_TYPE_LABELS } from "@/lib/marketing/event-types";
+import { isCheckoutEnabled, isSingleOfferEnabled, SINGLE_OFFER_INQUIRY, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
+import { cn } from "@/lib/utils";
 import { shareMetadata } from "@/lib/marketing/share-metadata";
 import {
   getListedTemplate,
@@ -24,8 +28,9 @@ type Params = { params: Promise<{ themeSlug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const template = await getListedTemplate((await params).themeSlug);
   if (!template) return { title: "Template tidak ditemukan" };
-  const description =
-    template.tagline ?? template.description ?? `Template undangan digital ${template.name} dari Temuraya.`;
+  const description = isSingleOfferEnabled()
+    ? `Coba desain undangan digital ${template.name} dari Temuraya. ${SINGLE_OFFER_PRICE} sekali bayar.`
+    : template.tagline ?? template.description ?? `Template undangan digital ${template.name} dari Temuraya.`;
   return {
     title: `Template ${template.name}`,
     description,
@@ -35,16 +40,97 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TemplateDetailPage({ params }: Params) {
   const { themeSlug } = await params;
+  const singleOffer = isSingleOfferEnabled();
   const [template, templates, offers, settings] = await Promise.all([
     getListedTemplate(themeSlug),
     getListedTemplates(),
-    getPackageOffers(),
+    singleOffer ? [] : getPackageOffers(),
     getSiteSettings(),
   ]);
   if (!template) notFound();
 
   const screenshots = template.screenshotUrls.length > 0 ? template.screenshotUrls : [template.coverUrl];
   const others = templates.filter((item) => item.id !== template.id).slice(0, 3);
+
+  if (singleOffer) {
+    const hasScreenshots = screenshots.some(Boolean);
+    const hasMoreScreenshots = screenshots.length > 1;
+    return (
+      <>
+        <div className={styles.container}>
+          <Link href="/template" className={styles.breadcrumb}>
+            <ChevronLeft size={16} aria-hidden="true" /> Semua desain
+          </Link>
+          <section aria-labelledby="template-name" className={styles.detail}>
+            <div className={styles.detailCopy}>
+              <h1 id="template-name" className={styles.title}>{template.name}</h1>
+              {template.tagline ? <p className={styles.lead}>{template.tagline}</p> : null}
+              {template.eventTypes.length ? (
+                <p className={styles.eventLabels}>{template.eventTypes.map((type) => EVENT_TYPE_LABELS[type]).join(" · ")}</p>
+              ) : null}
+              <p className={styles.detailPrice}>{SINGLE_OFFER_PRICE}<span>sekali bayar</span></p>
+              <div className={styles.actions}>
+                {template.hasDemo ? (
+                  <Link href={`/demo/${template.slug}`} className={styles.primaryButton}>
+                    Coba demo <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                ) : null}
+                {isCheckoutEnabled() ? (
+                  <Link href={`/template/${template.slug}/pesan`} className={template.hasDemo ? styles.secondaryButton : styles.primaryButton}>
+                    Pesan desain ini
+                  </Link>
+                ) : (
+                  <OrderLink
+                    settings={settings}
+                    message={SINGLE_OFFER_INQUIRY}
+                    values={{ template: template.name }}
+                    className={template.hasDemo ? styles.secondaryButton : styles.primaryButton}
+                  >
+                    <MessageCircle size={16} aria-hidden="true" /> Tanya via WhatsApp
+                  </OrderLink>
+                )}
+              </div>
+              {!template.hasDemo ? <p className={styles.eventLabels}>Demo desain ini sedang disiapkan.</p> : null}
+            </div>
+            {hasScreenshots ? (
+              <div>
+                <ul className={styles.galleryRail} tabIndex={hasMoreScreenshots ? 0 : undefined} aria-label="Tampilan undangan">
+                  {screenshots.map((src, index) => (
+                    <li key={src ?? index}>
+                      <PhoneMockup
+                        src={src}
+                        alt={`Tampilan ${index + 1} desain ${template.name}`}
+                        priority={index === 0}
+                        className={styles.galleryPhone}
+                      />
+                    </li>
+                  ))}
+                </ul>
+                {hasMoreScreenshots ? <p className={styles.galleryHint}>Geser untuk melihat tampilan lain.</p> : null}
+              </div>
+            ) : null}
+            {template.description ? <p className={styles.detailDescription}>{template.description}</p> : null}
+          </section>
+        </div>
+        <section aria-labelledby="paket-template" className={styles.detailFeatures}>
+          <div className={styles.container}>
+            <h2 id="paket-template" className={styles.sectionTitle}>Sudah termasuk</h2>
+            <ul className={styles.included}>
+              {SINGLE_OFFER_FEATURES.map((feature) => <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>)}
+            </ul>
+          </div>
+        </section>
+        {others.length > 0 ? (
+          <section aria-labelledby="template-lain" className={cn(styles.container, styles.catalogue)}>
+            <h2 id="template-lain" className={styles.sectionTitle}>Desain lainnya</h2>
+            <ul className={styles.designGrid}>
+              {others.map((item, index) => <li key={item.id}><TemplateCard template={item} editorial editorialIndex={index} /></li>)}
+            </ul>
+          </section>
+        ) : null}
+      </>
+    );
+  }
 
   return (
     <>

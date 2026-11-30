@@ -54,7 +54,6 @@ export function JanjiKota({ invitation, guest }: ThemeComponentProps) {
       <ThemeStyles />
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         label={copy.coverEyebrow}
         displayName={coupleDisplayName}
         eventDate={invitation.eventDate ?? primaryEvent?.eventDate ?? null}

@@ -16,7 +16,6 @@ export async function attemptAudioPlay(audio: Pick<HTMLAudioElement, "play">): P
 
 interface InvitationCoverOptions {
   invitationId: string;
-  guestToken: string | null;
   musicEnabled: boolean;
   musicUrl: string | null;
 }
@@ -34,7 +33,6 @@ interface InvitationCoverController {
 
 export function useInvitationCover({
   invitationId,
-  guestToken,
   musicEnabled,
   musicUrl,
 }: InvitationCoverOptions): InvitationCoverController {
@@ -57,7 +55,7 @@ export function useInvitationCover({
     if (canPlayMusic && audioRef.current) {
       void attemptAudioPlay(audioRef.current).then(setPlaying);
     }
-    void trackCoverOpenedAction(invitationId, guestToken).catch(() => undefined);
+    void trackCoverOpenedAction(invitationId).catch(() => undefined);
   }
 
   function toggleMusic() {

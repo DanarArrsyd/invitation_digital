@@ -31,6 +31,11 @@ function fakeSupabase(invitation) {
   const writes = [];
   const reads = [];
   const supabase = {
+    rpc: async (name, row) => {
+      assert.equal(name, "submit_public_rsvp");
+      writes.push({ table: "rsvps", row });
+      return { data: null, error: null };
+    },
     from(table) {
       reads.push(table);
       if (table === "invitations") {

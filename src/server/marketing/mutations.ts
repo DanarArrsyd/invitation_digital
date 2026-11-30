@@ -86,6 +86,17 @@ export async function setThemeDemo(input: {
     if (!candidate || candidate.theme_id !== input.themeId) {
       return { error: "Undangan demo harus memakai template yang sama." };
     }
+
+    const { data: order, error: orderError } = await supabase
+      .from("checkout_orders")
+      .select("id")
+      .eq("invitation_id", input.invitationId)
+      .maybeSingle();
+    // Legacy environments can run without the checkout migrations.
+    if (orderError && !["42P01", "42703", "PGRST205"].includes(orderError.code)) {
+      return { error: orderError.message };
+    }
+    if (order) return { error: "Undangan pesanan tidak bisa dijadikan demo." };
   }
 
   const { data: cleared, error: clearError } = await supabase

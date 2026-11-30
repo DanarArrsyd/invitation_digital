@@ -63,7 +63,6 @@ export function MidnightAtelier({ invitation, guest }: ThemeComponentProps) {
       <ThemeStyles />
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         label={invitation.type === "wedding" ? "Midnight Atelier" : "Undangan malam"}
         intro={copy.eventName}
         displayName={coupleDisplayName}

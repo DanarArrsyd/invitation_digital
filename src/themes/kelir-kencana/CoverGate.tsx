@@ -23,7 +23,6 @@ function formatEventDate(value: string | null): string | null {
 
 interface CoverGateProps {
   invitationId: string;
-  guestToken: string | null;
   intro: string;
   displayName: string;
   eventDate: string | null;
@@ -36,7 +35,6 @@ interface CoverGateProps {
 
 export function CoverGate({
   invitationId,
-  guestToken,
   intro,
   displayName,
   eventDate,
@@ -54,7 +52,7 @@ export function CoverGate({
     contentRef,
     openInvitation,
     toggleMusic,
-  } = useInvitationCover({ invitationId, guestToken, musicEnabled, musicUrl });
+  } = useInvitationCover({ invitationId, musicEnabled, musicUrl });
   const dateLabel = formatEventDate(eventDate);
   const names = displayName.split(/\s+&\s+/);
 

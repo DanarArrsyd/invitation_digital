@@ -283,7 +283,7 @@ for (const width of [390, 1440]) {
       assert.equal(document.getElementById("ma-content").hidden, false);
       assert.equal(document.activeElement, document.getElementById("ma-content"));
       assert.equal(document.querySelector(".ma-gate")?.getAttribute("data-opened"), "true");
-      assert.deepEqual(calls, [["midnight-shell", "guest-token"]]);
+      assert.deepEqual(calls, [["midnight-shell"]]);
       assert.equal(attempts, 1);
       const play = document.querySelector('button[aria-label="Putar musik"]');
       assert.ok(play);

@@ -102,11 +102,9 @@ function loadPublicPage(loaderResult) {
     module: { exports },
     require(name) {
       if (name === "next/navigation") return { notFound() {} };
-      if (name === "next/server") return { after() {} };
-      if (name === "@/lib/analytics/session") return { getSessionId: async () => "session" };
+      if (name === "@/components/analytics/visible-invitation-visit") return { VisibleInvitationVisit: () => null };
       if (name === "@/lib/share/invitation-share") return loadShareModule();
       if (name === "@/server/public/invitation-loader") return { getPublicInvitationBySlug: async () => loaderResult };
-      if (name === "@/server/public/analytics") return { trackEvent: async () => undefined };
       if (name.endsWith("/ExpiredState")) return { ExpiredState: () => null };
       // Side-effect CSS import (theme font faces); nothing to evaluate in Node.
       if (name === "@/themes/theme-fonts") return {};

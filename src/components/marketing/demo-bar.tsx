@@ -1,11 +1,13 @@
 import { ChevronLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
+import { isCheckoutEnabled, SINGLE_OFFER_INQUIRY, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
 import { PACKAGE_DEFINITIONS, PACKAGE_KEYS, type PackageKey } from "@/lib/packages/entitlements";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/server/marketing/queries";
 
 import { OrderLink } from "./order-link";
+import styles from "./storefront.module.css";
 
 /**
  * Sits above the theme (its cover is z-50) at the top edge, so it never covers
@@ -18,13 +20,43 @@ export function DemoBar({
   packageKey,
   guestName,
   settings,
+  singleOffer = false,
 }: {
   templateName: string;
   themeSlug: string;
   packageKey: PackageKey;
   guestName: string;
   settings: SiteSettings;
+  singleOffer?: boolean;
 }) {
+  if (singleOffer) {
+    return (
+      <div role="region" aria-label="Mode demo" className={styles.demoBar}>
+        <div className={styles.container}>
+          <Link href={`/template/${themeSlug}`} className={styles.demoBack} aria-label={`Kembali ke detail ${templateName}`}>
+            <ChevronLeft size={17} aria-hidden="true" /> Detail
+          </Link>
+          <p className={styles.demoPrice}><strong>{SINGLE_OFFER_PRICE}</strong> <span>sekali bayar</span></p>
+          {isCheckoutEnabled() ? (
+            <Link href={`/template/${themeSlug}/pesan`} className={cn(styles.primaryButton, styles.demoAction)}>
+              Pesan
+            </Link>
+          ) : (
+            <OrderLink
+              settings={settings}
+              message={SINGLE_OFFER_INQUIRY}
+              values={{ template: templateName }}
+              className={cn(styles.secondaryButton, styles.demoAction)}
+          >
+              <MessageCircle size={17} aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">Tanya via WhatsApp</span>
+            </OrderLink>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   const label = PACKAGE_DEFINITIONS[packageKey].label;
   return (
     <div

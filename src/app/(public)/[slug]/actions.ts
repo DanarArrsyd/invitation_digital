@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
-import { getSessionId } from "@/lib/analytics/session";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { trackEvent } from "@/server/public/analytics";
+import { recordVisibleAccess } from "@/server/public/access";
 import { submitRsvp as submitRsvpDomain } from "@/server/public/rsvp";
 import { submitWish as submitWishDomain } from "@/server/public/wishes";
 
@@ -15,34 +14,8 @@ function field(formData: FormData, key: string): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-/**
- * Fire-and-forget from CoverGate's "Buka Undangan" click — best-effort,
- * never awaited by the caller so it can't delay the opening animation.
- */
-export async function trackCoverOpenedAction(invitationId: string, guestToken: string | null) {
-  // Dev-only QA fixtures are not database invitations and must not make a write.
-  if (process.env.NODE_ENV !== "production" && invitationId.startsWith("qa-")) return;
-  const supabase = createSupabaseAdminClient();
-
-  let guestId: string | null = null;
-  if (guestToken) {
-    const { data: guest } = await supabase
-      .from("guests")
-      .select("id")
-      .eq("invitation_id", invitationId)
-      .eq("token", guestToken)
-      .maybeSingle();
-    guestId = guest?.id ?? null;
-  }
-
-  const sessionId = await getSessionId();
-
-  await trackEvent({
-    invitationId,
-    eventType: "cover_opened",
-    sessionId,
-    guestId,
-  });
+export async function trackCoverOpenedAction(invitationId: string) {
+  after(() => recordVisibleAccess(invitationId, "visible_cover"));
 }
 
 export interface RsvpFormState {

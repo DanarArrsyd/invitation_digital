@@ -26,7 +26,7 @@ function loadTs(path, { env = {}, dependencies = {} } = {}) {
   return exports;
 }
 
-test("the proxy skips the marketing pages and only refreshes auth under /admin", () => {
+test("the proxy skips the marketing pages and refreshes auth only for admin and customer portal", () => {
   const nextServer = {
     NextResponse: {
       next: () => ({ kind: "next", cookies: { set() {} } }),
@@ -36,6 +36,8 @@ test("the proxy skips the marketing pages and only refreshes auth under /admin",
   const proxyModule = loadTs("proxy.ts", {
     dependencies: {
       "next/server": nextServer,
+      "@/lib/analytics/request": loadTs("lib/analytics/request.ts"),
+      "@/lib/portal/paths": loadTs("lib/portal/paths.ts"),
       "@/lib/supabase/env": { getSupabaseUrl: () => "https://x.supabase.co", getSupabaseAnonKey: () => "anon" },
       "@supabase/ssr": {
         createServerClient: () => ({ auth: { getClaims: async () => { authChecks += 1; return { data: null }; } } }),
@@ -62,10 +64,17 @@ test("the proxy skips the marketing pages and only refreshes auth under /admin",
 
   return (async () => {
     await proxyModule.proxy(request("/"));
+    const beaconRequest = request("/api/invitation-access");
+    await proxyModule.proxy(beaconRequest);
+    assert.deepEqual(beaconRequest.cookies.getAll(), [], "beacon cannot mint a first-party cookie");
     await proxyModule.proxy(request("/rania-dimas", { session_id: "s" }));
     assert.equal(authChecks, 0, "public pages never wait on Supabase Auth");
     await proxyModule.proxy(request("/admin/dashboard"));
     assert.equal(authChecks, 1);
+    await proxyModule.proxy(request("/portal", { session_id: "s" }));
+    assert.equal(authChecks, 1, "legacy /portal slug is still a public invitation");
+    await proxyModule.proxy(request("/portal/pelanggan"));
+    assert.equal(authChecks, 2);
   })();
 });
 

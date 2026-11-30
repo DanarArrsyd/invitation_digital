@@ -21,6 +21,7 @@ const getServerSnapshot = () => null;
 export function OrderLink({
   settings,
   values = {},
+  message = settings.whatsappMessage,
   fallback = null,
   children,
   onClick,
@@ -28,13 +29,14 @@ export function OrderLink({
 }: {
   settings: SiteSettings;
   values?: Partial<OrderMessageValues>;
+  message?: string;
   fallback?: ReactNode;
   children: ReactNode;
 } & Omit<ComponentProps<"a">, "href" | "children">) {
   const snapshot = useSyncExternalStore(subscribe, readVisitSourceSnapshot, getServerSnapshot);
   if (!settings.whatsappNumber) return <>{fallback}</>;
   const visit = parseVisitSource(snapshot);
-  const href = buildOrderWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage, values, visit);
+  const href = buildOrderWhatsAppUrl(settings.whatsappNumber, message, values, visit);
   return (
     <a
       href={href}

@@ -151,6 +151,8 @@ test("a click sends wa_click with paket and source", async () => {
 test("analytics drops admin pages and guest identifiers", () => {
   const { redactAnalyticsEvent } = createLoader()("components/analytics/web-analytics");
   assert.equal(redactAnalyticsEvent({ type: "pageview", url: "https://temuraya.test/admin/invitations" }), null);
+  assert.equal(redactAnalyticsEvent({ type: "pageview", url: "https://temuraya.test/portal/pelanggan" }), null);
+  assert.notEqual(redactAnalyticsEvent({ type: "pageview", url: "https://temuraya.test/portal" }), null);
   assert.equal(
     redactAnalyticsEvent({ type: "pageview", url: "https://temuraya.test/nama-acara?guest=abc123&utm_source=instagram" }).url,
     "https://temuraya.test/nama-acara?utm_source=instagram",

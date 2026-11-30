@@ -44,7 +44,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * token travels with FormData to the Server Action. Tokens are single-use:
  * the widget resets after each submit so a second message gets a fresh one.
  */
-export function TurnstileWidget() {
+export function TurnstileWidget({ compact = false }: { compact?: boolean } = {}) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -66,6 +66,7 @@ export function TurnstileWidget() {
         widgetId = turnstile.render(container, {
           sitekey: siteKey,
           theme: "light",
+          ...(compact ? { size: "compact" } : {}),
           appearance: "always",
           "response-field-name": "cf-turnstile-response",
         });
@@ -80,7 +81,7 @@ export function TurnstileWidget() {
       form?.removeEventListener("submit", onSubmit);
       if (widgetId && api) api.remove(widgetId);
     };
-  }, [siteKey]);
+  }, [siteKey, compact]);
 
   if (!siteKey) return null;
 

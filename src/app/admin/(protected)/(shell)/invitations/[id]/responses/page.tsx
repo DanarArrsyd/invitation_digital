@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ConfirmDeleteForm } from "@/components/admin/confirm-delete-form";
@@ -13,6 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { CHECKOUT_PORTAL_PATH } from "@/lib/portal/paths";
 import { getRequiredPackageForFeature, PACKAGE_DEFINITIONS, type PackageKey } from "@/lib/packages/entitlements";
 import { getInvitationAnalyticsSummary, getInvitationDetail, getInvitationResponses } from "@/server/invitations/queries";
 
@@ -58,9 +60,8 @@ export default async function ResponsesPage({
     getInvitationDetail(id),
   ]);
   if (!detail) notFound();
-  const analytics = PACKAGE_DEFINITIONS[detail.invitation.package_key as PackageKey].capabilities.analytics
-    ? await getInvitationAnalyticsSummary(id)
-    : null;
+  const hasAnalytics = PACKAGE_DEFINITIONS[detail.invitation.package_key as PackageKey].capabilities.analytics;
+  const analytics = hasAnalytics ? await getInvitationAnalyticsSummary(id).catch(() => null) : null;
   const analyticsPackage = getRequiredPackageForFeature("analytics");
   const attending = rsvps.filter((r) => r.attendance === "attending").length;
   const notAttending = rsvps.filter((r) => r.attendance === "not_attending").length;
@@ -81,15 +82,23 @@ export default async function ResponsesPage({
             { label: "Ucapan", value: wishes.length },
           ]}
         />
-        {analytics ? (
-          <StatStrip
-            title="Kunjungan"
-            stats={[
-              { label: "Dibuka", value: analytics.totalOpens },
-              { label: "Pengunjung unik harian", value: analytics.uniqueDailyVisitors },
-              { label: "Membuka cover", value: analytics.coverOpened },
-            ]}
-          />
+        {hasAnalytics ? (
+          <div className="grid gap-2">
+            {analytics ? (
+              <StatStrip
+                title="Histori akses sepanjang masa"
+                stats={[
+                  { label: "Akses tercatat", value: analytics.totalOpens },
+                  { label: "Browser harian", value: analytics.uniqueDailyVisitors },
+                  { label: "Buka sampul", value: analytics.coverOpened },
+                ]}
+              />
+            ) : <FormMessage tone="error">Histori akses belum bisa dimuat.</FormMessage>}
+            <p className="text-xs text-muted-foreground">Histori mencakup cara penghitungan sebelum pembaruan statistik.</p>
+            <Link prefetch={false} href={`${CHECKOUT_PORTAL_PATH}/akses/${id}`} className="inline-flex min-h-11 w-fit items-center text-sm font-medium underline underline-offset-4">
+              Lihat statistik akses terbaru
+            </Link>
+          </div>
         ) : (
           <p className="text-sm text-muted-foreground">
             Statistik kunjungan tersedia di {analyticsPackage ? PACKAGE_DEFINITIONS[analyticsPackage].label : "paket lebih tinggi"}.

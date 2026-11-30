@@ -206,7 +206,7 @@ test("cover open reveals and focuses content, tracks opening, and keeps rejected
     await act(async () => document.querySelector("button").click());
     assert.equal(content.hidden, false);
     assert.equal(document.activeElement, content);
-    assert.deepEqual(calls, [["terra-test", "guest-token"]]);
+    assert.deepEqual(calls, [["terra-test"]]);
     assert.equal(attempts, 1);
     assert.equal(document.getElementById("tb-cover").getAttribute("aria-hidden"), "true");
     const play = document.querySelector('button[aria-label="Putar musik"]');

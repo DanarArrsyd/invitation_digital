@@ -51,7 +51,6 @@ function gateVariants(reduced: boolean): Record<"cover" | "content" | "left" | "
 
 export function CoverGate({
   invitationId,
-  guestToken,
   eyebrow,
   displayName,
   eventDate,
@@ -62,7 +61,6 @@ export function CoverGate({
   children,
 }: {
   invitationId: string;
-  guestToken: string | null;
   eyebrow: string | null;
   displayName: string;
   eventDate: string | null;
@@ -75,7 +73,7 @@ export function CoverGate({
   const {
     opened, playing, canPlayMusic, reducedMotion: reduced,
     audioRef, contentRef, openInvitation, toggleMusic,
-  } = useInvitationCover({ invitationId, guestToken, musicEnabled, musicUrl });
+  } = useInvitationCover({ invitationId, musicEnabled, musicUrl });
   const couple = splitCoupleName(displayName);
   const initials = getCoupleInitials(displayName);
   const gate = gateVariants(reduced);

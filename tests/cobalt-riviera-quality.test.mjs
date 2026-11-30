@@ -229,7 +229,7 @@ test("reduced motion, keyboard focus handoff, and rejected audio keep the invita
     assert.equal(view.document.getElementById("cr-content").hidden, false);
     assert.equal(view.document.activeElement, view.document.getElementById("cr-content"));
     assert.equal(playAttempts, 1);
-    assert.deepEqual(calls, [["cobalt-quality", "guest-token"]]);
+    assert.deepEqual(calls, [["cobalt-quality"]]);
     assert.ok(view.document.querySelector('button[aria-label="Putar musik"]'));
     const css = view.document.querySelector("style").textContent;
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{[^@]*\.cr-gate\[data-opened\]/);
@@ -255,10 +255,8 @@ test("expired public routes stop before theme rendering or analytics", async () 
     require(name) {
       if (name === "react/jsx-runtime") return nodeRequire(name);
       if (name === "next/navigation") return { notFound: () => { throw new Error("Unexpected notFound"); } };
-      if (name === "next/server") return { after: () => { analyticsCalls += 1; } };
+      if (name === "@/components/analytics/visible-invitation-visit") return { VisibleInvitationVisit: () => { analyticsCalls += 1; return null; } };
       if (name === "@/server/public/invitation-loader") return { getPublicInvitationBySlug: async () => ({ kind: "expired", displayName: "Nadira & Mahesa", eventDate: "2030-10-20" }) };
-      if (name === "@/lib/analytics/session") return { getSessionId: async () => { analyticsCalls += 1; return "session"; } };
-      if (name === "@/server/public/analytics") return { trackEvent: () => { analyticsCalls += 1; } };
       if (name === "@/lib/share/invitation-share") return { getInvitationShareData: () => { throw new Error("No share for expired invitation"); } };
       // Side-effect CSS import (theme font faces); nothing to evaluate in Node.
       if (name === "@/themes/theme-fonts") return {};

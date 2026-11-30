@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { DemoBar } from "@/components/marketing/demo-bar";
 import { shareMetadata } from "@/lib/marketing/share-metadata";
+import { isSingleOfferEnabled } from "@/lib/marketing/single-offer";
 import { isPackageKey, type PackageKey } from "@/lib/packages/entitlements";
 import { getDemoInvitation, getListedTemplate, getSiteSettings } from "@/server/marketing/queries";
 import "@/themes/theme-fonts";
@@ -22,7 +23,7 @@ function demoGuest(raw: string | string[] | undefined): Guest {
   // A repeated ?to= arrives as an array; the first value wins.
   const value = Array.isArray(raw) ? raw[0] : raw;
   const name = (value ?? "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
-  return { id: "demo-guest", displayName: name || DEFAULT_GUEST, token: "", notes: null };
+  return { id: "demo-guest", displayName: name || DEFAULT_GUEST, token: "" };
 }
 
 export async function generateMetadata({ params }: Pick<DemoPageProps, "params">): Promise<Metadata> {
@@ -41,7 +42,8 @@ export async function generateMetadata({ params }: Pick<DemoPageProps, "params">
 export default async function DemoPage({ params, searchParams }: DemoPageProps) {
   const { themeSlug } = await params;
   const { paket, to } = await searchParams;
-  const packageKey = isPackageKey(paket) ? paket : DEFAULT_PACKAGE;
+  const singleOffer = isSingleOfferEnabled();
+  const packageKey = singleOffer ? "grand" : isPackageKey(paket) ? paket : DEFAULT_PACKAGE;
 
   const [template, invitation, settings] = await Promise.all([
     getListedTemplate(themeSlug),
@@ -60,6 +62,7 @@ export default async function DemoPage({ params, searchParams }: DemoPageProps) 
         packageKey={packageKey}
         guestName={guest.displayName}
         settings={settings}
+        singleOffer={singleOffer}
       />
       <ThemeRenderer invitation={invitation} guest={guest} />
     </div>
