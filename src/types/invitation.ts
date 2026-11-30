@@ -145,7 +145,6 @@ export interface Guest {
   id: string;
   displayName: string;
   token: string;
-  notes: string | null;
 }
 
 export type RsvpAttendance = "attending" | "not_attending";

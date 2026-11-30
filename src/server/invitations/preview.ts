@@ -6,8 +6,8 @@ import type { PublicInvitation } from "@/types/invitation";
 /**
  * Admin preview: same normalization as the public loader (loadNormalizedInvitation)
  * so the theme renders identically — just skips the published/expired gate,
- * since an admin must be able to preview a draft. Requires an authenticated
- * session (RLS "to authenticated" policies), never exposed publicly.
+ * since an admin must be able to preview a draft. The admin route and RLS
+ * policies require the explicit admin role.
  *
  * `isLive` comes from the stored row: the normalized shape always says
  * "published" because themes only ever receive live data.

@@ -91,7 +91,7 @@ export async function getPublicInvitationBySlug(
     const supabase = createSupabaseAdminClient();
     const { data: guestRow } = await supabase
       .from("guests")
-      .select("*")
+      .select("id, display_name, token")
       .eq("invitation_id", invitation.id)
       .eq("token", guestToken)
       .maybeSingle();
@@ -101,7 +101,6 @@ export async function getPublicInvitationBySlug(
         id: guestRow.id,
         displayName: guestRow.display_name,
         token: guestRow.token,
-        notes: guestRow.notes,
       };
     }
   }

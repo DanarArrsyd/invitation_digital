@@ -28,7 +28,7 @@ export async function submitWish(input: unknown): Promise<SubmitWishResult> {
 
   const { data: invitation } = await supabase
     .from("invitations")
-    .select("id, status, package_key, settings, is_demo")
+    .select("id, status, package_key, settings, is_demo, expires_at")
     .eq("id", invitationId)
     .maybeSingle();
 
@@ -45,7 +45,8 @@ export async function submitWish(input: unknown): Promise<SubmitWishResult> {
     return { ok: false, error: "Verifikasi keamanan gagal. Silakan coba lagi." };
   }
 
-  if (!invitation || invitation.status !== "published") {
+  if (!invitation || invitation.status !== "published" ||
+      (invitation.expires_at && new Date(invitation.expires_at).getTime() <= Date.now())) {
     return { ok: false, error: "Undangan tidak ditemukan." };
   }
 
@@ -67,10 +68,9 @@ export async function submitWish(input: unknown): Promise<SubmitWishResult> {
       .eq("token", guestToken)
       .maybeSingle();
 
-    if (guest) {
-      guestId = guest.id;
-      resolvedGuestName = guest.display_name;
-    }
+    if (!guest) return { ok: false, error: "Link personal tidak valid. Minta link terbaru kepada pengundang." };
+    guestId = guest.id;
+    resolvedGuestName = guest.display_name;
   }
 
   if (!resolvedGuestName) {

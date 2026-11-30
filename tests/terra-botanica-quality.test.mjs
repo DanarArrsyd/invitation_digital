@@ -157,10 +157,8 @@ test("expired public route renders its expiry state without mounting either them
     require(name) {
       if (name === "react/jsx-runtime") return nodeRequire(name);
       if (name === "next/navigation") return { notFound: () => { throw new Error("Unexpected notFound"); } };
-      if (name === "next/server") return { after: () => { analyticsCalls++; } };
+      if (name === "@/components/analytics/visible-invitation-visit") return { VisibleInvitationVisit: () => { analyticsCalls += 1; return null; } };
       if (name === "@/server/public/invitation-loader") return { getPublicInvitationBySlug: async () => ({ kind: "expired", displayName: "Nara & Bima", eventDate: "2026-10-20" }) };
-      if (name === "@/lib/analytics/session") return { getSessionId: async () => { analyticsCalls++; return "session"; } };
-      if (name === "@/server/public/analytics") return { trackEvent: () => { analyticsCalls++; } };
       if (name === "@/lib/share/invitation-share") return { getInvitationShareData: () => { throw new Error("No share for expired invitation"); } };
       // Side-effect CSS import (theme font faces); nothing to evaluate in Node.
       if (name === "@/themes/theme-fonts") return {};

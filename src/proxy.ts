@@ -1,15 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { BROWSER_SESSION_COOKIE, INVITATION_ACCESS_ENDPOINT, isBrowserSession } from "@/lib/analytics/request";
+import { isCheckoutPortalPath } from "@/lib/portal/paths";
 import { getSupabaseAnonKey, getSupabaseUrl } from "@/lib/supabase/env";
-
-const SESSION_COOKIE = "session_id";
 
 /**
  * Two jobs, each only where it is needed so public pages never wait on
  * Supabase Auth:
  *
- * - /admin: refresh the Supabase auth session cookie so Server Components
+ * - Admin and customer portal: refresh the Supabase auth session cookie so Server Components
  *   see an up-to-date session.
  * - Public invitations: ensure a lightweight anonymous session_id cookie
  *   exists, used only to dedupe "unique visitor" counts on the invitation
@@ -21,25 +21,25 @@ const SESSION_COOKIE = "session_id";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname === INVITATION_ACCESS_ENDPOINT) {
     return NextResponse.next();
   }
 
-  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
-    return refreshAdminSession(request);
+  if (pathname === "/admin" || pathname.startsWith("/admin/") || isCheckoutPortalPath(pathname)) {
+    return refreshAuthSession(request);
   }
 
   return ensureSessionCookie(request);
 }
 
 function ensureSessionCookie(request: NextRequest) {
-  const existing = request.cookies.get(SESSION_COOKIE)?.value;
-  if (existing) return NextResponse.next();
+  const existing = request.cookies.get(BROWSER_SESSION_COOKIE)?.value;
+  if (isBrowserSession(existing)) return NextResponse.next();
 
   const sessionId = crypto.randomUUID();
-  request.cookies.set(SESSION_COOKIE, sessionId);
+  request.cookies.set(BROWSER_SESSION_COOKIE, sessionId);
   const response = NextResponse.next({ request });
-  response.cookies.set(SESSION_COOKIE, sessionId, {
+  response.cookies.set(BROWSER_SESSION_COOKIE, sessionId, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
@@ -48,7 +48,7 @@ function ensureSessionCookie(request: NextRequest) {
   return response;
 }
 
-async function refreshAdminSession(request: NextRequest) {
+async function refreshAuthSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {

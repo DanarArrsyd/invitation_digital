@@ -65,7 +65,6 @@ export function TerraBotanica({ invitation, guest }: ThemeComponentProps) {
       <ThemeStyles />
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         label={invitation.type === "wedding" ? "The Wedding Journal" : copy.coverEyebrow}
         specimen={SPECIMENS[invitation.type] ?? SPECIMENS.corporate}
         displayName={coupleDisplayName}

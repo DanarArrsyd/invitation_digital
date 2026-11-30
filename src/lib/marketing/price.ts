@@ -6,7 +6,7 @@ const rupiah = new Intl.NumberFormat("id-ID", {
 
 /** 149000 → "Rp 149.000" (regular space, so it can be matched and wrapped). */
 export function formatRupiah(amount: number): string {
-  return rupiah.format(amount).replace(/\s/g, " ");
+  return rupiah.format(amount).replace(/\s/g, " ").replace(/Rp */g, "Rp ");
 }
 
 export interface PackagePrice {

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { asReadOnlyInvitationPreview } from "@/lib/invitations/preview";
 import { getInvitationPreview } from "@/server/invitations/preview";
 import "@/themes/theme-fonts";
 import { ThemeRenderer } from "@/themes/ThemeRenderer";
@@ -25,10 +26,10 @@ export default async function InvitationPreviewPage({
       {/* Above the theme's fixed cover (z-50) so the mode stays visible. */}
       <div className="sticky top-0 z-[60] bg-primary px-4 py-1.5 text-center text-xs tracking-wide text-primary-foreground">
         {isLive
-          ? "Mode pratinjau — tampilan sama dengan yang dilihat tamu"
+          ? "Mode pratinjau — undangan terbit. Form respons dinonaktifkan."
           : "Mode pratinjau — belum terlihat oleh tamu (draf atau kedaluwarsa)"}
       </div>
-      <ThemeRenderer invitation={invitation} guest={null} />
+      <ThemeRenderer invitation={asReadOnlyInvitationPreview(invitation)} guest={null} />
     </div>
   );
 }

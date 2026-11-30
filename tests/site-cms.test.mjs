@@ -99,11 +99,11 @@ test("catalogue entries need a known event type", () => {
   assert.equal(parse(["party"]).success, false);
 });
 
-function demoMutations(invitations) {
+function demoMutations(invitations, checkoutOrders = []) {
   const calls = [];
   const supabase = {
     from(table) {
-      assert.equal(table, "invitations");
+      assert.ok(table === "invitations" || table === "checkout_orders");
       const filters = {};
       let patch = null;
       const query = {
@@ -117,7 +117,9 @@ function demoMutations(invitations) {
           return query;
         },
         async maybeSingle() {
-          return { data: invitations.find((row) => row.id === filters.id) ?? null, error: null };
+          const rows = table === "invitations" ? invitations : checkoutOrders;
+          const data = rows.find((row) => Object.entries(filters).every(([key, value]) => row[key] === value));
+          return { data: data ?? null, error: null };
         },
         async single() {
           return query.then((result) => ({ data: result.data[0], error: null }));
@@ -162,5 +164,16 @@ test("an invitation from another template cannot become this template's demo", a
   const { mutations, calls } = demoMutations(invitations);
   const result = await mutations.setThemeDemo({ themeId, invitationId: "c" });
   assert.match(result.error, /template yang sama/);
+  assert.equal(calls.length, 0);
+});
+
+test("an invitation linked to a checkout order cannot replace the current demo", async () => {
+  const invitations = [
+    { id: "a", slug: "demo-lama", theme_id: themeId, is_demo: true },
+    { id: "b", slug: "pesanan", theme_id: themeId, is_demo: false },
+  ];
+  const { mutations, calls } = demoMutations(invitations, [{ id: "order", invitation_id: "b" }]);
+  const result = await mutations.setThemeDemo({ themeId, invitationId: "b" });
+  assert.match(result.error, /Undangan pesanan/);
   assert.equal(calls.length, 0);
 });

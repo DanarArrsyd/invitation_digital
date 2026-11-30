@@ -66,7 +66,6 @@ export function NusantaraIvory({ invitation, guest }: ThemeComponentProps) {
 
       <CoverGate
         invitationId={invitation.id}
-        guestToken={guest?.token ?? null}
         eyebrow={eyebrow}
         displayName={coupleDisplayName}
         eventDate={invitation.eventDate}

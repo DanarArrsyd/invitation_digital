@@ -102,3 +102,59 @@ test("login form exposes a named, localized credential flow", () => {
   assert.match(html, /<label[^>]*for="password"[^>]*>Kata sandi<\/label>/);
   assert.match(html, /<button[^>]*>Masuk ke dashboard<\/button>/);
 });
+
+test("admin gate uses trusted, current Auth metadata and fails closed", async () => {
+  let user = { id: "operator-1", email: "operator@example.test", app_metadata: { temuraya_role: "admin" } };
+  const { getCurrentAdmin } = loadTs("server/auth/current-admin.ts", {
+    "server-only": {},
+    react: { cache: (read) => read },
+    "@/lib/supabase/server": {
+      createSupabaseServerClient: async () => ({
+        auth: { getUser: async () => ({ data: { user }, error: null }) },
+      }),
+    },
+  });
+
+  assert.equal((await getCurrentAdmin())?.id, "operator-1");
+  user = { ...user, is_anonymous: true };
+  assert.equal(await getCurrentAdmin(), null);
+  user = { ...user, is_anonymous: false, app_metadata: {}, user_metadata: { temuraya_role: "admin" } };
+  assert.equal(await getCurrentAdmin(), null);
+  user = null;
+  assert.equal(await getCurrentAdmin(), null);
+});
+
+test("admin login denies ordinary accounts and clears the local login session", async () => {
+  let signedOutScope = null;
+  let user = { id: "customer-1", app_metadata: {} };
+  const authDeps = {
+    "server-only": {},
+    react: { cache: (read) => read },
+    "@/lib/supabase/server": {
+      createSupabaseServerClient: async () => ({
+        auth: {
+          signInWithPassword: async () => ({ data: { user }, error: null }),
+          signOut: async ({ scope }) => { signedOutScope = scope; },
+        },
+      }),
+    },
+  };
+  const { hasAdminRole } = loadTs("server/auth/current-admin.ts", authDeps);
+  const { login } = loadTs("app/admin/login/actions.ts", {
+    ...authDeps,
+    "next/navigation": { redirect: (path) => { throw new Error(path); } },
+    "@/lib/validation/auth": { loginSchema: { safeParse: (data) => ({ success: true, data }) } },
+    "@/server/auth/current-admin": { hasAdminRole },
+  });
+  const form = new FormData();
+  form.set("email", "customer@example.test");
+  form.set("password", "synthetic-password");
+
+  assert.equal((await login({ error: null }, form)).error, "Akun ini tidak memiliki akses admin.");
+  assert.equal(signedOutScope, "local");
+
+  signedOutScope = null;
+  user = { id: "operator-1", app_metadata: { temuraya_role: "admin" } };
+  await assert.rejects(login({ error: null }, form), /\/admin\/dashboard/);
+  assert.equal(signedOutScope, null);
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BadgePercent, ExternalLink, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, Plus } from "lucide-react";
+import { ArrowLeft, BadgePercent, ExternalLink, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, Plus, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -43,9 +43,11 @@ const SITE_NAV = [
 export function AppSidebar({
   userEmail,
   logoutAction,
+  showOrders = false,
 }: {
   userEmail: string | null;
   logoutAction: () => Promise<void>;
+  showOrders?: boolean;
 }) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
@@ -88,6 +90,14 @@ export function AppSidebar({
                   </SidebarMenuItem>
                 );
               })}
+              {showOrders ? (
+                <SidebarMenuItem>
+                  <SidebarMenuButton render={<Link href="/admin/orders" onClick={closeOnMobile} />} isActive={pathname.startsWith("/admin/orders")}>
+                    <ReceiptText aria-hidden="true" />
+                    <span>Pesanan</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ) : null}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

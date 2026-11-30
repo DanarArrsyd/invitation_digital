@@ -8,7 +8,7 @@ import ts from "typescript";
 
 const nodeRequire = createRequire(import.meta.url);
 
-function loadTs(path, dependencies = {}) {
+function loadTs(path, dependencies = {}, numberFormat = Intl.NumberFormat) {
   const source = ts.transpileModule(readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
@@ -16,7 +16,7 @@ function loadTs(path, dependencies = {}) {
   vm.runInNewContext(source, {
     exports,
     module: { exports },
-    Intl,
+    Intl: { NumberFormat: numberFormat },
     encodeURIComponent,
     require(name) {
       if (Object.hasOwn(dependencies, name)) return dependencies[name];
@@ -77,6 +77,14 @@ test("package prices format as rupiah or fall back to asking", () => {
   );
   assert.equal(price.describePackagePrice(null).label, "Tanya harga");
   assert.equal(price.describePackagePrice({ price_idr: 0, price_note: null }).label, "Rp 0");
+});
+
+test("rupiah spacing remains identical when a browser omits the currency space", () => {
+  class BrowserNumberFormat {
+    format() { return "Rp150.000"; }
+  }
+  const browserPrice = loadTs("lib/marketing/price.ts", {}, BrowserNumberFormat);
+  assert.equal(browserPrice.formatRupiah(150_000), price.formatRupiah(150_000));
 });
 
 test("event types match the invitation type check and carry Indonesian labels", () => {

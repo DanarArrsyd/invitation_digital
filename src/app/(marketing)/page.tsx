@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { SingleOfferLanding } from "@/components/marketing/single-offer-landing";
+import { shareMetadata } from "@/lib/marketing/share-metadata";
+import { isSingleOfferEnabled, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
 import {
   ClosingSection,
   EventTypesBand,
@@ -12,12 +16,22 @@ import { getListedTemplates, getPackageOffers, getSiteSettings } from "@/server/
 
 export const revalidate = 600;
 
+export function generateMetadata(): Metadata {
+  if (!isSingleOfferEnabled()) return {};
+  const title = "Temuraya | Undangan digital untuk setiap perayaan";
+  const description = `Undangan digital ${SINGLE_OFFER_PRICE} sekali bayar. Pilih desain, bagikan link personal, dan terima RSVP dari tamu.`;
+  return { description, ...shareMetadata(title, description) };
+}
+
 export default async function LandingPage() {
-  const [templates, offers, settings] = await Promise.all([
+  const singleOffer = isSingleOfferEnabled();
+  const [templates, settings, offers] = await Promise.all([
     getListedTemplates(),
-    getPackageOffers(),
     getSiteSettings(),
+    singleOffer ? [] : getPackageOffers(),
   ]);
+  if (singleOffer) return <SingleOfferLanding templates={templates} settings={settings} />;
+
   const available = new Set(templates.flatMap((template) => template.eventTypes));
 
   return (

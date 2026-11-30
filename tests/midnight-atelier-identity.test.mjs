@@ -282,7 +282,7 @@ test("the cover toasts with two champagne flutes and still opens on the first ta
     view.document.querySelector("audio").play = async () => { plays += 1; };
     await act(async () => view.document.querySelector(".ma-cover-open").click());
     assert.equal(plays, 1, "music starts in the same tap");
-    assert.deepEqual(calls, [["midnight", null]]);
+    assert.deepEqual(calls, [["midnight"]]);
     assert.equal(view.document.getElementById("ma-content").hidden, false);
     assert.equal(view.document.getElementById("ma-cover").hasAttribute("inert"), true, "the cover stops taking taps at once");
   } finally { await view.cleanup(); }

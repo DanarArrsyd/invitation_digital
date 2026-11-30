@@ -48,73 +48,29 @@ export async function submitRsvp(input: unknown): Promise<SubmitRsvpResult> {
     return { ok: false, error: "Undangan tidak ditemukan." };
   }
 
-  let guestId: string | null = null;
-  let resolvedGuestName = guestName ? sanitizePlainText(guestName) : null;
-
-  if (guestToken) {
-    const { data: guest } = await supabase
-      .from("guests")
-      .select("id, display_name")
-      .eq("invitation_id", invitationId)
-      .eq("token", guestToken)
-      .maybeSingle();
-
-    if (guest) {
-      guestId = guest.id;
-      resolvedGuestName = guest.display_name;
-    }
-  }
-
-  if (!resolvedGuestName) {
-    return { ok: false, error: "Nama wajib diisi." };
-  }
-
-  // One RSVP per guest — resubmitting updates the existing response instead
-  // of creating spam duplicates. Guests without a token (no identity) always
-  // insert a new row since there's nothing to dedupe against.
-  if (guestId) {
-    const { data: existing } = await supabase
-      .from("rsvps")
-      .select("id")
-      .eq("invitation_id", invitationId)
-      .eq("guest_id", guestId)
-      .maybeSingle();
-
-    if (existing) {
-      const { error } = await supabase
-        .from("rsvps")
-        .update({ attendance, guest_name: resolvedGuestName })
-        .eq("id", existing.id);
-
-      if (error) return { ok: false, error: "Gagal menyimpan RSVP. Coba lagi." };
-
-      await trackEvent({
-        invitationId,
-        eventType: "rsvp_submitted",
-        sessionId: await getSessionId(),
-        guestId,
-        metadata: { attendance },
-      });
-
-      return { ok: true };
-    }
-  }
-
-  const { error } = await supabase.from("rsvps").insert({
-    invitation_id: invitationId,
-    guest_id: guestId,
-    guest_name: resolvedGuestName,
-    attendance,
+  const sessionId = await getSessionId();
+  const { data: guestId, error } = await supabase.rpc("submit_public_rsvp", {
+    p_invitation_id: invitationId,
+    p_guest_token: guestToken || null,
+    p_guest_name: guestName ? sanitizePlainText(guestName) : null,
+    p_attendance: attendance,
+    p_session_id: sessionId,
   });
 
   if (error) {
-    return { ok: false, error: "Gagal menyimpan RSVP. Coba lagi." };
+    const messages: Record<string, string> = {
+      rsvp_unavailable: "RSVP tidak tersedia untuk undangan ini.",
+      rsvp_invalid_link: "Link personal tidak valid. Minta link terbaru kepada pengundang.",
+      rsvp_name_required: "Nama wajib diisi.",
+      rsvp_rate_limit: "Terlalu banyak konfirmasi. Tunggu sebentar lalu coba lagi.",
+    };
+    return { ok: false, error: Object.hasOwn(messages, error.message) ? messages[error.message] : "Gagal menyimpan RSVP. Coba lagi." };
   }
 
   await trackEvent({
     invitationId,
     eventType: "rsvp_submitted",
-    sessionId: await getSessionId(),
+    sessionId,
     guestId,
     metadata: { attendance },
   });

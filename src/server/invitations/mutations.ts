@@ -13,7 +13,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Json } from "@/types/database";
 import type { InvitationFeatures } from "@/types/invitation";
 
-function defaultSettings(packageKey: PackageKey): Json {
+export function getDefaultInvitationSettings(packageKey: PackageKey): Json {
   return {
     features: { ...getDefaultInvitationFeatures(packageKey) },
     music: { autoplayAfterOpen: true, loop: true },
@@ -44,7 +44,7 @@ export async function createInvitation(input: {
       theme_id: input.themeId,
       package_key: input.packageKey,
       status: "draft",
-      settings: defaultSettings(input.packageKey),
+      settings: getDefaultInvitationSettings(input.packageKey),
       created_by: user?.id ?? null,
     })
     .select("id")

@@ -185,7 +185,7 @@ test("responses admin skips analytics reads for locked packages but keeps RSVP t
     assert.match(html, /Tidak hadir<\/dt><dd[^>]*>1<\/dd>/);
     assert.match(html, /Alya/);
     assert.match(html, /Bima/);
-    assert.doesNotMatch(html, /Dibuka<\/dt>|Pengunjung unik|Membuka cover/);
+    assert.doesNotMatch(html, /Akses tercatat<\/dt>|Browser harian|Buka sampul/);
   }
 });
 
@@ -193,9 +193,9 @@ test("responses admin queries and renders visitor analytics for Grand alongside 
   const { Page, tableReads } = loadFeatureAdminPage("responses", "grand");
   const html = await renderAdminPage(Page);
   assert.equal(tableReads.filter((table) => table === "get_invitation_analytics_summary").length, 1);
-  assert.match(html, /Dibuka<\/dt><dd[^>]*>2<\/dd>/);
-  assert.match(html, /Pengunjung unik harian<\/dt><dd[^>]*>1<\/dd>/);
-  assert.match(html, /Membuka cover<\/dt><dd[^>]*>1<\/dd>/);
+  assert.match(html, /Akses tercatat<\/dt><dd[^>]*>2<\/dd>/);
+  assert.match(html, /Browser harian<\/dt><dd[^>]*>1<\/dd>/);
+  assert.match(html, /Buka sampul<\/dt><dd[^>]*>1<\/dd>/);
   assert.match(html, /RSVP masuk<\/dt><dd[^>]*>2<\/dd>/);
   assert.match(html, /Alya/);
   assert.doesNotMatch(html, /Statistik kunjungan tersedia/);
