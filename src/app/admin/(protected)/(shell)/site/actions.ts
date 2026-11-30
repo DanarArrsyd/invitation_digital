@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { demoInvitationCacheTag, MARKETING_TAGS } from "@/lib/marketing/cache-tags";
+import { isSingleOfferEnabled } from "@/lib/marketing/single-offer";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   packageOfferSchema,
@@ -41,6 +42,8 @@ function refreshMarketing(...tags: string[]) {
 }
 
 export async function updatePackageOfferAction(formData: FormData) {
+  if (isSingleOfferEnabled()) notFound();
+
   const parsed = packageOfferSchema.safeParse({
     packageKey: text(formData, "packageKey"),
     price: text(formData, "price"),

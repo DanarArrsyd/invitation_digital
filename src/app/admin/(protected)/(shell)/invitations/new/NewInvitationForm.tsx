@@ -23,7 +23,13 @@ import { createInvitationAction, type CreateInvitationState } from "./actions";
 
 const initialState: CreateInvitationState = { error: null };
 
-export function NewInvitationForm({ themes }: { themes: Tables<"themes">[] }) {
+export function NewInvitationForm({
+  themes,
+  showPackageSelection,
+}: {
+  themes: Tables<"themes">[];
+  showPackageSelection: boolean;
+}) {
   const [state, formAction, isPending] = useActionState(createInvitationAction, initialState);
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
@@ -95,23 +101,25 @@ export function NewInvitationForm({ themes }: { themes: Tables<"themes">[] }) {
               </Select>
             </FormField>
 
-            <FormField id="packageKey" label="Paket" hint="Bisa diganti kapan saja di bagian Umum." className="sm:col-span-2">
-              <Select name="packageKey">
-                <SelectTrigger id="packageKey" className="w-full">
-                  <SelectValue placeholder="Pilih paket" />
-                </SelectTrigger>
-                <SelectContent>
-                  {PACKAGE_KEYS.map((key) => {
-                    const definition = PACKAGE_DEFINITIONS[key];
-                    return (
-                      <SelectItem key={key} value={key}>
-                        {definition.label}{definition.recommended ? " — disarankan" : ""}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
-            </FormField>
+            {showPackageSelection ? (
+              <FormField id="packageKey" label="Paket" hint="Bisa diganti kapan saja di bagian Umum." className="sm:col-span-2">
+                <Select name="packageKey">
+                  <SelectTrigger id="packageKey" className="w-full">
+                    <SelectValue placeholder="Pilih paket" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {PACKAGE_KEYS.map((key) => {
+                      const definition = PACKAGE_DEFINITIONS[key];
+                      return (
+                        <SelectItem key={key} value={key}>
+                          {definition.label}{definition.recommended ? " — disarankan" : ""}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+              </FormField>
+            ) : null}
           </FieldGrid>
 
           <FormMessage tone="error">{state.error}</FormMessage>

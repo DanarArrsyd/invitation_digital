@@ -177,3 +177,30 @@ test("an invitation linked to a checkout order cannot replace the current demo",
   assert.match(result.error, /Undangan pesanan/);
   assert.equal(calls.length, 0);
 });
+
+test("single-offer mode blocks legacy price and invitation package mutations", async () => {
+  const blocked = new Error("not found");
+  const fail = () => assert.fail("Legacy package mutation was reached");
+  const dependencies = {
+    "next/navigation": { notFound: () => { throw blocked; }, redirect: fail },
+    "@/lib/marketing/single-offer": { isSingleOfferEnabled: () => true },
+  };
+  const { updatePackageOfferAction } = loadTs("app/admin/(protected)/(shell)/site/actions.ts", {
+    ...dependencies,
+    "next/cache": {},
+    "@/lib/marketing/cache-tags": {},
+    "@/lib/supabase/server": {},
+    "@/lib/validation/site": { packageOfferSchema: { safeParse: fail } },
+    "@/server/marketing/mutations": { updatePackageOffer: fail },
+  });
+  const { updateInvitationPackageAction } = loadTs("app/admin/(protected)/(shell)/invitations/[id]/general/package-actions.ts", {
+    ...dependencies,
+    "@/lib/validation/invitation": { updatePackageSchema: { safeParse: fail } },
+    "@/server/invitations/package-policy": { updateInvitationPackage: fail },
+    "@/server/invitations/revalidate": {},
+  });
+  const form = new FormData();
+  form.set("packageKey", "intimate");
+  await assert.rejects(updatePackageOfferAction(form), (error) => error === blocked);
+  await assert.rejects(updateInvitationPackageAction(form), (error) => error === blocked);
+});

@@ -54,6 +54,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
   const invitationId = editingInvitationId(pathname);
+  const siteNav = SITE_NAV.filter(({ href }) => !singleOffer || href !== "/admin/site/packages");
   const isOrdersActive = pathname === "/admin/orders" || pathname.startsWith("/admin/orders/");
 
   // The mobile sheet stays open across client navigations unless closed.
@@ -109,14 +110,14 @@ export function AppSidebar({
           <SidebarGroupLabel className="text-white/45">Situs Temuraya</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {SITE_NAV.map(({ href, label, icon: Icon }) => (
+              {siteNav.map(({ href, label, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
                   <SidebarMenuButton
                     render={<Link href={href} onClick={closeOnMobile} aria-current={pathname.startsWith(href) ? "page" : undefined} />}
                     isActive={pathname.startsWith(href)}
                   >
                     <Icon aria-hidden="true" />
-                    <span>{singleOffer && href === "/admin/site/packages" ? "Paket lama" : label}</span>
+                    <span>{label}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

@@ -270,7 +270,10 @@ test("returns feature settings read and write failures", async () => {
   }
 });
 
-function loadCreateInvitationAction() {
+function loadCreateInvitationAction({
+  singleOffer = false,
+  createInvitation = async () => { throw new Error("Invalid package key reached the invitation mutation"); },
+} = {}) {
   const validationSource = ts.transpileModule(
     readFileSync(new URL("../src/lib/validation/invitation.ts", import.meta.url), "utf8"),
     { compilerOptions: { module: ts.ModuleKind.CommonJS } },
@@ -299,16 +302,26 @@ function loadCreateInvitationAction() {
     module: { exports: actionExports },
     require(name) {
       if (name === "next/navigation") {
-        return { redirect: () => { throw new Error("Unexpected redirect"); } };
+        return { redirect: (to) => { throw new Error(to); } };
+      }
+      if (name === "@/lib/marketing/single-offer") {
+        const offer = ts.transpileModule(
+          readFileSync(new URL("../src/lib/marketing/single-offer.ts", import.meta.url), "utf8"),
+          { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+        ).outputText;
+        const offerExports = {};
+        vm.runInNewContext(offer, {
+          exports: offerExports,
+          process: { env: { TEMURAYA_SINGLE_OFFER: singleOffer ? "1" : "0" } },
+          require: (module) => {
+            assert.equal(module, "./price");
+            return { formatRupiah: String };
+          },
+        });
+        return offerExports;
       }
       if (name === "@/lib/validation/invitation") return validationExports;
-      if (name === "@/server/invitations/mutations") {
-        return {
-          createInvitation: async () => {
-            throw new Error("Invalid package key reached the invitation mutation");
-          },
-        };
-      }
+      if (name === "@/server/invitations/mutations") return { createInvitation };
       throw new Error(`Unexpected action import: ${name}`);
     },
   });
@@ -797,4 +810,25 @@ test("rejects invalid package keys in the invitation creation server action", as
   const result = await createInvitationAction({ error: null }, formData);
 
   assert.equal(typeof result.error, "string");
+});
+
+test("single-offer creation always uses the standard package, including stale forms", async () => {
+  const packages = [];
+  const create = loadCreateInvitationAction({
+    singleOffer: true,
+    createInvitation: async (input) => {
+      packages.push(input.packageKey);
+      return { id: "new-invitation" };
+    },
+  });
+  const form = new FormData();
+  form.set("title", "Undangan Uji");
+  form.set("slug", "undangan-uji");
+  form.set("type", "wedding");
+  form.set("themeId", "d290f1ee-6c54-4b01-90e6-d701748f0851");
+
+  await assert.rejects(create({ error: null }, form), /\/admin\/invitations\/new-invitation\/general/);
+  form.set("packageKey", "intimate");
+  await assert.rejects(create({ error: null }, form), /\/admin\/invitations\/new-invitation\/general/);
+  assert.deepEqual(packages, ["grand", "grand"]);
 });
