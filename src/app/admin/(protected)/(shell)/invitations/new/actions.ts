@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 
+import { isSingleOfferEnabled, SINGLE_OFFER_PACKAGE_KEY } from "@/lib/marketing/single-offer";
 import { createInvitationSchema } from "@/lib/validation/invitation";
 import { createInvitation } from "@/server/invitations/mutations";
 
@@ -18,7 +19,7 @@ export async function createInvitationAction(
     slug: formData.get("slug"),
     type: formData.get("type"),
     themeId: formData.get("themeId"),
-    packageKey: formData.get("packageKey"),
+    packageKey: isSingleOfferEnabled() ? SINGLE_OFFER_PACKAGE_KEY : formData.get("packageKey"),
   });
 
   if (!parsed.success) {

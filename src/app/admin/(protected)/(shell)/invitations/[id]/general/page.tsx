@@ -4,6 +4,7 @@ import { FileDrop } from "@/components/admin/file-drop";
 import { FormMessage } from "@/components/admin/form-message";
 import { Panel, PanelBody, PanelFooter, SettingsSection } from "@/components/admin/settings-section";
 import { SubmitButton } from "@/components/admin/submit-button";
+import { isSingleOfferEnabled } from "@/lib/marketing/single-offer";
 import type { PackageKey } from "@/lib/packages/entitlements";
 import { getMediaPublicUrl } from "@/lib/supabase/storage";
 import { getInvitationDetail } from "@/server/invitations/queries";
@@ -76,12 +77,14 @@ export default async function GeneralPage({
         </Panel>
       </SettingsSection>
 
-      <PackageForm
-        invitationId={invitation.id}
-        currentPackage={invitation.package_key as PackageKey}
-        error={packageError}
-        saved={packageSaved === "1"}
-      />
+      {!isSingleOfferEnabled() ? (
+        <PackageForm
+          invitationId={invitation.id}
+          currentPackage={invitation.package_key as PackageKey}
+          error={packageError}
+          saved={packageSaved === "1"}
+        />
+      ) : null}
 
       <SettingsSection
         id="music"

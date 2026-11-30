@@ -1,5 +1,6 @@
 import { formatRupiah } from "./price";
 
+export const SINGLE_OFFER_PACKAGE_KEY = "grand";
 export const SINGLE_OFFER_PRICE_IDR = 150_000;
 export const SINGLE_OFFER_PRICE = formatRupiah(SINGLE_OFFER_PRICE_IDR);
 export const SINGLE_OFFER_INQUIRY = `Halo Temuraya, saya mau tanya cara pesan undangan digital ${SINGLE_OFFER_PRICE} template {template} untuk {acara}.`;

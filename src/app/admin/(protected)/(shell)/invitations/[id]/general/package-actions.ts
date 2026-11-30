@@ -1,12 +1,16 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+
+import { isSingleOfferEnabled } from "@/lib/marketing/single-offer";
 
 import { updatePackageSchema } from "@/lib/validation/invitation";
 import { updateInvitationPackage } from "@/server/invitations/package-policy";
 import { revalidateInvitation } from "@/server/invitations/revalidate";
 
 export async function updateInvitationPackageAction(formData: FormData) {
+  if (isSingleOfferEnabled()) notFound();
+
   const invitationId = String(formData.get("invitationId"));
   const parsed = updatePackageSchema.safeParse({
     invitationId,
