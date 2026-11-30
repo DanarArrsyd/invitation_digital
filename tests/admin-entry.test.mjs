@@ -45,6 +45,7 @@ test("the root is the Temuraya landing page, not a redirect into the admin", () 
 
 test("all admin screens are excluded from search indexing", () => {
   const layout = loadTs("app/admin/layout.tsx", {
+    "@fontsource/instrument-serif/latin-400.css": {},
     "@/components/ui/sonner": { Toaster: () => null },
   });
 

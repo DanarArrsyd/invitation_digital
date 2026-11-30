@@ -15,7 +15,7 @@ export function LoginForm() {
   const errorId = "admin-login-error";
 
   return (
-    <form action={formAction} aria-label="Form masuk admin" className="flex flex-col gap-5">
+    <form action={formAction} aria-label="Form masuk admin" className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">Email</Label>
         <Input
@@ -27,7 +27,7 @@ export function LoginForm() {
           required
           aria-invalid={state.error ? true : undefined}
           aria-describedby={state.error ? errorId : undefined}
-          className="h-12 rounded-xl bg-white px-4"
+          className="h-11 rounded-lg bg-card px-3 text-base"
         />
       </div>
 
@@ -41,7 +41,7 @@ export function LoginForm() {
           required
           aria-invalid={state.error ? true : undefined}
           aria-describedby={state.error ? errorId : undefined}
-          className="h-12 rounded-xl bg-white px-4"
+          className="h-11 rounded-lg bg-card px-3 text-base"
         />
       </div>
 
@@ -54,7 +54,7 @@ export function LoginForm() {
       <Button
         type="submit"
         disabled={isPending}
-        className="mt-1 h-12 rounded-xl bg-[#1f2b25] text-white hover:bg-[#34443b]"
+        className="mt-1 h-11 rounded-lg"
       >
         {isPending ? "Memeriksa akun…" : "Masuk ke dashboard"}
       </Button>

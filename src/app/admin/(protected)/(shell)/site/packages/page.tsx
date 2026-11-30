@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { describePackagePrice } from "@/lib/marketing/price";
+import { isSingleOfferEnabled, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
 import { PACKAGE_DEFINITIONS, PACKAGE_KEYS } from "@/lib/packages/entitlements";
 import { getAdminPackageOffers } from "@/server/marketing/admin-queries";
 
@@ -18,12 +19,15 @@ export const metadata: Metadata = {
 
 export default async function SitePackagesPage() {
   const offers = await getAdminPackageOffers();
+  const singleOffer = isSingleOfferEnabled();
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Paket & Harga"
-        description="Harga yang tampil di situs Temuraya. Kosongkan harga untuk menampilkan “Tanya harga”."
+        title={singleOffer ? "Paket lama" : "Paket & Harga"}
+        description={singleOffer
+          ? `Storefront aktif menampilkan satu harga ${SINGLE_OFFER_PRICE}. Pengaturan di bawah berlaku pada mode paket lama.`
+          : "Harga yang tampil di situs Temuraya. Kosongkan harga untuk menampilkan “Tanya harga”."}
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -61,7 +65,7 @@ export default async function SitePackagesPage() {
               </FormField>
 
               <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5">
-                <Label htmlFor={id("visible")}>Tampilkan di situs</Label>
+                <Label htmlFor={id("visible")}>{singleOffer ? "Tampilkan di mode paket lama" : "Tampilkan di situs"}</Label>
                 <Switch id={id("visible")} name="isVisible" defaultChecked={offer?.is_visible ?? true} />
               </div>
 

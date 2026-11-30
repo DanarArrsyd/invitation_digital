@@ -1,12 +1,12 @@
 # Project Memory
 
-Last updated: 7 November 2026 (Asia/Jakarta)
+Last updated: 30 November 2026 (Asia/Jakarta)
 
 ## Purpose
 
-This is the durable resume checkpoint for the invitation platform. Read it
-after `CLAUDE.md` and before continuing theme work. Approved specifications and
-implementation plans remain the source of truth:
+This file records the current Temuraya release and preserves project
+history. Read `CLAUDE.md` and the latest checkpoint before changing production,
+checkout, or invitation themes. Earlier approved theme references follow:
 
 - `docs/superpowers/specs/2026-09-24-terra-botanica-theme-design.md`
 - `docs/superpowers/plans/2026-09-24-terra-botanica-theme.md`
@@ -17,7 +17,66 @@ implementation plans remain the source of truth:
 - `docs/superpowers/specs/2026-10-20-janji-kota-theme-design.md`
 - `docs/superpowers/specs/2026-10-21-benang-sriwijaya-theme-design.md`
 
-## Checkpoint — 7 November 2026, PR #48 (current state; read this first)
+## Checkpoint — 30 November 2026
+
+**Production** · [Temuraya](https://invitation-digital-delta.vercel.app) is live
+from merge commit `a28e15a` ([PR #52](https://github.com/DanarArrsyd/invitation_digital/pull/52)).
+The same commit was redeployed after setting `TEMURAYA_SINGLE_OFFER=1`
+in Vercel Production. The production alias points to the storefront with
+the heading “Bagikan undangan. Pantau siapa yang hadir.” and Rp150.000.
+Landing, catalogue, template detail, demo and admin login returned HTTP 200.
+The admin dashboard redirects visitors without a session. Checkout and
+the customer portal returned HTTP 404.
+
+**Database rollout** · The production ledger has 45 entries. The release
+applied only `20261129000001` through `20261129000008` and
+`20261130000001` after restoring a backup into PostgreSQL 17 and rehearsing
+the same nine migrations. Production had eight demos, one confirmed
+Temuraya admin, and zero checkout orders at verification. The operator's
+role was checked in the database. A browser login with the operator's
+own account still needs confirmation. Staging has 46 recorded
+migrations. Its baseline and Management API timestamps differ from the
+production history, so verify the target ledger before preparing any
+future migration.
+
+**Commerce and operations**
+
+- The storefront shows one offer at Rp150.000. Keep the accepted payment
+  method as a one-time bank transfer to the business account configured in
+  the admin dashboard. Single-offer copy and pricing live in
+  `src/lib/marketing/single-offer.ts`. The historical package pricing and
+  down-payment terms in earlier checkpoints apply to the legacy storefront.
+- Checkout stores price and bank-account snapshots for each order.
+  Operators verify the transfer before creating the draft and approving
+  customer access. For a closed pilot, the server validates an invitation
+  code against the participant's email and configured SHA-256 digest.
+- The customer portal includes orders, guest management, CSV import and
+  export, manual WhatsApp distribution, RSVP, and access statistics.
+  Customers can request an OTP after the operator approves access.
+  Staging used an Ethereal inbox and synthetic data. A production sender
+  and an approved participant list are still pending.
+- Keep production checkout and portal closed until the owner approves
+  activation, service terms, cancellation and refund rules, and SMTP.
+  Before enabling the pilot, use an empty invite map to allow the
+  operator to set up the business account while blocking new orders.
+  When pausing new orders during the pilot, deactivate the account to
+  keep the admin order queue available.
+- Preserve the database role checks and new RSVP contract in any rollback.
+  Retain the existing invitation URLs and package entitlements.
+
+**Verification** · A clean install, 613 tests, lint, typecheck, build, and
+Vercel Preview passed for the release candidate. Chrome at 390 px rejected
+a wrong pilot code and accepted the valid email/code pair with a staged
+Rp150.000 receipt. The synthetic checkout and OTP fixtures were cleaned up.
+The release dependency audit reported 0 critical, 0 high, and 5 moderate.
+
+**Resume** · Confirm operator login first. Obtain the outstanding business
+and SMTP decisions before opening the paid pilot. See the
+[admin authorization runbook](operations/admin-authorization.md),
+[checkout runbook](operations/checkout.md), and
+[customer portal runbook](operations/customer-portal.md).
+
+## Historical checkpoint — 7 November 2026, PR #48
 
 Verified on 2026-11-07 against `origin/main`, Supabase and the Vercel
 Production deployment. The earlier 7 November checkpoint below still holds

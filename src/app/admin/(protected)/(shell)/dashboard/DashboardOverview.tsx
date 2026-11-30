@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { CalendarCheck, FilePenLine, MailCheck, MessageSquareHeart, Plus } from "lucide-react";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -12,42 +12,42 @@ export function DashboardOverview({
   totals,
 }: Pick<DashboardSummary, "counts" | "totals">) {
   const metrics = [
-    { label: "Undangan terbit", value: counts.published },
-    { label: "Draf undangan", value: counts.draft },
-    { label: "RSVP masuk", value: totals.rsvps },
-    { label: "Ucapan masuk", value: totals.wishes },
+    { label: "Undangan terbit", value: counts.published, icon: CalendarCheck },
+    { label: "Draf undangan", value: counts.draft, icon: FilePenLine },
+    { label: "RSVP masuk", value: totals.rsvps, icon: MailCheck },
+    { label: "Ucapan masuk", value: totals.wishes, icon: MessageSquareHeart },
   ];
 
   return (
-    <header className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <header className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.28fr)]">
+      <div className="grid content-between gap-6 rounded-2xl border border-tr-forest-soft bg-tr-forest p-5 text-tr-paper sm:p-6">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="admin-display text-[clamp(2.6rem,4vw,3.75rem)] leading-[0.98]">Dashboard</h1>
+          <p className="mt-2 text-sm leading-6 text-tr-paper/75">
             {number.format(counts.total)} undangan dikelola
           </p>
         </div>
-        <Link href="/admin/invitations/new" className={cn(buttonVariants({ size: "lg" }), "min-h-11")}>
+        <Link href="/admin/invitations/new" className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "min-h-11 w-fit")}>
           <Plus aria-hidden="true" />
           Undangan baru
         </Link>
       </div>
 
-      <dl className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card sm:grid-cols-4">
-        {metrics.map((metric, index) => (
+      <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border bg-card">
+        {metrics.map(({ label, value, icon: Icon }, index) => (
           <div
-            key={metric.label}
+            key={label}
             className={cn(
-              "flex min-w-0 flex-col gap-1.5 px-4 py-3.5 sm:px-5",
+              "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 gap-y-1 px-3.5 py-3.5 sm:px-4",
               index % 2 === 1 && "border-l",
-              index >= 2 && "border-t sm:border-t-0",
-              index === 2 && "sm:border-l",
+              index >= 2 && "border-t",
             )}
           >
-            <dt className="text-sm text-muted-foreground">{metric.label}</dt>
-            <dd className="text-2xl font-semibold tracking-tight tabular-nums break-words sm:text-3xl">
-              {number.format(metric.value)}
+            <dt className="min-w-0 text-sm text-muted-foreground">{label}</dt>
+            <dd className="col-start-1 text-2xl font-semibold tracking-tight tabular-nums wrap-break-word sm:text-3xl">
+              {number.format(value)}
             </dd>
+            <Icon aria-hidden="true" className="col-start-2 row-start-1 size-4 shrink-0 text-tr-sage" />
           </div>
         ))}
       </dl>

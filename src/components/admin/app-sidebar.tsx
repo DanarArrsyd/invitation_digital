@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BadgePercent, ExternalLink, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, Plus, ReceiptText } from "lucide-react";
+import { ArrowLeft, BadgePercent, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, Plus, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -44,14 +44,17 @@ export function AppSidebar({
   userEmail,
   logoutAction,
   showOrders = false,
+  singleOffer = false,
 }: {
   userEmail: string | null;
   logoutAction: () => Promise<void>;
   showOrders?: boolean;
+  singleOffer?: boolean;
 }) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
   const invitationId = editingInvitationId(pathname);
+  const isOrdersActive = pathname === "/admin/orders" || pathname.startsWith("/admin/orders/");
 
   // The mobile sheet stays open across client navigations unless closed.
   const closeOnMobile = () => {
@@ -81,7 +84,7 @@ export function AppSidebar({
                 return (
                   <SidebarMenuItem key={href}>
                     <SidebarMenuButton
-                      render={<Link href={href} onClick={closeOnMobile} />}
+                      render={<Link href={href} onClick={closeOnMobile} aria-current={isActive ? "page" : undefined} />}
                       isActive={isActive}
                     >
                       <Icon aria-hidden="true" />
@@ -92,7 +95,7 @@ export function AppSidebar({
               })}
               {showOrders ? (
                 <SidebarMenuItem>
-                  <SidebarMenuButton render={<Link href="/admin/orders" onClick={closeOnMobile} />} isActive={pathname.startsWith("/admin/orders")}>
+                  <SidebarMenuButton render={<Link href="/admin/orders" onClick={closeOnMobile} aria-current={isOrdersActive ? "page" : undefined} />} isActive={isOrdersActive}>
                     <ReceiptText aria-hidden="true" />
                     <span>Pesanan</span>
                   </SidebarMenuButton>
@@ -109,21 +112,14 @@ export function AppSidebar({
               {SITE_NAV.map(({ href, label, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
                   <SidebarMenuButton
-                    render={<Link href={href} onClick={closeOnMobile} />}
+                    render={<Link href={href} onClick={closeOnMobile} aria-current={pathname.startsWith(href) ? "page" : undefined} />}
                     isActive={pathname.startsWith(href)}
                   >
                     <Icon aria-hidden="true" />
-                    <span>{label}</span>
+                    <span>{singleOffer && href === "/admin/site/packages" ? "Paket lama" : label}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
-              <SidebarMenuItem>
-                <SidebarMenuButton render={<a href="/" target="_blank" rel="noreferrer" />}>
-                  <ExternalLink aria-hidden="true" />
-                  <span>Lihat situs</span>
-                  <span className="sr-only">(tab baru)</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
