@@ -2,31 +2,27 @@
 
 ## Active Implementation Checkpoint
 
-Before continuing any theme work, read
-[`docs/PROJECT_MEMORY.md`](docs/PROJECT_MEMORY.md), section "Theme identity
-redesign (Oct 2026)". It records the durable task checkpoint (current branch,
-last completed task, where to resume), the commit chain, verification state,
-and open review notes. The linked design spec and implementation plan remain
-authoritative for requirements.
+Run `git fetch` and compare with `origin/main` before trusting this section.
+The latest checkpoint and full history live in
+[`docs/PROJECT_MEMORY.md`](docs/PROJECT_MEMORY.md); operations runbooks are in
+[`docs/operations/`](docs/operations/). If `docs/HANDOFF.md` exists in the
+local checkout, continue from its "Next step".
 
-The theme identity redesign is complete and live: Ivory (PR #14), Terra
-(PR #15, `7750e29`), Midnight (PR #16, `202c787`), Ivory melati fix (PR #17,
-`13d9150`) and Cobalt (PR #18, `d2666b7`). Later templates are live too:
-Kelir Kencana (#28), Rona Cetak (#40), Janji Kota (#45) and Benang Sriwijaya
-(#46), for 8 registered themes, each with a catalogue row and demo. The
-Temuraya launch work (PRs #19–#33) is live. Phase 9 (Commercial Hardening)
-sub-projects 0–2 are done: template audit (#34–#39), error monitoring (#42),
-data lifecycle (#43 retention, #44 deletion). Abuse guards are next.
-Production `main` is `7848b77` (PR #48, 2026-11-07: promotion readiness,
-WhatsApp source attribution, Vercel Web Analytics); the database has 0
-customer invitations. The current checkpoint, open owner to-dos and PR table
-are in `docs/PROJECT_MEMORY.md` "Checkpoint — 7 November 2026, PR #48" and the
-checkpoint below it; operations notes are
-in `docs/operations/`. Run `git fetch` and compare with `origin/main` before
-trusting this checkpoint.
-Branch `design/terra-identity-at0kh3` is reset to `main` after each merge.
-Deferred: Midnight's gold-line chandelier. Ask the user before merging any PR
-(merges to `main` deploy production).
+State on 2026-12-25 (`main` = production = `785ad59`, PR #54):
+
+- **Storefront:** one offer, Rp150.000 one-time (`TEMURAYA_SINGLE_OFFER=1`).
+  Customers ask through WhatsApp.
+- **Checkout and customer portal:** built and tested on staging, closed in
+  production (both return 404). Do not set `TEMURAYA_CHECKOUT` or
+  `TEMURAYA_PORTAL` in production without the owner's approval.
+- **Themes:** 8 registered, each with a catalogue row and demo.
+- **Database:** migrations in this folder and the production ledger have
+  different version numbers. Never push the whole folder to production; see
+  the checkpoint in `docs/PROJECT_MEMORY.md`.
+
+Merges to `main` deploy production: ask the user before merging any PR. This
+GitHub repository is public, so keep customer data, internal drafts and
+security findings out of commits.
 
 Before building any new template, follow `docs/DESIGN.md` §28 (New Template
 Checklist): nav tiers per package, images through `isOptimizableImage`,
@@ -51,7 +47,10 @@ banner colours to `src/lib/og/share-styles.ts`.
 The public marketing site (landing `/`, `/template`, `/template/[themeSlug]`,
 `/demo/[themeSlug]`) shares the forest/paper brand tokens (`--tr-*` in
 `globals.css`) and is managed from admin "Situs Temuraya". It is a catalogue
-with WhatsApp ordering, not customer self-service. See
+with WhatsApp ordering. Transfer checkout (`/template/[themeSlug]/pesan`) and
+the customer portal (`/portal/pelanggan`) sit behind server flags. Admins still
+edit and publish every invitation; customers manage guests, distribution and
+RSVP only. See
 `docs/superpowers/specs/2026-10-05-temuraya-landing-design.md`.
 
 No customer invitation is live yet. The earlier "Rayhana & Febri" invitation

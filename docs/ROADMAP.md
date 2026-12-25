@@ -144,8 +144,9 @@ This is managed-service infrastructure, not customer self-service.
 - Sponsorship, video gallery, advanced RSVP, analytics dashboards, and style
   presets are entitlement placeholders; their product features are future work.
 
-Payments, checkout, package activation, and customer self-service remain in
-future phases below.
+Transfer checkout and the customer portal were added later (November 2026,
+PR #52) behind server flags. A payment gateway and package activation remain
+in future phases below.
 
 ---
 
@@ -446,18 +447,19 @@ Before meaningful paid volume:
 
 # Future Phase — Customer Self Service
 
-Not MVP.
+Built in November 2026, closed in production until the paid pilot is approved:
+
+- customer accounts (email OTP);
+- customer analytics;
+- guest manager with CSV import and export;
+- WhatsApp message generator and manual distribution status.
 
 Possible future features:
 
-- customer accounts;
 - customer editor;
 - payment gateway;
 - package activation;
 - automatic publishing;
-- customer analytics;
-- advanced guest manager;
-- WhatsApp generator;
 - QR invitations;
 - custom domain add-on;
 - template marketplace.

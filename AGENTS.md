@@ -144,11 +144,9 @@ Agents must prioritize:
 
 Do not implement unless explicitly requested:
 
-- customer login;
 - self-service customer editor;
 - drag-and-drop page builder;
-- payment gateway;
-- automatic checkout;
+- payment gateway or automatic payment confirmation;
 - subscription billing;
 - template marketplace;
 - custom domains;
@@ -157,6 +155,10 @@ Do not implement unless explicitly requested:
 - multi-tenant organizations;
 - designer marketplace;
 - advanced analytics warehouse.
+
+Transfer checkout with manual verification and the OTP customer portal were
+approved and built in November 2026. They stay behind server flags; see
+`docs/operations/checkout.md` and `docs/operations/customer-portal.md`.
 
 ---
 
