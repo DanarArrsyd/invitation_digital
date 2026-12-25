@@ -36,13 +36,10 @@ export function CoverGate({
     <div className="bs-gate" data-opened={opened}>
       {canPlayMusic ? <audio ref={audioRef} src={musicUrl ?? undefined} loop preload="none" /> : null}
       <div id="bs-cover" className="bs-cover" aria-hidden={opened || undefined} inert={opened}>
-        <div className="bs-cover-doors" aria-hidden="true"><span /><span /></div>
         <div className="bs-cover-frame">
           <div className="bs-cover-layout">
-            <div className="bs-cover-topline"><span>Temuraya</span><span>Benang Sriwijaya</span></div>
             <div className="bs-cover-title">
-              <span className="bs-cover-weave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-              <p className="bs-label">{label}</p>
+              <p className="bs-cover-label">{label}</p>
               <h1 className="bs-cover-names">
                 {names.length === 2 ? <><span>{names[0]}</span><em>&amp;</em><span>{names[1]}</span></> : displayName}
               </h1>

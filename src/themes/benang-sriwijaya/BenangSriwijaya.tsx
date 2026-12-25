@@ -63,8 +63,8 @@ export function BenangSriwijaya({ invitation, guest }: ThemeComponentProps) {
         navItems={navItems}
       >
         <HeroSection displayName={coupleDisplayName} imageUrl={heroImageUrl} message={invitation.content.openingMessage} />
-        <QuoteSection quote={invitation.content.openingQuote} />
         <CoupleSection people={invitation.people} settings={invitation.theme.settings} invitationType={invitation.type} heading={copy.peopleHeading} />
+        <QuoteSection quote={invitation.content.openingQuote} />
         <EventsSection events={invitation.events} mapsEnabled={invitation.features.maps} timeZone={invitation.timeZone} />
         <CountdownSection
           target={countdownTarget}

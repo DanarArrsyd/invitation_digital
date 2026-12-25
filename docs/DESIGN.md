@@ -885,8 +885,10 @@ boundary are recorded in
 ## 31. Benang Sriwijaya — Theme #008
 
 Benang Sriwijaya follows an abstract woven line through ivory, mangosteen and
-restrained brass. Its cover is an off-centre paper composition; the public
-chapters alternate text and photography along one vertical thread. It takes
+restrained brass. The layout is one length of cloth: a pointed sheet on woven
+ground, borders down both edges, centred chapters closed by triangles,
+interlocking lozenge portraits, formal event dates, a crossing story thread
+and a gallery that widens and narrows. The geometry stays abstract. It takes
 the same normalized data and 18 capabilities as every registered theme, with
 copy for all supported invitation types. See
 `docs/superpowers/specs/2026-10-21-benang-sriwijaya-theme-design.md`.
