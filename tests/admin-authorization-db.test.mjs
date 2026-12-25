@@ -768,3 +768,57 @@ test("access report deduplicates browser events, scopes Grand data, and preserve
   await db.query("update public.invitations set package_key='intimate' where id=$1", [invitation]);
   assert.deepEqual(await report(), []);
 });
+
+test("wishes are limited per browser, personal link and invitation, without exposing the session", async (t) => {
+  const db = await setupCheckout(t);
+  await db.exec("reset role");
+  await db.query(`
+    update public.invitations set status = 'published', expires_at = now()+interval '1 day',
+      settings = '{"features":{"rsvp":true,"wishes":true}}'::jsonb where id = $1
+  `, [draftId]);
+  const { rows: guests } = await db.query(`
+    insert into public.guests(invitation_id, display_name, token)
+    values ($1,'Tamu A','token-a'), ($1,'Tamu B','token-b') returning id
+  `, [draftId]);
+  await db.query("insert into public.wishes(invitation_id,guest_name,message) values ($1,'Lama','Selamat')", [draftId]);
+  await db.exec(migration("20261129000006_atomic_public_rsvp.sql"));
+  await db.exec(migration("20261225000001_wish_rate_limit.sql"));
+
+  await serviceRole(db);
+  const send = (session, guest = null) => db.query(`
+    insert into public.wishes(invitation_id, guest_id, guest_name, message, request_session_id)
+    values ($1,$2,'Tamu','Selamat',$3)
+  `, [draftId, guest, session]);
+
+  for (let i = 0; i < 5; i++) await send(requestId);
+  await assert.rejects(send(requestId), /wish_rate_limit/);
+  await send(requestId2);
+
+  // A personal link is limited even when the browser session changes.
+  for (let i = 0; i < 5; i++) await send(null, guests[0].id);
+  await assert.rejects(send(null, guests[0].id), /wish_rate_limit/);
+  await send(null, guests[1].id);
+
+  await db.exec("update public.wishes set created_at = created_at - interval '11 minutes'");
+  await send(requestId);
+  await send(null, guests[0].id);
+
+  // Without a session or link, the whole invitation shares one cap.
+  await db.query(`
+    insert into public.wishes(invitation_id, guest_name, message)
+    select $1, 'Umum', 'Selamat' from generate_series(1, 59)
+  `, [draftId]);
+  await assert.rejects(send(null), /wish_rate_limit/);
+  await send(null, guests[1].id);
+
+  await asUser(db, "");
+  assert.ok((await db.query("select id, invitation_id, guest_name, message, created_at from public.wishes")).rows.length > 0);
+  await assert.rejects(db.query("select request_session_id from public.wishes"), /permission denied/);
+
+  await asUser(db, adminId);
+  const { rows: [wish] } = await db.query("select * from public.wishes limit 1");
+  assert.equal((await db.query("update public.wishes set is_visible = false where id = $1 returning id", [wish.id])).rows.length, 1);
+  await serviceRole(db);
+  await db.query("update public.invitations set settings = jsonb_set(settings,'{features,wishes}','false'::jsonb) where id = $1", [draftId]);
+  await assert.rejects(send(requestId2), /Ucapan tidak tersedia/);
+});

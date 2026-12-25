@@ -835,6 +835,7 @@ export type Database = {
           invitation_id: string
           is_visible: boolean
           message: string
+          request_session_id: string | null
           updated_at: string
         }
         Insert: {
@@ -845,6 +846,7 @@ export type Database = {
           invitation_id: string
           is_visible?: boolean
           message: string
+          request_session_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -855,6 +857,7 @@ export type Database = {
           invitation_id?: string
           is_visible?: boolean
           message?: string
+          request_session_id?: string | null
           updated_at?: string
         }
         Relationships: [

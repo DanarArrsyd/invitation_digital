@@ -38,6 +38,7 @@ function loadFeatureMutation(packageKey, settings, { readError, writeError } = {
     module: { exports },
     require(name) {
       if (name === "node:crypto") return nodeRequire(name);
+      if (name === "@/lib/invitations/expiry") return { computeExpiresAt() { throw new Error("Unexpected publish"); } };
       if (name === "@/lib/packages/entitlements") return loadEntitlements();
       if (name === "@/lib/supabase/server") return {
         createSupabaseServerClient: async () => ({

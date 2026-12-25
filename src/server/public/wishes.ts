@@ -1,5 +1,6 @@
 import "server-only";
 
+import { isBrowserSession } from "@/lib/analytics/request";
 import { getSessionId } from "@/lib/analytics/session";
 import { isPackageKey, PACKAGE_DEFINITIONS } from "@/lib/packages/entitlements";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -83,17 +84,23 @@ export async function submitWish(input: unknown): Promise<SubmitWishResult> {
     return { ok: false, error: "Ucapan tidak boleh kosong." };
   }
 
+  const sessionId = await getSessionId();
   const { error } = await supabase.from("wishes").insert({
     invitation_id: invitationId,
     guest_id: guestId,
     guest_name: resolvedGuestName,
     message: sanitizedMessage,
     is_visible: true,
+    // Used by the database rate limit; a personal link is limited by its guest.
+    request_session_id: !guestId && isBrowserSession(sessionId) ? sessionId : null,
   });
 
   if (error) {
     if (error.code === "P0001" && error.message === WISH_UNAVAILABLE_MESSAGE) {
       return { ok: false, error: WISH_UNAVAILABLE_MESSAGE };
+    }
+    if (error.code === "P0001" && error.message === "wish_rate_limit") {
+      return { ok: false, error: "Terlalu banyak ucapan. Tunggu sebentar lalu coba lagi." };
     }
     return { ok: false, error: "Gagal mengirim ucapan. Coba lagi." };
   }
@@ -102,7 +109,7 @@ export async function submitWish(input: unknown): Promise<SubmitWishResult> {
   await trackEvent({
     invitationId,
     eventType: "wish_submitted",
-    sessionId: await getSessionId(),
+    sessionId,
     guestId,
   });
 
