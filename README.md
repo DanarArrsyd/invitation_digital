@@ -72,6 +72,7 @@ Motion, Supabase Postgres/Auth/Storage, Zod, Cloudflare Turnstile, dan Vercel.
 | Lokasi | Isi |
 | --- | --- |
 | `src/app/(marketing)` dan `src/app/demo` | Landing, katalog, detail desain, checkout, dan demo. |
+| `src/app/simulasi` | Simulasi alur pemesanan untuk presentasi. Memakai data contoh, tidak menulis data, dan tidak diindeks. |
 | `src/app/(public)/[slug]` dan `src/themes` | Undangan publik, personalisasi, RSVP, serta registry dan implementasi tema. |
 | `src/app/admin` dan `src/app/portal` | Backoffice operator, pesanan, dan portal pelanggan. |
 | `src/server` dan `src/proxy.ts` | Otorisasi, logika domain, penyegaran sesi, dan cookie analytics. |
