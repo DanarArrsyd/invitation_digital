@@ -20,6 +20,7 @@ export const RESERVED_INVITATION_SLUGS = [
   "privasi",
   "qa-matrix",
   "robots",
+  "simulasi",
   "sitemap",
   "syarat",
   "template",
