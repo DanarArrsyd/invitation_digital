@@ -903,8 +903,10 @@ architectural lines, and a small warm light in an otherwise mineral palette.
 Concrete white, asphalt, steel, fog, and sodium amber distinguish it from the
 Nusantara, garden, ballroom, Riviera, wayang, and print-suite directions.
 Space Grotesk carries names and wayfinding; Source Serif 4 carries personal
-lines. The dark cover opens into a daylight portrait, clear people and event
-chapters, a mixed-ratio photo walk, guest interactions, and an evening closing.
+lines. The layout is one route: two lines on the cover join at the date, an
+amber line links every chapter as a stop, events read as a timetable, the
+countdown as a departure board, the gallery as train windows, RSVP as a
+boarding pass, and the line ends at the closing.
 
 The theme uses the shared 18-capability manifest, event-type copy, package
 navigation, forms, lightbox, calendar, and image fallback behavior. Details and

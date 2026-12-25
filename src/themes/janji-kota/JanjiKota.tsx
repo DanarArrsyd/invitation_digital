@@ -63,7 +63,6 @@ export function JanjiKota({ invitation, guest }: ThemeComponentProps) {
         navItems={navItems}
       >
         <HeroSection displayName={coupleDisplayName} imageUrl={heroImageUrl} message={invitation.content.openingMessage} />
-        <QuoteSection quote={invitation.content.openingQuote} />
         <CoupleSection people={invitation.people} settings={invitation.theme.settings} invitationType={invitation.type} heading={copy.peopleHeading} />
         <EventsSection events={invitation.events} mapsEnabled={invitation.features.maps} timeZone={invitation.timeZone} />
         <CountdownSection
@@ -75,6 +74,7 @@ export function JanjiKota({ invitation, guest }: ThemeComponentProps) {
         <DressCodeSection dressCode={dressCode} />
         {invitation.features.story ? <StorySection stories={invitation.stories} heading={copy.storyHeading} /> : null}
         {invitation.features.gallery ? <GallerySection gallery={invitation.gallery} displayName={coupleDisplayName} /> : null}
+        <QuoteSection quote={invitation.content.openingQuote} />
         <LivestreamSection events={invitation.events} enabled={invitation.features.livestream} />
         {invitation.features.rsvp ? <RsvpSection invitationId={invitation.id} slug={invitation.slug} guestToken={guest?.token ?? null} guestName={guestDisplayName} /> : null}
         {invitation.features.wishes ? <WishesSection invitationId={invitation.id} slug={invitation.slug} guestToken={guest?.token ?? null} guestName={guestDisplayName} wishes={invitation.wishes} prompt={copy.wishesPrompt} timeZone={invitation.timeZone} /> : null}

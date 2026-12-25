@@ -36,18 +36,18 @@ export function CoverGate({
     <div className="jk-gate" data-opened={opened}>
       {canPlayMusic ? <audio ref={audioRef} src={musicUrl ?? undefined} loop preload="none" /> : null}
       <div id="jk-cover" className="jk-cover" aria-hidden={opened || undefined} inert={opened}>
-        <div className="jk-cover-doors" aria-hidden="true"><span /><span /></div>
         <div className="jk-cover-frame">
           <div className="jk-cover-layout">
-            <div className="jk-cover-topline"><span>Temuraya</span><span>Janji Kota / sebuah pertemuan</span></div>
-            <div className="jk-cover-title">
-              <span className="jk-cover-lamp" aria-hidden="true" />
-              <p className="jk-label">{label}</p>
-              <h1 className="jk-cover-names">
-                {names.length === 2 ? <><span>{names[0]}</span><em>&amp;</em><span>{names[1]}</span></> : displayName}
-              </h1>
-              {dateLabel ? <time className="jk-cover-date" dateTime={eventDate ?? undefined}>{dateLabel}</time> : null}
-            </div>
+            <p className="jk-cover-label">{label}</p>
+            <h1 className="jk-cover-names" data-count={names.length === 2 ? 2 : 1}>
+              {names.length === 2 ? <><span>{names[0]}</span><span className="sr-only"> &amp; </span><span>{names[1]}</span></> : <span>{displayName}</span>}
+            </h1>
+            {/* Two routes that become one; a single line when the invitation has one name. */}
+            <svg className="jk-cover-route" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              {names.length === 2 ? <path className="jk-route-steel" d="M285 0V60Q285 100 245 100H190Q150 100 150 140V200" /> : null}
+              <path className="jk-route-lamp" d="M15 0V60Q15 100 55 100H110Q150 100 150 140V200" />
+            </svg>
+            <div className="jk-cover-stop">{dateLabel ? <time dateTime={eventDate ?? undefined}>{dateLabel}</time> : <span>Tanggal menyusul</span>}</div>
             <div className="jk-cover-recipient">
               <div><p>Kepada Yth.</p><p className="jk-guest-name">{guestDisplayName || "Bapak/Ibu/Saudara/i"}</p></div>
               <button type="button" className="jk-action" onClick={openInvitation} disabled={opened} aria-controls="jk-content">Buka Undangan</button>

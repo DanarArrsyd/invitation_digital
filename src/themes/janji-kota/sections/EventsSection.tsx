@@ -29,15 +29,16 @@ export function EventsSection({ events, mapsEnabled, timeZone }: {
           const start = normalizedEventTime(event.startTime);
           const end = normalizedEventTime(event.endTime);
           const mapUrl = mapsEnabled ? usableExternalUrl(event.mapsUrl) : null;
+          // One date sign per day, like a timetable; later stops that day keep it for screen readers only.
+          const sameDay = index > 0 && events[index - 1].eventDate === event.eventDate;
           return (
             <li key={event.id} data-event-item={event.id} className="jk-event">
-              <div className="jk-event-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
-              <div className="jk-event-main">
-                <h3>{event.title}</h3>
-                {dateIsValid ? <time dateTime={event.eventDate}>{new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${event.eventDate}T00:00:00Z`))}</time> : null}
-                {start ? <p className="jk-event-time">{`${start}${end ? ` – ${end}` : ""} ${timeZoneLabel(timeZone)}`}</p> : null}
+              <div className={sameDay ? "sr-only" : "jk-event-date"}>
+                {dateIsValid ? <time dateTime={event.eventDate}>{new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${event.eventDate}T00:00:00Z`))}</time> : null}
               </div>
+              {start ? <p className="jk-event-time"><strong>{start}</strong>{`${end ? ` – ${end}` : ""} ${timeZoneLabel(timeZone)}`}</p> : null}
               <div className="jk-event-place">
+                <h3>{event.title}</h3>
                 {event.venueName ? <p className="jk-event-venue">{event.venueName}</p> : null}
                 {event.address ? <p className="jk-event-address">{event.address}</p> : null}
                 {mapUrl ? <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="jk-text-action" aria-label={`Buka Maps untuk ${event.title}`}>Buka Maps <ExternalArrowIcon /></a> : null}
