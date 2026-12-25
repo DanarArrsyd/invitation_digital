@@ -16,7 +16,7 @@ export function StorySection({ stories, heading }: { stories: InvitationStory[];
             : null;
           return (
             <li key={story.id} className={`rc-story-entry${story.imageUrl ? "" : " rc-story-text-only"}`}>
-              {story.imageUrl ? <EditorialImage src={story.imageUrl} alt={`Kenangan ${story.title}`} sizes="(min-width: 1360px) 620px, (min-width: 768px) 48vw, 88vw" aspectRatio="4 / 3" /> : null}
+              {story.imageUrl ? <EditorialImage src={story.imageUrl} alt={`Kenangan ${story.title}`} sizes="(min-width: 768px) 58vw, 86vw" aspectRatio="4 / 3" /> : null}
               <div className="rc-story-copy">
                 {story.yearLabel?.trim() ? <p className="rc-story-date">{story.yearLabel}</p> : dateLabel ? <time className="rc-story-date" dateTime={story.storyDate ?? undefined}>{dateLabel}</time> : null}
                 <h3>{story.title}</h3>

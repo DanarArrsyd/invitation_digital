@@ -36,7 +36,7 @@ function CountdownClock({ target }: { target: number }) {
   return (
     <dl className="rc-countdown-units" aria-label="Waktu menuju acara">
       {units.map(({ label, key, value }) => (
-        <div key={key}>
+        <div key={key} data-lead={key === "days" || undefined}>
           <dt>{label}</dt>
           <dd data-unit={key} suppressHydrationWarning>{String(value).padStart(2, "0")}</dd>
         </div>

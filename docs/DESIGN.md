@@ -872,10 +872,11 @@ Rona Cetak treats the invitation as a contemporary two-colour print suite.
 Warm paper, raspberry ink and restrained coral replace the palace, garden,
 ballroom, coast and wayang motifs of the five earlier themes. Archivo makes
 the names, numbered event programme and navigation direct and readable;
-Instrument Serif italic is used sparingly as an accent. The cover is a stack
-of offset sheets with a clear open action. The public page follows with a
-3:4 editorial portrait, programme rows, rectangular gallery prints, reply
-slip forms and a raspberry closing sheet.
+Instrument Serif italic is used sparingly as an accent. The layout is a poster
+magazine: a flooded coral cover, headline strips over a 3:4 portrait, a
+colour-blocked couple spread, story before the programme, tear-off event
+tickets on a sideways strip, a full-width day count, a dark contact-sheet
+gallery and poster-size RSVP answers.
 
 The theme uses the shared 18-capability manifest, event-type copy deck,
 navigation selection, forms and lightbox. Its own visual design and release

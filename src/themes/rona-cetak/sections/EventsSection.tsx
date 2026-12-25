@@ -11,6 +11,18 @@ import { ExternalArrowIcon } from "@/themes/shared/action-icons";
 import { Section } from "../components/Section";
 import { SectionHeading } from "../components/SectionHeading";
 
+/** The day fills the ticket; month and year follow on their own line. */
+function TicketDate({ value }: { value: string }) {
+  const date = new Date(`${value}T00:00:00Z`);
+  const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" }).format(date);
+  return (
+    <time dateTime={value}>
+      <span className="rc-event-day">{format({ day: "numeric" })}</span>{" "}
+      <span>{format({ month: "long", year: "numeric" })}</span>
+    </time>
+  );
+}
+
 export function EventsSection({ events, mapsEnabled, timeZone }: {
   events: InvitationEvent[];
   mapsEnabled: boolean;
@@ -23,7 +35,8 @@ export function EventsSection({ events, mapsEnabled, timeZone }: {
       <SectionHeading id="rc-acara-heading" title="Rangkaian acara">
         <p>Informasi acara untuk hadir dan berbagi waktu bersama.</p>
       </SectionHeading>
-      <ol className="rc-event-list">
+      {/* Tickets sit side by side; the strip itself takes focus so keyboards can scroll it. */}
+      <ol className="rc-event-list" data-count={events.length} tabIndex={events.length > 1 ? 0 : undefined} aria-label={events.length > 1 ? "Tiket acara, geser untuk melihat semua" : undefined}>
         {events.map((event, index) => {
           const dateIsValid = validEventDate(event.eventDate);
           const start = normalizedEventTime(event.startTime);
@@ -31,10 +44,10 @@ export function EventsSection({ events, mapsEnabled, timeZone }: {
           const mapUrl = mapsEnabled ? usableExternalUrl(event.mapsUrl) : null;
           return (
             <li key={event.id} data-event-item={event.id} className="rc-event">
-              <div className="rc-event-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
               <div className="rc-event-main">
+                <p className="rc-event-index">{`${index + 1} dari ${events.length}`}</p>
                 <h3>{event.title}</h3>
-                {dateIsValid ? <time dateTime={event.eventDate}>{new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${event.eventDate}T00:00:00Z`))}</time> : null}
+                {dateIsValid ? <TicketDate value={event.eventDate} /> : null}
                 {start ? <p className="rc-event-time">{`${start}${end ? ` – ${end}` : ""} ${timeZoneLabel(timeZone)}`}</p> : null}
               </div>
               <div className="rc-event-place">

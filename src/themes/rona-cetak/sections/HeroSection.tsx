@@ -1,7 +1,7 @@
 import { EditorialImage } from "../components/EditorialImage";
 import { Section } from "../components/Section";
 
-/** Title block first, then the 3:4 portrait (DESIGN.md §9 hero photo rule). */
+/** Magazine front page: headline strips first, then the edge-to-edge 3:4 portrait they overlap (DESIGN.md §9). */
 export function HeroSection({ displayName, imageUrl, message }: {
   displayName: string;
   imageUrl: string | null;
@@ -9,8 +9,7 @@ export function HeroSection({ displayName, imageUrl, message }: {
 }) {
   const copy = (
     <div className="rc-hero-copy">
-      <h2 id="rc-hero-heading" className="rc-script">{displayName}</h2>
-      {message?.trim() ? <p>{message}</p> : null}
+      <h2 id="rc-hero-heading" className="rc-script"><span className="rc-strip">{displayName}</span></h2>
     </div>
   );
   return (
@@ -18,12 +17,13 @@ export function HeroSection({ displayName, imageUrl, message }: {
       {imageUrl ? (
         <>
           {copy}
-          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 1360px) 492px, (min-width: 768px) 40vw, 88vw" aspectRatio="3 / 4" eager className="rc-hero-image" />
+          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 768px) 50vw, 100vw" aspectRatio="3 / 4" eager className="rc-hero-image" />
+          {message?.trim() ? <p className="rc-hero-message">{message}</p> : null}
         </>
       ) : (
         <>
-          <span className="rc-hero-mark" aria-hidden="true">R / C</span>
           {copy}
+          {message?.trim() ? <p className="rc-hero-message">{message}</p> : null}
         </>
       )}
     </Section>

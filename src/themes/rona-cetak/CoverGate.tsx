@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useInvitationCover } from "@/themes/shared/use-invitation-cover";
 import { FloatingNav, type NavItem } from "./components/FloatingNav";
 
@@ -31,6 +31,8 @@ export function CoverGate({
     useInvitationCover({ invitationId, musicEnabled, musicUrl });
   const dateLabel = formatEventDate(eventDate);
   const names = displayName.split(/\s+&\s+/);
+  // The longest word decides how large the poster can set the names.
+  const longestWord = Math.max(4, ...displayName.split(/\s+/).map((word) => word.length));
 
   return (
     <div className="rc-gate" data-opened={opened}>
@@ -38,14 +40,12 @@ export function CoverGate({
       <div id="rc-cover" className="rc-cover" aria-hidden={opened || undefined} inert={opened}>
         <div className="rc-cover-sheet">
           <div className="rc-cover-layout">
-            <div className="rc-cover-topline"><span>Temuraya</span><span>Undangan / 01</span></div>
             <div className="rc-cover-title">
-              <p className="rc-label">{label}</p>
-              <h1 className="rc-cover-names">
+              <h1 className="rc-cover-names" style={{ "--rc-longest": longestWord } as CSSProperties}>
                 {names.length === 2 ? <><span>{names[0]}</span><em>&amp;</em><span>{names[1]}</span></> : displayName}
               </h1>
-              {dateLabel ? <time className="rc-cover-date" dateTime={eventDate ?? undefined}>{dateLabel}</time> : null}
             </div>
+            <div className="rc-cover-topline"><p>{label}</p>{dateLabel ? <time dateTime={eventDate ?? undefined}>{dateLabel}</time> : null}</div>
             <div className="rc-cover-recipient">
               <div><p>Kepada Yth.</p><p className="rc-guest-name">{guestDisplayName || "Bapak/Ibu/Saudara/i"}</p></div>
               <button type="button" className="rc-action" onClick={openInvitation} disabled={opened} aria-controls="rc-content">Buka Undangan</button>
