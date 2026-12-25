@@ -14,6 +14,9 @@ type PublicInvitationPageProps = {
   searchParams: Promise<{ guest?: string }>;
 };
 
+/** Invitations hold names, addresses and bank accounts: shared by link, never searchable. */
+const PRIVATE_ROBOTS: Metadata["robots"] = { index: false, follow: false };
+
 export async function generateMetadata({
   params,
 }: Pick<PublicInvitationPageProps, "params">): Promise<Metadata> {
@@ -24,7 +27,7 @@ export async function generateMetadata({
     return {
       title: "Undangan tidak tersedia",
       description: "Undangan digital ini tidak tersedia.",
-      robots: { index: false, follow: false },
+      robots: PRIVATE_ROBOTS,
     };
   }
 
@@ -33,6 +36,7 @@ export async function generateMetadata({
   return {
     title: share.title,
     description: share.description,
+    robots: PRIVATE_ROBOTS,
     openGraph: {
       type: "website",
       locale: "id_ID",
