@@ -362,9 +362,14 @@ wishes
 - guest_name text NOT NULL
 - message text NOT NULL
 - is_visible boolean NOT NULL DEFAULT true
+- request_session_id uuid (not readable by anon)
 - created_at timestamptz
 - updated_at timestamptz
 ```
+
+The insert trigger `enforce_invitation_wish_access` limits public wishes: 5
+per 10 minutes for one personal link or one browser session, and 60 per minute
+per invitation for wishes without a personal link.
 
 Public page only fetches:
 

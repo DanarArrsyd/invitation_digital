@@ -84,6 +84,7 @@ function loadSubmitters(supabase, turnstileCalls) {
     "@/lib/validation/public-rsvp": loadTs("lib/validation/public-rsvp.ts", { zod: nodeRequire("zod") }),
   });
   const { submitWish } = loadTs("server/public/wishes.ts", {
+    "@/lib/analytics/request": loadTs("lib/analytics/request.ts"),
     ...shared,
     "@/lib/validation/public-wish": loadTs("lib/validation/public-wish.ts", { zod: nodeRequire("zod") }),
     "@/lib/packages/entitlements": entitlements,
