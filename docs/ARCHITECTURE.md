@@ -268,7 +268,29 @@ The SQL guard mirrors the typed registry and must change with any package
 matrix revision. Gallery upload preflight still operates per batch, so two
 simultaneous batches may partially complete; there is no batch reservation.
 Future capabilities in the registry do not imply their product features are
-implemented. Customer self-service and payments remain outside this foundation.
+implemented.
+
+---
+
+## 5.2. Orders and Customer Portal
+
+Server flags in `src/lib/marketing/single-offer.ts` gate this domain, and each
+flag needs the previous one: `TEMURAYA_SINGLE_OFFER`, `TEMURAYA_CHECKOUT`,
+`TEMURAYA_PORTAL`.
+
+```text
+/template/[themeSlug]/pesan   order with price and bank-account snapshot
+→ /admin/orders               admin verifies the transfer
+→ create draft                one order owns one invitation
+→ admin edits and publishes
+→ admin approves access       customer signs in at /portal/pelanggan with OTP
+→ customer                    guests, CSV, WhatsApp distribution, RSVP, stats
+```
+
+Payments are manual bank transfers; there is no gateway. State changes go
+through Postgres functions that check the admin role or the order's owner.
+Runbooks: `docs/operations/checkout.md` and
+`docs/operations/customer-portal.md`.
 
 ---
 

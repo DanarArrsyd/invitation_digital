@@ -616,9 +616,17 @@ public invitation loader.
 
 ### Admin
 
-Authenticated admins can manage invitations.
+Admins are Auth users with `app_metadata.temuraya_role = "admin"`. Policies
+check it through `temuraya_private.is_admin()`. A signed-in session alone is
+not an admin, because portal customers are signed in too. See
+`docs/operations/admin-authorization.md`.
 
-For MVP with one admin, policies can be simple but must still require authenticated identity.
+### Orders and customer portal
+
+`checkout_payment_account`, `checkout_customers`, `checkout_orders` and
+`checkout_payments` are readable by admins; customers read only rows they own.
+Writes go through the functions in migrations `20261129000002` to
+`20261130000001`.
 
 ---
 

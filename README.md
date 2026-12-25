@@ -8,20 +8,20 @@ presentasi dan bagian yang sesuai desainnya.
 
 [Temuraya Production](https://invitation-digital-delta.vercel.app)
 
-## Status per 30 November 2026
+## Status per 25 Desember 2026
 
 | Area | Status |
 | --- | --- |
-| Kode aplikasi | [PR #52](https://github.com/DanarArrsyd/invitation_digital/pull/52) sudah masuk `main` melalui commit `a28e15a`. |
+| Kode aplikasi | `main` dan Production berada di `785ad59` ([PR #54](https://github.com/DanarArrsyd/invitation_digital/pull/54)). |
 | Storefront | Landing baru dengan judul “Bagikan undangan. Pantau siapa yang hadir.” dan satu harga Rp150.000 tampil di Production. Katalog, detail desain, dan demo tersedia. |
 | Checkout dan portal | Terimplementasi dan diuji di staging. Kedua rute mengembalikan HTTP 404 di Production sesuai persetujuan rollout awal. |
 | Database | Sembilan migrasi restrukturisasi sudah diterapkan ke Production. Ledger Production berisi 45 migrasi dan satu operator terkonfirmasi memiliki role admin Temuraya. |
-| Verifikasi | 613 tes, lint, typecheck, build, dan Vercel Preview lulus pada kandidat rilis. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Login operator dengan akun asli masih menunggu verifikasi browser. |
+| Verifikasi | 615 tes, lint, typecheck, build, dan Vercel Preview lulus pada kandidat rilis. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Login operator dengan akun asli masih menunggu verifikasi browser. |
 
 ## Lanjut dari sini
 
 1. Baca [aturan Claude](CLAUDE.md), [aturan agen](AGENTS.md), dan
-   [checkpoint Project Memory](docs/PROJECT_MEMORY.md#checkpoint--30-november-2026).
+   [checkpoint Project Memory](docs/PROJECT_MEMORY.md#checkpoint--25-december-2026).
 2. Verifikasi login operator Production melalui browser sebelum mengatur
    rekening bisnis atau mengubah flag checkout.
 3. Konfirmasi peserta, cakupan layanan, ketentuan pembatalan dan refund,

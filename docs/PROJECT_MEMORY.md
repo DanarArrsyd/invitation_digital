@@ -1,6 +1,6 @@
 # Project Memory
 
-Last updated: 30 November 2026 (Asia/Jakarta)
+Last updated: 25 December 2026 (Asia/Jakarta)
 
 ## Purpose
 
@@ -16,6 +16,18 @@ checkout, or invitation themes. Earlier approved theme references follow:
 - `docs/superpowers/plans/2026-10-01-cobalt-riviera-theme.md`
 - `docs/superpowers/specs/2026-10-20-janji-kota-theme-design.md`
 - `docs/superpowers/specs/2026-10-21-benang-sriwijaya-theme-design.md`
+
+## Checkpoint — 25 December 2026
+
+Production and `main` are at `785ad59` (PR #54). PR #53 aligned the storefront
+and admin styling. PR #54 hides package choices in the admin while the single
+offer is on and creates new invitations as Grand. Landing, catalogue, demo and
+admin login return 200; checkout and the portal return 404.
+
+A repository cleanup removed unused code, merged local branches and stale
+worktrees, and aligned the agent docs with the checkout and portal code. No
+product behavior changed. The checkpoint below still describes the database
+rollout and what blocks the paid pilot.
 
 ## Checkpoint — 30 November 2026
 
