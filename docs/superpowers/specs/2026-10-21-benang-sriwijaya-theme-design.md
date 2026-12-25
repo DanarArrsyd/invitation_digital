@@ -14,15 +14,24 @@ The visual hierarchy is names → date → guest greeting/action on the cover, t
 - Cormorant Garamond for names and editorial headings; Manrope for body and controls; Tenor Sans for small inscriptions.
 - Body text at least 16px. Small labels do not carry essential information alone.
 
-## Storyboard
+## Storyboard (revised 26 December 2026: "selembar kain")
 
-1. Cover: an upright ivory sheet framed by a pair of hairline woven rails; off-centre names, date, recipient, and a visible opening button. Opening pulls the two rails apart.
-2. Hero: words first, then a 3:4 portrait inset beside the central thread.
-3. People: alternating portrait/copy compositions, including parent names where provided.
-4. Events: a vertical programme with a date on the thread and clear venue, time, Maps, calendar and livestream actions.
-5. Story and gallery: alternating large photographs and quieter captions; short galleries remain balanced.
-6. RSVP and wishes: flat ivory reading surfaces on mangosteen, with clear form states and Turnstile inside each form.
-7. Closing: the thread ends in one small knot-like geometric mark; no claimed cultural symbolism.
+The first version shared its section layouts with Rona Cetak and Janji Kota.
+The owner approved a new composition: the page is one length of cloth. Palette,
+type and data contract stay the same. Lozenges, triangles and stitches are
+abstract geometry; the theme claims no cultural symbol.
+
+1. Cover: a pointed ivory sheet on woven ground. Opening parts the cloth from the centre.
+2. Page: a woven border runs down both edges, every chapter is centred, and a row of triangles closes each one.
+3. Hero: names first, then a 3:4 portrait under a pointed top.
+4. People: two square portraits interlock as lozenges with the names side by side below. One person, three or more, or a missing photo stands one by one.
+5. Quote on mangosteen, after the people.
+6. Events: weekday and month flank a large day, then title, time and place.
+7. Countdown and dress code as rows of lozenges.
+8. Story: photo and text swap sides, and a thread crosses between memories.
+9. Gallery: rows of one, two, three and two photos at their own ratios.
+10. RSVP on a pointed sheet; wishes and accounts centred.
+11. Closing mirrors the hero.
 
 Use the normalized invitation view model and shared copy deck, nav tiers, forms, media optimization, music/cover hook and lightbox. Empty optional sections vanish. All 18 capabilities remain available. Support 320px, 390px, tablet, desktop, long names and venues, reduced motion and expired invitations. No database queries inside the theme.
 

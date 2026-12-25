@@ -12,17 +12,19 @@ export function CoupleSection({ people, settings, invitationType, heading }: {
   heading: string;
 }) {
   if (people.length === 0) return null;
+  // Two portraits interlock like woven lozenges; any other set stands one by one.
+  const interlocked = people.length === 2 && people.every((person) => person.photoUrl);
   return (
     <Section id="bs-mempelai" labelledBy="bs-couple-heading" className="bs-couple">
       <SectionHeading id="bs-couple-heading" title={heading} />
-      <div className="bs-people">
+      <div className="bs-people" data-interlocked={interlocked || undefined}>
         {people.map((person) => {
           const instagram = getPersonInstagram(settings, person.id);
           const parents = [person.fatherName, person.motherName].filter((name) => name?.trim());
           const parentLine = parentLineFor(invitationType, person.role);
           return (
             <article key={person.id} className={`bs-person${person.photoUrl ? "" : " bs-person-text-only"}`}>
-              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="(min-width: 1360px) 520px, (min-width: 768px) 42vw, 88vw" className="bs-person-portrait" /> : null}
+              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="(min-width: 768px) 30rem, 66vw" aspectRatio="1 / 1" className="bs-person-portrait" /> : null}
               <div className="bs-person-copy">
                 <h3 className="bs-script">{person.fullName}</h3>
                 {parents.length > 0 && parentLine ? (

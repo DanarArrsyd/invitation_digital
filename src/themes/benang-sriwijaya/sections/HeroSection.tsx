@@ -10,7 +10,6 @@ export function HeroSection({ displayName, imageUrl, message }: {
   const copy = (
     <div className="bs-hero-copy">
       <h2 id="bs-hero-heading" className="bs-script">{displayName}</h2>
-      {message?.trim() ? <p>{message}</p> : null}
     </div>
   );
   return (
@@ -18,12 +17,13 @@ export function HeroSection({ displayName, imageUrl, message }: {
       {imageUrl ? (
         <>
           {copy}
-          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 1360px) 492px, (min-width: 768px) 40vw, 88vw" aspectRatio="3 / 4" eager className="bs-hero-image" />
+          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 768px) 34rem, 90vw" aspectRatio="3 / 4" eager className="bs-hero-image" />
+          {message?.trim() ? <p className="bs-hero-message">{message}</p> : null}
         </>
       ) : (
         <>
-          <span className="bs-hero-mark" aria-hidden="true">B / S</span>
           {copy}
+          {message?.trim() ? <p className="bs-hero-message">{message}</p> : null}
         </>
       )}
     </Section>

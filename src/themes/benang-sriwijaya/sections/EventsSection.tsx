@@ -11,6 +11,19 @@ import { ExternalArrowIcon } from "@/themes/shared/action-icons";
 import { Section } from "../components/Section";
 import { SectionHeading } from "../components/SectionHeading";
 
+/** Weekday and month flank the day, as on a formal invitation. */
+function EventDate({ value }: { value: string }) {
+  const date = new Date(`${value}T00:00:00Z`);
+  const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" }).format(date);
+  return (
+    <time className="bs-event-date" dateTime={value}>
+      <span>{format({ weekday: "long" })}</span>{" "}
+      <strong>{format({ day: "numeric" })}</strong>{" "}
+      <span>{format({ month: "long", year: "numeric" })}</span>
+    </time>
+  );
+}
+
 export function EventsSection({ events, mapsEnabled, timeZone }: {
   events: InvitationEvent[];
   mapsEnabled: boolean;
@@ -24,17 +37,16 @@ export function EventsSection({ events, mapsEnabled, timeZone }: {
         <p>Informasi acara untuk hadir dan berbagi waktu bersama.</p>
       </SectionHeading>
       <ol className="bs-event-list">
-        {events.map((event, index) => {
+        {events.map((event) => {
           const dateIsValid = validEventDate(event.eventDate);
           const start = normalizedEventTime(event.startTime);
           const end = normalizedEventTime(event.endTime);
           const mapUrl = mapsEnabled ? usableExternalUrl(event.mapsUrl) : null;
           return (
             <li key={event.id} data-event-item={event.id} className="bs-event">
-              <div className="bs-event-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
               <div className="bs-event-main">
+                {dateIsValid ? <EventDate value={event.eventDate} /> : null}
                 <h3>{event.title}</h3>
-                {dateIsValid ? <time dateTime={event.eventDate}>{new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${event.eventDate}T00:00:00Z`))}</time> : null}
                 {start ? <p className="bs-event-time">{`${start}${end ? ` – ${end}` : ""} ${timeZoneLabel(timeZone)}`}</p> : null}
               </div>
               <div className="bs-event-place">

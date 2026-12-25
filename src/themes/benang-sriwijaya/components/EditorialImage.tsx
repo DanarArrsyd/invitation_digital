@@ -18,7 +18,7 @@ export function EditorialImage({ src, alt, sizes, aspectRatio = "4 / 5", eager =
     <div className={`bs-media ${className}`} style={{ aspectRatio }}>
       {failedSource === src ? (
         <div className="bs-image-fallback" role="img" aria-label={alt}>
-          <span className="bs-image-fallback-mark" aria-hidden="true">J / K</span>
+          <span className="bs-image-fallback-mark" aria-hidden="true">B / S</span>
           <span aria-hidden="true">Foto tidak dapat dimuat</span>
         </div>
       ) : (
