@@ -60,6 +60,7 @@ test("the admin mutation returns the database capacity error unchanged", async (
     module: { exports: mutations },
     require(name) {
       if (name === "node:crypto") return nodeRequire(name);
+      if (name === "@/lib/invitations/expiry") return { computeExpiresAt() { throw new Error("Unexpected publish"); } };
       if (name === "@/lib/packages/entitlements") return entitlements;
       if (name === "@/lib/supabase/server") {
         return {

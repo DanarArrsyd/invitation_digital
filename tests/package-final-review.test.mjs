@@ -44,6 +44,7 @@ test("event edit scopes the row to its existing invitation and never sends a new
     return { update(payload) { updatePayload = payload; return query; } };
   } };
   const { upsertEvent } = loadTs("server/invitations/mutations.ts", {
+    "@/lib/invitations/expiry": loadTs("lib/invitations/expiry.ts"),
     "@/lib/packages/entitlements": entitlements,
     "@/lib/supabase/server": { createSupabaseServerClient: async () => supabase },
   });
@@ -93,6 +94,7 @@ function loadWishAction({ packageKey, wishesEnabled, published = true, writeErro
   } };
   const schema = loadTs("lib/validation/public-wish.ts", { zod: nodeRequire("zod") });
   const { submitWish } = loadTs("server/public/wishes.ts", {
+    "@/lib/analytics/request": loadTs("lib/analytics/request.ts"),
     "@/lib/analytics/session": { getSessionId: async () => "session" },
     "@/lib/supabase/admin": { createSupabaseAdminClient: () => supabase },
     "@/lib/security/sanitize": { sanitizePlainText: (value) => value.trim() },

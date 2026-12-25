@@ -492,6 +492,11 @@ For pilot:
 expires_at = published_at + 3 months
 ```
 
+The publish page warns the admin when this falls before the end of the last
+event day (`src/lib/invitations/expiry.ts`). It does not block publishing.
+
+Published invitations send `noindex`: guests open them from a shared link.
+
 ### Expired
 
 - public invitation content no longer displayed;

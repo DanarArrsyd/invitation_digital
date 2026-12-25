@@ -8,6 +8,7 @@ import {
   validatePackageCapacity,
   type PackageKey,
 } from "@/lib/packages/entitlements";
+import { computeExpiresAt } from "@/lib/invitations/expiry";
 import type { InvitationTimeZone } from "@/lib/invitations/time-zones";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Json } from "@/types/database";
@@ -207,9 +208,7 @@ export async function publishInvitation(
       expiration?: { monthsAfterPublish?: number };
     };
     const months = settings.expiration?.monthsAfterPublish ?? 3;
-    const computed = new Date(publishedAt);
-    computed.setMonth(computed.getMonth() + months);
-    expiresAt = computed.toISOString();
+    expiresAt = computeExpiresAt(publishedAt, months).toISOString();
   }
 
   const { error } = await supabase

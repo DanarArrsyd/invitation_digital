@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, CircleDashed } from "lucide-react";
+import { CircleAlert, CircleCheck, CircleDashed, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -7,8 +7,10 @@ import { FormMessage } from "@/components/admin/form-message";
 import { InvitationStatusBadge } from "@/components/admin/status-badge";
 import { Panel, PanelBody, PanelFooter, SettingsSection } from "@/components/admin/settings-section";
 import { SubmitButton } from "@/components/admin/submit-button";
+import { findExpiryConflict } from "@/lib/invitations/expiry";
 import { getPublishReadiness } from "@/lib/invitations/readiness";
 import { effectiveInvitationStatus } from "@/lib/invitations/status";
+import { resolveInvitationTimeZone, timeZoneOffsetHours } from "@/lib/invitations/time-zones";
 import type { PackageKey } from "@/lib/packages/entitlements";
 import { buildPublishedInvitationPath } from "@/lib/share/invitation-share";
 import { getInvitationDetail } from "@/server/invitations/queries";
@@ -25,6 +27,10 @@ function formatDateTime(iso: string | null): string {
     timeStyle: "short",
     timeZone: "Asia/Jakarta",
   });
+}
+
+function formatDay(date: Date, timeZone: string): string {
+  return date.toLocaleDateString("id-ID", { dateStyle: "long", timeZone });
 }
 
 function daysUntil(iso: string): number {
@@ -55,6 +61,17 @@ export default async function PublishPage({
   const monthsAfterPublish =
     (invitation.settings as { expiration?: { monthsAfterPublish?: number } } | null)?.expiration
       ?.monthsAfterPublish ?? 3;
+
+  const timeZone = resolveInvitationTimeZone(invitation.settings);
+  const expiryConflict = invitation.is_demo
+    ? null
+    : findExpiryConflict({
+        expiresAt: invitation.expires_at,
+        monthsAfterPublish,
+        eventDates: [invitation.event_date, ...detail.events.map((event) => event.event_date)],
+        utcOffsetHours: timeZoneOffsetHours(timeZone),
+        now: new Date(),
+      });
 
   const readiness = getPublishReadiness({
     features: resolveInvitationFeatures(invitation.package_key as PackageKey, invitation.settings),
@@ -102,6 +119,20 @@ export default async function PublishPage({
                 )}
               </dd>
             </dl>
+            {expiryConflict ? (
+              <div role="note" className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm">
+                <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+                <div className="min-w-0 text-foreground">
+                  <p className="font-medium">Masa berlaku habis sebelum acara selesai</p>
+                  <p className="leading-6 text-muted-foreground">
+                    Acara terakhir {formatDay(new Date(`${expiryConflict.lastEventDate}T00:00:00Z`), "UTC")}.{" "}
+                    {expiryConflict.publishFrom
+                      ? `Jika diterbitkan sekarang, undangan berhenti bisa dibuka pada ${formatDay(expiryConflict.expiresAt, timeZone)}. Terbitkan mulai ${formatDay(expiryConflict.publishFrom, timeZone)} supaya tetap aktif sampai acara selesai.`
+                      : `Undangan berhenti bisa dibuka pada ${formatDay(expiryConflict.expiresAt, timeZone)}. Menerbitkan ulang tidak memperpanjang masa berlaku.`}
+                  </p>
+                </div>
+              </div>
+            ) : null}
             {publicLink ? (
               <div className="flex min-w-0 items-center gap-2 rounded-[10px] border border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)] py-1.5 pr-1.5 pl-3">
                 <Link
