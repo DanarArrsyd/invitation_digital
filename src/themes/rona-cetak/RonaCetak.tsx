@@ -29,8 +29,8 @@ export function buildRonaNavItems(invitation: PublicInvitation): NavItem[] {
   const candidates: (NavItem | null)[] = [
     { id: "rc-beranda", section: "hero", label: "Beranda" },
     invitation.people.length > 0 ? { id: "rc-mempelai", section: "couple", label: eventCopy(invitation.type).peopleNavLabel } : null,
-    invitation.events.length > 0 ? { id: "rc-acara", section: "events", label: "Acara" } : null,
     features.story && invitation.stories.length > 0 ? { id: "rc-cerita", section: "story", label: "Cerita" } : null,
+    invitation.events.length > 0 ? { id: "rc-acara", section: "events", label: "Acara" } : null,
     features.gallery && invitation.gallery.length > 0 ? { id: "rc-galeri", section: "gallery", label: "Galeri" } : null,
     features.livestream && hasLivestreamLink(invitation.events)
       ? { id: "rc-livestream", section: "livestream", label: "Live" }
@@ -65,6 +65,7 @@ export function RonaCetak({ invitation, guest }: ThemeComponentProps) {
         <HeroSection displayName={coupleDisplayName} imageUrl={heroImageUrl} message={invitation.content.openingMessage} />
         <QuoteSection quote={invitation.content.openingQuote} />
         <CoupleSection people={invitation.people} settings={invitation.theme.settings} invitationType={invitation.type} heading={copy.peopleHeading} />
+        {invitation.features.story ? <StorySection stories={invitation.stories} heading={copy.storyHeading} /> : null}
         <EventsSection events={invitation.events} mapsEnabled={invitation.features.maps} timeZone={invitation.timeZone} />
         <CountdownSection
           target={countdownTarget}
@@ -73,7 +74,6 @@ export function RonaCetak({ invitation, guest }: ThemeComponentProps) {
           heading={copy.countdownHeading}
         />
         <DressCodeSection dressCode={dressCode} />
-        {invitation.features.story ? <StorySection stories={invitation.stories} heading={copy.storyHeading} /> : null}
         {invitation.features.gallery ? <GallerySection gallery={invitation.gallery} displayName={coupleDisplayName} /> : null}
         <LivestreamSection events={invitation.events} enabled={invitation.features.livestream} />
         {invitation.features.rsvp ? <RsvpSection invitationId={invitation.id} slug={invitation.slug} guestToken={guest?.token ?? null} guestName={guestDisplayName} /> : null}

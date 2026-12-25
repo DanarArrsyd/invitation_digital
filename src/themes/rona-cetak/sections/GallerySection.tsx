@@ -15,8 +15,8 @@ export function GallerySection({ gallery, displayName }: { gallery: GalleryItem[
       <SectionHeading id="rc-gallery-heading" title="Dalam kenangan" />
       <div className="rc-gallery-grid">
         {gallery.map((item, index) => {
-          // A full-width lead print followed by a pair; a final pair never leaves an orphan tile.
-          const span = index % 3 === 0 && gallery.length - index !== 2 ? 2 : 1;
+          // One lead frame across the sheet, the rest in contact-sheet columns at their own ratio.
+          const span = index === 0 ? "all" : 1;
           return (
             <figure
               key={item.id}
@@ -33,11 +33,11 @@ export function GallerySection({ gallery, displayName }: { gallery: GalleryItem[
                 <EditorialImage
                   src={item.imageUrl}
                   alt={item.altText?.trim() || item.caption?.trim() || `Momen ${displayName}, foto ${index + 1}`}
-                  sizes={span === 2 ? "(min-width: 1360px) 960px, 80vw" : "(min-width: 1360px) 540px, 42vw"}
+                  sizes={span === "all" ? "(min-width: 1360px) 1220px, 92vw" : "(min-width: 768px) 24vw, 46vw"}
                   aspectRatio={GALLERY_ASPECT_RATIO_CSS[item.aspectRatio]}
                 />
               </button>
-              {item.caption?.trim() ? <figcaption>{item.caption}</figcaption> : null}
+              <figcaption><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.caption?.trim() ? ` ${item.caption}` : null}</figcaption>
             </figure>
           );
         })}

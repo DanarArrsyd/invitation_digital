@@ -15,14 +15,14 @@ export function CoupleSection({ people, settings, invitationType, heading }: {
   return (
     <Section id="rc-mempelai" labelledBy="rc-couple-heading" className="rc-couple">
       <SectionHeading id="rc-couple-heading" title={heading} />
-      <div className="rc-people">
+      <div className="rc-people" data-count={people.length}>
         {people.map((person) => {
           const instagram = getPersonInstagram(settings, person.id);
           const parents = [person.fatherName, person.motherName].filter((name) => name?.trim());
           const parentLine = parentLineFor(invitationType, person.role);
           return (
             <article key={person.id} className={`rc-person${person.photoUrl ? "" : " rc-person-text-only"}`}>
-              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="(min-width: 1360px) 520px, (min-width: 768px) 42vw, 88vw" className="rc-person-portrait" /> : null}
+              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="50vw" className="rc-person-portrait" /> : null}
               <div className="rc-person-copy">
                 <h3 className="rc-script">{person.fullName}</h3>
                 {parents.length > 0 && parentLine ? (
