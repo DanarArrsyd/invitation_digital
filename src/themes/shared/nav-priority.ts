@@ -2,9 +2,6 @@ import type { NavSectionKey } from "@/lib/packages/nav-sections";
 
 export type { NavSectionKey };
 
-/** Items a phone bar shows at once; with more, the bar scrolls sideways (DESIGN.md §12a). */
-export const NAV_ITEMS_IN_VIEW = 5;
-
 /**
  * Keeps the candidates whose section the invitation's package lists
  * (`invitation.navSections`), in page order. A section the invitation

@@ -53,33 +53,6 @@ export function OrnamentCorner({
   );
 }
 
-/** Arch silhouette — pendopo/gateway inspired, used to frame the cover. */
-export function OrnamentArch({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 320 460"
-      className={className}
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-      preserveAspectRatio="none"
-    >
-      <path
-        d="M4 456V168C4 80 74 6 160 6s156 74 156 162v288"
-        stroke="#A87A3D"
-        strokeWidth="1"
-        opacity="0.45"
-      />
-      <path
-        d="M18 456V172c0-79 63-144 142-144s142 65 142 144v284"
-        stroke="#A87A3D"
-        strokeWidth="0.6"
-        opacity="0.25"
-      />
-    </svg>
-  );
-}
-
 /**
  * Gunungan (kayon) — the wayang "tree of life" a dalang raises to open and
  * close a lakon. Line work only; colour comes from `currentColor`.

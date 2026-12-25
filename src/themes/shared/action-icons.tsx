@@ -19,15 +19,6 @@ export function ExternalArrowIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Saves a file: a thin arrow onto a tray. */
-export function DownloadArrowIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={`theme-action-icon ${className}`} aria-hidden="true" focusable="false" {...STROKE}>
-      <path d="M12 4v11M7 10l5 5 5-5M5 19h14" />
-    </svg>
-  );
-}
-
 /** Goes back (previous photo): a thin horizontal arrow. */
 export function BackArrowIcon({ className = "" }: { className?: string }) {
   return (
