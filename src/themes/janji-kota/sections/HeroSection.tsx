@@ -10,7 +10,6 @@ export function HeroSection({ displayName, imageUrl, message }: {
   const copy = (
     <div className="jk-hero-copy">
       <h2 id="jk-hero-heading" className="jk-script">{displayName}</h2>
-      {message?.trim() ? <p>{message}</p> : null}
     </div>
   );
   return (
@@ -18,12 +17,13 @@ export function HeroSection({ displayName, imageUrl, message }: {
       {imageUrl ? (
         <>
           {copy}
-          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 1360px) 492px, (min-width: 768px) 40vw, 88vw" aspectRatio="3 / 4" eager className="jk-hero-image" />
+          <EditorialImage src={imageUrl} alt={`Potret ${displayName}`} sizes="(min-width: 768px) 46vw, 88vw" aspectRatio="3 / 4" eager className="jk-hero-image" />
+          {message?.trim() ? <p className="jk-hero-message">{message}</p> : null}
         </>
       ) : (
         <>
-          <span className="jk-hero-mark" aria-hidden="true">J / K</span>
           {copy}
+          {message?.trim() ? <p className="jk-hero-message">{message}</p> : null}
         </>
       )}
     </Section>

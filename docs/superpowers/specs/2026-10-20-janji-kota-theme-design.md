@@ -1,21 +1,32 @@
 # Janji Kota — theme design
 
-Date: 20 October 2026. Status: implementation in review. Slug `janji-kota`, CSS prefix `jk-`.
+Date: 20 October 2026. Status: live since October 2026; layout revised 26 December 2026. Slug `janji-kota`, CSS prefix `jk-`.
 
 ## Direction
 
-**A city seen through the couple's own photographs.** The invitation moves from a dark, quiet street into daylight and back to the warm light of an evening meeting. Architectural lines frame the content; the people and their moments remain the subject. This is urban documentary, not a transit app, tourist postcard, printed invitation suite, or ballroom programme.
+**A city seen through the couple's own photographs.** The invitation moves from a dark, quiet street into daylight and back to the warm light of an evening meeting. Architectural lines frame the content; the people and their moments remain the subject. This is urban documentary told as one route, not a tourist postcard, printed invitation suite, or ballroom programme.
 
 The visual system is concrete white `#F1F0EA`, near-black asphalt `#242A2B`, blue-grey steel `#AAB8BB`, soft fog `#DEE3E1`, and sodium lamp `#E6AE4B`. Amber is a small highlight; body text on pale surfaces is asphalt. Space Grotesk carries names, navigation, and functional copy. Source Serif 4 supplies the quieter personal lines. Photography can be absent without leaving decorative empty frames.
 
-## Journey
+## Journey (revised 26 December 2026: "satu rute")
 
-1. **Cover — a street opens.** A dark architectural frame holds the names, date, recipient, and explicit open button. A pair of vertical panels withdraws once after the tap. Reduced motion opens immediately.
-2. **Arrival.** A documentary portrait in a tall frame stands beside oversized names and an opening note. Without a photograph, the typography owns the space.
-3. **People and places.** Portraits alternate with grounded copy. Event details resemble clear wayfinding information with prominent dates and venue names, not miniature maps or invented coordinates.
-4. **Moments.** Stories are separate observations; the gallery mixes portrait and landscape images without assuming a full set. Quote and dress code are quieter intervals.
-5. **Invitation back to the guest.** RSVP, wishes, livestream, and gifts retain the shared server actions, Turnstile, calendar, lightbox, and clipboard behavior. Their controls use the same city visual language, with visible status and error states.
-6. **Closing — the light stays on.** A dark closing field uses one amber line and optional last photograph, with the supplied closing message or shared event-type fallback.
+The first version shared its section layouts with Rona Cetak and Benang
+Sriwijaya. The owner approved a new composition: the invitation is one route
+through the city. Palette, type and data contract stay the same.
+
+1. **Cover.** Two lines, one per name, join at the date and lead to the open button. One name draws one line.
+2. **The route.** An amber line runs down the page. Each chapter is a stop with a station sign.
+3. **People.** Round portraits as interchanges, the second on a branch in steel.
+4. **Events.** A timetable: one date sign per day, then large departure times. Later stops on the same day keep the date for screen readers.
+5. **Countdown.** A departure board with one tile per digit.
+6. **Dress code.** The palette drawn as line colours.
+7. **Story.** Stops along the route, photos running off the right edge.
+8. **Gallery.** One or two rows of train windows at the photos' own ratios, scrolled sideways.
+9. **Quote** pauses the route after the gallery.
+10. **RSVP** is a boarding pass; gifts are travel cards.
+11. **Closing.** The line ends at the last stop.
+
+It stays free of invented maps, coordinates and real transit branding.
 
 ## Product contract
 

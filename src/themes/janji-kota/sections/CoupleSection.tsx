@@ -15,14 +15,14 @@ export function CoupleSection({ people, settings, invitationType, heading }: {
   return (
     <Section id="jk-mempelai" labelledBy="jk-couple-heading" className="jk-couple">
       <SectionHeading id="jk-couple-heading" title={heading} />
-      <div className="jk-people">
+      <div className="jk-people" data-count={people.length}>
         {people.map((person) => {
           const instagram = getPersonInstagram(settings, person.id);
           const parents = [person.fatherName, person.motherName].filter((name) => name?.trim());
           const parentLine = parentLineFor(invitationType, person.role);
           return (
             <article key={person.id} className={`jk-person${person.photoUrl ? "" : " jk-person-text-only"}`}>
-              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="(min-width: 1360px) 520px, (min-width: 768px) 42vw, 88vw" className="jk-person-portrait" /> : null}
+              {person.photoUrl ? <EditorialImage src={person.photoUrl} alt={`Potret ${person.fullName}`} sizes="(min-width: 768px) 24rem, 46vw" aspectRatio="1 / 1" className="jk-person-portrait" /> : null}
               <div className="jk-person-copy">
                 <h3 className="jk-script">{person.fullName}</h3>
                 {parents.length > 0 && parentLine ? (

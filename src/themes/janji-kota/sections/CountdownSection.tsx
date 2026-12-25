@@ -38,7 +38,9 @@ function CountdownClock({ target }: { target: number }) {
       {units.map(({ label, key, value }) => (
         <div key={key}>
           <dt>{label}</dt>
-          <dd data-unit={key} suppressHydrationWarning>{String(value).padStart(2, "0")}</dd>
+          <dd data-unit={key} suppressHydrationWarning>
+            {[...String(value).padStart(2, "0")].map((digit, index) => <span key={index} suppressHydrationWarning>{digit}</span>)}
+          </dd>
         </div>
       ))}
     </dl>
