@@ -12,9 +12,9 @@ export const JOURNEY_STEPS = [
 
 export const SAMPLE_ORDER = {
   number: "TR-CONTOH-001",
-  customer: "Dinda Pratiwi (contoh)",
+  customer: "Fatsaid (contoh)",
   email: "nama@contoh.id",
-  event: "Pernikahan Dinda & Raka",
+  event: "Pernikahan Fatsaid & Sekar",
 } as const;
 
 export const ORDER_PROGRESS = [

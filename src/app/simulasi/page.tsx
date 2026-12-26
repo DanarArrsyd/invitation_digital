@@ -14,7 +14,7 @@ export default function AdStepPage() {
       <JourneySteps current="Iklan" />
       <div className={styles.split}>
         <div>
-          <h1 className={storefront.title}>Dinda melihat iklan Temuraya di Instagram</h1>
+          <h1 className={storefront.title}>Fatsaid melihat iklan Temuraya di Instagram</h1>
           <p className={storefront.lead}>
             Ia menikah empat bulan lagi dan harus mengundang 300 tamu. Ketuk tombol di iklan untuk mengikuti perjalanannya sampai undangan terkirim.
           </p>
