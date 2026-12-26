@@ -125,7 +125,7 @@ export default async function PeoplePage({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={photoUrl} alt="" className="h-full w-full object-cover" />
                     ) : (
-                      <span className="flex h-full items-center justify-center px-2 text-center text-[11px] text-muted-foreground">
+                      <span className="flex h-full items-center justify-center px-2 text-center text-xs text-muted-foreground">
                         Belum ada foto
                       </span>
                     )}

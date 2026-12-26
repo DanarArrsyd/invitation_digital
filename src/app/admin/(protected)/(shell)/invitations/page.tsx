@@ -87,7 +87,7 @@ export default async function InvitationsListPage({
           <ul className="mt-3 space-y-2">
             {pendingDeletions.map((job) => (
               <li key={job.invitation_id} className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                <span className="break-all font-mono">{job.slug}</span>
+                <span className="break-all">{job.slug}</span>
                 <form action={retryInvitationMediaCleanupAction}>
                   <input type="hidden" name="invitationId" value={job.invitation_id} />
                   <SubmitButton variant="outline" size="sm" pendingText="Membersihkan...">
@@ -119,7 +119,7 @@ export default async function InvitationsListPage({
                 )}
               >
                 {filter.label}
-                <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{counts[filter.value]}</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{counts[filter.value]}</span>
               </Link>
             );
           })}

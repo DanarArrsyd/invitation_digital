@@ -127,6 +127,9 @@ test("every brand spot uses the Temuraya gapura mark", () => {
     assert.match(text, /<TemurayaMark\b/, file);
     assert.doesNotMatch(text, /^\s*T\s*$/m, `${file} still has the letter monogram`);
   }
+  // Without it /favicon.ico falls through to the invitation page, and browsers keep an old cached icon.
+  const favicon = readFileSync(new URL("../src/app/favicon.ico", import.meta.url));
+  assert.deepEqual([...favicon.subarray(0, 4)], [0, 0, 1, 0], "favicon.ico is a real icon file");
   for (const file of ["src/app/apple-icon.png", "src/app/opengraph-image.png"]) {
     const png = readFileSync(new URL(`../${file}`, import.meta.url));
     assert.equal(png.subarray(1, 4).toString(), "PNG", file);

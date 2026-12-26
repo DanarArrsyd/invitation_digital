@@ -91,7 +91,7 @@ export function PanelHeader({
   return (
     <div className={cn("flex items-center gap-3 border-b border-border px-4 py-2", className)}>
       {index !== undefined ? (
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary font-mono text-xs font-medium text-secondary-foreground">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-xs font-medium text-secondary-foreground">
           {index}
         </span>
       ) : null}

@@ -52,7 +52,7 @@ export function NewInvitationForm({
 
             <FormField id="slug" label="Alamat link" hint="Terisi dari judul.">
               <div className="flex h-10 items-stretch overflow-hidden rounded-[10px] border border-input bg-card focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25">
-                <span className="flex items-center border-r border-border bg-muted/60 px-3 font-mono text-xs text-muted-foreground">/</span>
+                <span className="flex items-center border-r border-border bg-muted/60 px-3 text-xs text-muted-foreground">/</span>
                 <input
                   id="slug"
                   name="slug"
@@ -64,7 +64,7 @@ export function NewInvitationForm({
                     setSlugTouched(true);
                     setSlug(e.target.value);
                   }}
-                  className="min-w-0 flex-1 bg-transparent px-3 font-mono text-sm outline-none"
+                  className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
                 />
               </div>
             </FormField>

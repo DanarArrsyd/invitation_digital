@@ -91,7 +91,7 @@ export default async function FeaturesPage({
                       <div className="flex flex-wrap items-center gap-2">
                         <Label htmlFor={key}>{copy.label}</Label>
                         {!granted && requiredPackage ? (
-                          <span id={`${key}-package`} className="rounded-md bg-[#f6ecd9] px-1.5 py-0.5 text-[11px] font-medium text-[#8a5a12]">
+                          <span id={`${key}-package`} className="rounded-md bg-[#f6ecd9] px-1.5 py-0.5 text-xs font-medium text-[#8a5a12]">
                             Tersedia di {PACKAGE_DEFINITIONS[requiredPackage].label}
                           </span>
                         ) : null}

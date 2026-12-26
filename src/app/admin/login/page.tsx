@@ -27,7 +27,7 @@ export default async function AdminLoginPage() {
               <span className="text-sm font-semibold">Temuraya</span>
             </div>
             <div className="relative">
-              <p className="admin-display max-w-sm text-5xl leading-none text-balance lg:text-6xl">
+              <p className="max-w-sm text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance lg:text-4xl">
                 Ruang kerja undangan
               </p>
               <p className="mt-4 max-w-xs text-sm leading-6 text-tr-paper/75">
@@ -42,7 +42,7 @@ export default async function AdminLoginPage() {
               <span className="text-sm font-semibold">Temuraya</span>
             </div>
             <div className="max-w-md">
-              <h1 className="admin-display text-[clamp(2.5rem,6vw,3.8rem)] leading-[0.98] text-balance">
+              <h1 className="text-2xl leading-tight font-semibold tracking-[-0.03em] text-balance sm:text-3xl">
                 Masuk untuk mengelola undangan
               </h1>
               <Card className="mt-6 rounded-xl border bg-background py-4 shadow-none ring-0 sm:mt-7 sm:py-5">

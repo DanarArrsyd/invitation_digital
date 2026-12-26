@@ -57,7 +57,7 @@ export function GeneralForm({
                 hint="Kalau diubah, link lama mati."
               >
                 <div className="flex h-10 items-stretch overflow-hidden rounded-[10px] border border-input bg-card focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25">
-                  <span className="flex items-center border-r border-border bg-muted/60 px-3 font-mono text-xs text-muted-foreground">
+                  <span className="flex items-center border-r border-border bg-muted/60 px-3 text-xs text-muted-foreground">
                     /
                   </span>
                   <input
@@ -67,7 +67,7 @@ export function GeneralForm({
                     required
                     autoCapitalize="none"
                     spellCheck={false}
-                    className="min-w-0 flex-1 bg-transparent px-3 font-mono text-sm outline-none"
+                    className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
                   />
                 </div>
               </FormField>
