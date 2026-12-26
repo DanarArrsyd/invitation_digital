@@ -127,7 +127,7 @@ export default async function GuestsPage({
                   )}
                 >
                   {filter.label}
-                  <span className="font-mono text-[11px] tabular-nums">{filterCounts[filter.value]}</span>
+                  <span className="text-xs tabular-nums">{filterCounts[filter.value]}</span>
                 </Link>
               );
             })}

@@ -740,6 +740,10 @@ Admin pages use the full screen width (shadcn, forest/paper tokens):
   neutral. The pair passed a colour-blind check; always write the label too.
 - Copy: button labels of one or two words, help text of one short sentence.
 - Controls are 36px on desktop and 44px on phones; titles 18px, text 14px.
+- One typeface, Geist, everywhere in the admin including login. No monospace
+  or serif; use `tabular-nums` to align figures. Corner radius base 0.5rem.
+- Sidebar items are 40px (44px on phones) with a 4px gap, and its header
+  matches `PageHeader` so both bottom borders line up.
 
 ## 28. New Template Checklist (every future template)
 

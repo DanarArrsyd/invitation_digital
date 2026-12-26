@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "@fontsource/instrument-serif/latin-400.css";
 
 import { Toaster } from "@/components/ui/sonner";
 
