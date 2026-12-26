@@ -1,12 +1,12 @@
-# Landing dan katalog: pilih acara, lalu lihat desain
+# Landing dan katalog: brand, lalu desain yang bisa digeser
 
 Tanggal: 2026-12-26
 Status: menunggu persetujuan Danar
 
 ## Tujuan
 
-Pengunjung bisa memilih jenis acara, membandingkan desain, dan membuka demo
-langsung dari layar pertama. Isi halaman memakai lebar layar, sehingga monitor
+Pengunjung langsung mengenal Temuraya, lalu bisa memilih jenis acara,
+membandingkan desain, dan membuka demo tepat di bawah pembuka. Isi halaman memakai lebar layar, sehingga monitor
 besar tidak menyisakan ruang kosong di kanan dan kiri.
 
 Di luar cakupan: harga, checkout, portal, skema database, halaman demo, dan
@@ -14,37 +14,42 @@ dashboard admin (dikerjakan setelah landing).
 
 ## Pendekatan
 
-1. **Panel pilihan tetap + dinding desain (diusulkan).** Pilihan acara, harga,
-   dan WhatsApp selalu terlihat saat desain digulir. Hero promosi hilang.
-2. **Hero lama yang dilebarkan.** Perubahan paling kecil, tetapi pengunjung
-   masih harus melewati promosi sebelum melihat desain.
-3. **Kuis pemilih desain.** Terarah, tetapi menambah langkah dan logika untuk
-   katalog yang baru berisi 8 desain.
+1. **Pembuka brand + deretan desain yang digeser (dipilih Danar).** Nama brand,
+   kalimat singkat, dan gambar HP di pembuka. Desain berjejer ke samping.
+2. **Panel pilihan tetap + dinding desain.** Semua desain terlihat sekaligus,
+   tetapi pembukanya kurang memperkenalkan brand. Danar memilih arah lain.
+3. **Hero lama yang dilebarkan.** Perubahan paling kecil, tetapi desain yang
+   terlihat tetap hanya tiga.
 
 ## Susunan `/`
 
 1. **Header** ikut saat digulir: Desain, Cara pesan, Harga, FAQ, WhatsApp.
-2. **Pilih desain.** Kiri: judul, pilihan acara dengan jumlah desain, harga,
-   WhatsApp. Kanan: semua desain, 4 kolom di desktop. Tiap kartu punya "Coba
-   demo" dan "Detail". Kotak terakhir menawarkan bantuan memilih.
+2. **Pembuka.** Kiri: "Temuraya", kalimat singkat, harga, tombol "Pilih desain"
+   dan WhatsApp. Kanan: tiga undangan asli dalam gambar HP.
+   **Pilih desainmu.** Pilihan jenis acara, lalu satu deretan berisi semua
+   desain. Di bawah gambar ada nama tema, deskripsi, "Coba demo" dan "Detail".
+   Kotak terakhir menawarkan bantuan memilih.
 3. **Yang dilihat tamu.** Dua layar undangan asli dan empat hal yang bisa
    dilakukan tamu.
 4. **Siapa mengerjakan apa.** Tabel empat tahap: tugas pelanggan dan Temuraya.
 5. **Harga dan FAQ** berdampingan.
 6. **Footer** satu baris.
 
-Di HP, panel pilihan tampil di atas desain dan desain memakai 2 kolom. Harga
-dan WhatsApp pindah ke bar bawah.
+Di HP, gambar HP tampil di bawah kalimat pembuka dan deretan desain digeser
+dengan jari. Harga dan WhatsApp pindah ke bar bawah.
 
 ## Aturan
 
 - Lebar isi maksimum 120rem dengan tepi `clamp(1rem, 2.4vw, 2.75rem)`.
 - Token `--tr-*`, Instrument Serif untuk judul, Geist untuk isi. Judul tegak.
-- Gambar memakai tangkapan layar asli tanpa bingkai HP buatan.
+- Gambar memakai tangkapan layar asli. Bingkai HP hanya dipakai di pembuka,
+  sesuai permintaan Danar.
+- Deretan desain bisa digeser dengan jari, mouse, tombol panah, dan keyboard.
+  Deretan tidak bergerak sendiri. Tombol panah mati di ujung deretan.
 - Arah desain: ENERGY 2, RHYTHM 3, MOTION 1. Aksen kuningan dipakai hemat.
 - Filter memperbarui daftar tanpa muat ulang dan menyimpan `?acara=` di URL.
   Tanpa JavaScript, pilihan acara menuju `/template?acara=`.
-- `/template` memakai panel dan dinding desain yang sama. `/template/[slug]`
+- `/template` menampilkan semua desain sebagai grid dengan kartu yang sama. `/template/[slug]`
   mengikuti lebar dan kartu baru.
 - Jumlah desain dihitung dari katalog. Acara tanpa desain tetap "Segera hadir".
 - Etalase tiga paket lama tidak berubah saat `TEMURAYA_SINGLE_OFFER` mati.
