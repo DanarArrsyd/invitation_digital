@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 import { EventTypeChips } from "@/components/marketing/event-type-chips";
+import { OfferBar } from "@/components/marketing/offer-bar";
 import { OrderLink } from "@/components/marketing/order-link";
 import styles from "@/components/marketing/storefront.module.css";
 import { mk } from "@/components/marketing/styles";
 import { TemplateCard } from "@/components/marketing/template-card";
+import { countByEvent, filterByEvent } from "@/lib/marketing/event-filter";
 import { EVENT_TYPE_LABELS, isEventType } from "@/lib/marketing/event-types";
 import { shareMetadata } from "@/lib/marketing/share-metadata";
 import { isSingleOfferEnabled, SINGLE_OFFER_INQUIRY, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
@@ -31,10 +33,10 @@ export default async function TemplateCataloguePage({
   const [templates, settings] = await Promise.all([getListedTemplates(), getSiteSettings()]);
   const active = isEventType(acara) ? acara : null;
   const available = new Set(templates.flatMap((template) => template.eventTypes));
-  const shown = active ? templates.filter((template) => template.eventTypes.includes(active)) : templates;
+  const shown = filterByEvent(templates, active);
 
   return (
-    <div className={singleOffer ? `${styles.container} ${styles.catalogue}` : `${mk.container} py-12 sm:py-16`}>
+    <div className={singleOffer ? `${styles.wide} ${styles.catalogue}` : `${mk.container} py-12 sm:py-16`}>
       <h1 className={singleOffer ? styles.title : "text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-tr-ink"}>
         {active ? `${singleOffer ? "Desain" : "Template"} ${EVENT_TYPE_LABELS[active].toLowerCase()}` : singleOffer ? "Desain undangan" : "Template undangan"}
       </h1>
@@ -45,14 +47,21 @@ export default async function TemplateCataloguePage({
       </p>
 
       <div className={singleOffer ? undefined : "mt-8"}>
-        <EventTypeChips available={available} active={active} includeAll editorial={singleOffer} />
+        <EventTypeChips
+          available={available}
+          active={active}
+          includeAll
+          editorial={singleOffer}
+          counts={singleOffer ? countByEvent(templates) : undefined}
+          total={singleOffer ? templates.length : undefined}
+        />
       </div>
 
       {shown.length > 0 ? (
         <ul className={singleOffer ? styles.designGrid : "mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"}>
-          {shown.map((template, index) => (
+          {shown.map((template) => (
             <li key={template.id} className={singleOffer ? undefined : "flex"}>
-              <TemplateCard template={template} headingLevel="h2" editorial={singleOffer} editorialIndex={index} />
+              <TemplateCard template={template} headingLevel="h2" editorial={singleOffer} />
             </li>
           ))}
         </ul>
@@ -72,6 +81,7 @@ export default async function TemplateCataloguePage({
           </OrderLink>
         </div>
       )}
+      {singleOffer ? <OfferBar settings={settings} values={{ acara: active ? EVENT_TYPE_LABELS[active] : undefined }} /> : null}
     </div>
   );
 }

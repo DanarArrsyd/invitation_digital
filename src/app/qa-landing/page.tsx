@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { SingleOfferHeader, SingleOfferLanding } from "@/components/marketing/single-offer-landing";
+import { SingleOfferHeader } from "@/components/marketing/single-offer-header";
+import { SingleOfferLanding } from "@/components/marketing/single-offer-landing";
 import type { MarketingTemplate } from "@/server/marketing/queries";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ const templates: MarketingTemplate[] = [
   tagline,
   coverUrl: `/demo/${slug}/screen-1.jpg`,
   description: null,
-  eventTypes: [],
+  eventTypes: ["wedding"],
   screenshotUrls: [],
   hasDemo: true,
 }));

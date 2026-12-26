@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { OfferBar } from "@/components/marketing/offer-bar";
 import { OrderLink } from "@/components/marketing/order-link";
 import { PackageGrid, ServiceTermsNote } from "@/components/marketing/package-grid";
 import { PhoneMockup } from "@/components/marketing/phone-mockup";
@@ -50,14 +51,14 @@ export default async function TemplateDetailPage({ params }: Params) {
   if (!template) notFound();
 
   const screenshots = template.screenshotUrls.length > 0 ? template.screenshotUrls : [template.coverUrl];
-  const others = templates.filter((item) => item.id !== template.id).slice(0, 3);
+  const others = templates.filter((item) => item.id !== template.id).slice(0, singleOffer ? 6 : 3);
 
   if (singleOffer) {
     const hasScreenshots = screenshots.some(Boolean);
     const hasMoreScreenshots = screenshots.length > 1;
     return (
       <>
-        <div className={styles.container}>
+        <div className={styles.wide}>
           <Link href="/template" className={styles.breadcrumb}>
             <ChevronLeft size={16} aria-hidden="true" /> Semua desain
           </Link>
@@ -91,6 +92,7 @@ export default async function TemplateDetailPage({ params }: Params) {
                 )}
               </div>
               {!template.hasDemo ? <p className={styles.eventLabels}>Demo desain ini sedang disiapkan.</p> : null}
+              {template.description ? <p className={styles.detailDescription}>{template.description}</p> : null}
             </div>
             {hasScreenshots ? (
               <div>
@@ -109,11 +111,10 @@ export default async function TemplateDetailPage({ params }: Params) {
                 {hasMoreScreenshots ? <p className={styles.galleryHint}>Geser untuk melihat tampilan lain.</p> : null}
               </div>
             ) : null}
-            {template.description ? <p className={styles.detailDescription}>{template.description}</p> : null}
           </section>
         </div>
         <section aria-labelledby="paket-template" className={styles.detailFeatures}>
-          <div className={styles.container}>
+          <div className={styles.wide}>
             <h2 id="paket-template" className={styles.sectionTitle}>Sudah termasuk</h2>
             <ul className={styles.included}>
               {SINGLE_OFFER_FEATURES.map((feature) => <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>)}
@@ -121,13 +122,14 @@ export default async function TemplateDetailPage({ params }: Params) {
           </div>
         </section>
         {others.length > 0 ? (
-          <section aria-labelledby="template-lain" className={cn(styles.container, styles.catalogue)}>
+          <section aria-labelledby="template-lain" className={cn(styles.wide, styles.catalogue)}>
             <h2 id="template-lain" className={styles.sectionTitle}>Desain lainnya</h2>
             <ul className={styles.designGrid}>
-              {others.map((item, index) => <li key={item.id}><TemplateCard template={item} editorial editorialIndex={index} /></li>)}
+              {others.map((item) => <li key={item.id}><TemplateCard template={item} editorial /></li>)}
             </ul>
           </section>
         ) : null}
+        {isCheckoutEnabled() ? null : <OfferBar settings={settings} values={{ template: template.name }} />}
       </>
     );
   }

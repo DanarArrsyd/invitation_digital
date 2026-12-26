@@ -26,7 +26,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ theme
     && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY);
 
   return (
-    <div className={`${styles.container} ${styles.catalogue}`}>
+    <div className={`${styles.wide} ${styles.catalogue}`}>
       <Link href={`/template/${template.slug}`} className={styles.breadcrumb}>Kembali ke detail desain</Link>
       <h1 className={styles.title}>Pesan {template.name}</h1>
       {canOrder ? (
