@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { FormField } from "@/components/admin/form-field";
 import { PageHeader } from "@/components/admin/page-header";
 import { SubmitButton } from "@/components/admin/submit-button";
@@ -12,10 +10,9 @@ export default async function CheckoutAccountPage() {
   const account = await getCheckoutAccount();
 
   return (
-    <div className="flex flex-col gap-5">
-      <Link href="/admin/orders" className="w-fit text-sm underline underline-offset-4">Kembali ke pesanan</Link>
-      <PageHeader title="Rekening pembayaran" description="Pesanan baru akan memakai rekening aktif. Instruksi pada pesanan lama mengikuti rekening yang dicatat saat pemesanan." />
-      <form action={saveCheckoutAccount} className="grid max-w-xl gap-5 rounded-xl border bg-card p-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <PageHeader title="Rekening" description="Dipakai untuk pesanan baru" back={{ href: "/admin/orders", label: "Kembali ke pesanan" }} />
+      <form action={saveCheckoutAccount} className="grid gap-4 rounded-xl border bg-card p-4 md:grid-cols-3">
         <FormField id="bank" label="Nama bank">
           <Input id="bank" name="bank" minLength={2} maxLength={80} required defaultValue={account?.bank} />
         </FormField>
@@ -25,11 +22,11 @@ export default async function CheckoutAccountPage() {
         <FormField id="accountHolder" label="Atas nama">
           <Input id="accountHolder" name="accountHolder" minLength={2} maxLength={120} required defaultValue={account?.account_holder} />
         </FormField>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex min-h-11 items-center gap-2 text-sm md:col-span-3">
           <input type="checkbox" name="isActive" defaultChecked={account?.is_active} />
-          Terima pesanan baru lewat transfer
+          Terima pesanan baru
         </label>
-        <SubmitButton className="w-fit">Simpan rekening</SubmitButton>
+        <SubmitButton className="w-fit">Simpan</SubmitButton>
       </form>
     </div>
   );

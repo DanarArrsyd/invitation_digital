@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, CircleDashed, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -6,6 +6,7 @@ import { ConfirmDeleteForm } from "@/components/admin/confirm-delete-form";
 import { FormMessage } from "@/components/admin/form-message";
 import { InvitationStatusBadge } from "@/components/admin/status-badge";
 import { Panel, PanelBody, PanelFooter, SettingsSection } from "@/components/admin/settings-section";
+import { ReadinessList } from "@/components/admin/readiness-list";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { findExpiryConflict } from "@/lib/invitations/expiry";
 import { getPublishReadiness } from "@/lib/invitations/readiness";
@@ -21,7 +22,7 @@ import { deleteInvitationAction, publishAction, unpublishAction } from "./action
 import { ConfirmInvitationDeleteForm } from "./ConfirmInvitationDeleteForm";
 
 function formatDateTime(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "Belum pernah";
   return new Date(iso).toLocaleString("id-ID", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -84,17 +85,16 @@ export default async function PublishPage({
     storyCount: detail.stories.length,
     guestCount: detail.guests.length,
   });
-  const missingRequired = readiness.filter((item) => !item.done && item.level === "required").length;
-  const missingRecommended = readiness.filter((item) => !item.done && item.level === "recommended").length;
 
   return (
-    <div className="flex flex-col">
+    <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0">
       <FormMessage tone="error" className="mb-2">{error}</FormMessage>
 
       <SettingsSection
         id="status"
         title="Status & link"
-        description="Undangan bisa dibuka tamu setelah diterbitkan dan otomatis berhenti di akhir masa berlaku."
+        description="Aktif setelah terbit sampai masa berlaku habis."
       >
         <Panel>
           <PanelBody>
@@ -134,7 +134,7 @@ export default async function PublishPage({
               </div>
             ) : null}
             {publicLink ? (
-              <div className="flex min-w-0 items-center gap-2 rounded-[10px] border border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)] py-1.5 pr-1.5 pl-3">
+              <div className="flex min-w-0 items-center gap-2 rounded-[10px] border border-border bg-muted/50 py-1.5 pr-1.5 pl-3">
                 <Link
                   href={publicLink}
                   target="_blank"
@@ -152,15 +152,15 @@ export default async function PublishPage({
               target="_blank"
               className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
-              Lihat pratinjau dulu<span className="sr-only"> (tab baru)</span>
+              Pratinjau<span className="sr-only"> (tab baru)</span>
             </Link>
             {isPublished ? (
               <ConfirmDeleteForm
                 action={unpublishAction}
                 hiddenFields={{ invitationId: invitation.id }}
-                title="Tarik undangan dari publik?"
-                description="Link undangan dan semua link personal tamu berhenti bisa dibuka sampai diterbitkan lagi. Data, RSVP dan ucapan tidak dihapus, dan masa berlaku tidak di-reset."
-                triggerLabel="Tarik dari publik"
+                title="Tarik undangan?"
+                description="Semua link mati sampai diterbitkan lagi. Data tetap aman, masa berlaku tetap berjalan."
+                triggerLabel="Tarik"
                 confirmLabel="Ya, tarik"
                 triggerVariant="outline"
                 triggerSize="default"
@@ -169,7 +169,7 @@ export default async function PublishPage({
               <form action={publishAction}>
                 <input type="hidden" name="invitationId" value={invitation.id} />
                 <SubmitButton pendingText="Menerbitkan...">
-                  {invitation.published_at ? "Terbitkan lagi" : "Terbitkan undangan"}
+                  {invitation.published_at ? "Terbitkan lagi" : "Terbitkan"}
                 </SubmitButton>
               </form>
             )}
@@ -181,13 +181,13 @@ export default async function PublishPage({
         <SettingsSection
           id="delete"
           title="Hapus undangan"
-          description="Data undangan dan seluruh respons tamu tetap tersimpan setelah masa berlaku habis, sampai admin menghapusnya."
+          description="Permanen."
         >
           <Panel>
             <PanelBody>
               <p className="text-sm text-muted-foreground">
-                Penghapusan bersifat permanen dan mencakup data tamu, RSVP, ucapan, statistik, serta file media.
-                {isPublished ? " Tarik undangan dari publik terlebih dahulu." : ""}
+                Tamu, RSVP, ucapan, statistik, dan semua file ikut terhapus.
+                {isPublished ? " Tarik undangan dulu." : ""}
               </p>
             </PanelBody>
             {!isPublished ? (
@@ -203,52 +203,8 @@ export default async function PublishPage({
         </SettingsSection>
       ) : null}
 
-      <SettingsSection
-        id="readiness"
-        title="Kesiapan"
-        description={
-          missingRequired > 0
-            ? `${missingRequired} hal wajib belum lengkap. Undangan tetap bisa diterbitkan, tapi tamu akan melihat bagian yang kosong.`
-            : missingRecommended > 0
-              ? `Bagian wajib lengkap. ${missingRecommended} hal disarankan masih kosong.`
-              : "Semua bagian sudah terisi."
-        }
-      >
-        <Panel>
-          <ul className="divide-y divide-border">
-            {readiness.map((item) => {
-              const Icon = item.done ? CircleCheck : item.level === "required" ? CircleAlert : CircleDashed;
-              return (
-                <li key={item.key} className="flex items-start gap-3 px-5 py-3.5 sm:px-6">
-                  <Icon
-                    aria-hidden="true"
-                    className={`mt-0.5 size-4 shrink-0 ${
-                      item.done ? "text-success" : item.level === "required" ? "text-destructive" : "text-muted-foreground"
-                    }`}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground">
-                      {item.label}
-                      <span className="sr-only">
-                        {item.done ? " — sudah" : item.level === "required" ? " — wajib, belum" : " — disarankan, belum"}
-                      </span>
-                    </p>
-                    {!item.done ? <p className="text-sm leading-6 text-muted-foreground">{item.hint}</p> : null}
-                  </div>
-                  {!item.done ? (
-                    <Link
-                      href={`/admin/invitations/${invitation.id}/${item.section}`}
-                      className="shrink-0 rounded-lg px-2 py-1 text-sm font-medium text-foreground hover:bg-muted"
-                    >
-                      Lengkapi
-                    </Link>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        </Panel>
-      </SettingsSection>
+      </div>
+      <ReadinessList id="publish-readiness" invitationId={invitation.id} items={readiness} />
     </div>
   );
 }

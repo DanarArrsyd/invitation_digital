@@ -8,11 +8,8 @@ import { cn } from "@/lib/utils";
 
 import { EDITOR_SECTIONS } from "./editor-sections";
 
-/**
- * Below md the sidebar lives in a sheet, so switching editor sections would
- * take two taps. This strip keeps every section one tap away on phones.
- */
-export function EditorSectionTabs({ invitationId }: { invitationId: string }) {
+/** Every section of one invitation, pinned under the page header at all sizes. */
+export function EditorSectionTabs({ invitationId, missing }: { invitationId: string; missing: string[] }) {
   const pathname = usePathname();
   const activeRef = useRef<HTMLAnchorElement>(null);
 
@@ -21,9 +18,12 @@ export function EditorSectionTabs({ invitationId }: { invitationId: string }) {
   }, [pathname]);
 
   return (
-    <nav aria-label="Bagian undangan" className="-mx-4 overflow-x-auto px-4 md:hidden">
-      <ul className="flex w-max gap-1.5 pb-1">
-        {EDITOR_SECTIONS.map(({ slug, label, icon: Icon }) => {
+    <nav
+      aria-label="Bagian undangan"
+      className="sticky top-14 z-10 -mx-4 -mt-4 overflow-x-auto border-b border-border bg-card px-2 [scrollbar-width:none] sm:-mx-6 sm:-mt-5 sm:px-4"
+    >
+      <ul className="flex w-max">
+        {EDITOR_SECTIONS.map(({ slug, label }) => {
           const href = `/admin/invitations/${invitationId}/${slug}`;
           const isActive = pathname === href;
           return (
@@ -33,12 +33,17 @@ export function EditorSectionTabs({ invitationId }: { invitationId: string }) {
                 href={href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex h-9 items-center gap-1.5 rounded-[10px] border border-border bg-card px-3.5 text-sm font-medium text-muted-foreground transition-colors",
-                  isActive && "border-primary bg-primary text-primary-foreground",
+                  "relative flex h-11 items-center gap-1.5 border-b-2 border-transparent px-2.5 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                  isActive && "border-primary font-semibold text-foreground",
                 )}
               >
-                <Icon aria-hidden="true" className="size-3.5" />
                 {label}
+                {missing.includes(slug) ? (
+                  <>
+                    <span aria-hidden="true" title="Belum lengkap" className="size-1.5 rounded-full bg-[var(--tr-brass)]" />
+                    <span className="sr-only">, belum lengkap</span>
+                  </>
+                ) : null}
               </Link>
             </li>
           );

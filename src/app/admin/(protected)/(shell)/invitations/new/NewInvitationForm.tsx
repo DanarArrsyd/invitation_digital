@@ -35,11 +35,11 @@ export function NewInvitationForm({
   const [slugTouched, setSlugTouched] = useState(false);
 
   return (
-    <form action={formAction} className="max-w-3xl">
+    <form action={formAction}>
       <Panel>
         <PanelBody>
           <FieldGrid>
-            <FormField id="title" label="Judul" hint="Contoh: Pernikahan Ratri & Galih." className="sm:col-span-2">
+            <FormField id="title" label="Judul" hint="Contoh: Ratri & Galih." className="@lg:col-span-2">
               <Input
                 id="title"
                 name="title"
@@ -50,7 +50,7 @@ export function NewInvitationForm({
               />
             </FormField>
 
-            <FormField id="slug" label="Alamat URL" hint="Terisi otomatis dari judul. Bisa diubah sebelum dibuat." className="sm:col-span-2">
+            <FormField id="slug" label="Alamat link" hint="Terisi dari judul.">
               <div className="flex h-10 items-stretch overflow-hidden rounded-[10px] border border-input bg-card focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25">
                 <span className="flex items-center border-r border-border bg-muted/60 px-3 font-mono text-xs text-muted-foreground">/</span>
                 <input
@@ -102,7 +102,7 @@ export function NewInvitationForm({
             </FormField>
 
             {showPackageSelection ? (
-              <FormField id="packageKey" label="Paket" hint="Bisa diganti kapan saja di bagian Umum." className="sm:col-span-2">
+              <FormField id="packageKey" label="Paket" hint="Bisa diganti nanti." className="@lg:col-span-2">
                 <Select name="packageKey">
                   <SelectTrigger id="packageKey" className="w-full">
                     <SelectValue placeholder="Pilih paket" />
@@ -112,7 +112,7 @@ export function NewInvitationForm({
                       const definition = PACKAGE_DEFINITIONS[key];
                       return (
                         <SelectItem key={key} value={key}>
-                          {definition.label}{definition.recommended ? " — disarankan" : ""}
+                          {definition.label}{definition.recommended ? " (disarankan)" : ""}
                         </SelectItem>
                       );
                     })}

@@ -2,10 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * One group of settings in an editor page: what it is and why on the left,
- * the fields in a panel on the right. Stacks on narrow screens.
- */
+/** One group of settings: a heading with a few words of help, then its panels. */
 export function SettingsSection({
   id,
   title,
@@ -25,39 +22,39 @@ export function SettingsSection({
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "grid gap-4 border-b border-border py-8 first:pt-2 last:border-b-0 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-10",
+        "flex scroll-mt-28 flex-col gap-3 [:is(section,form)+&]:mt-6",
         className,
       )}
     >
-      <div className="min-w-0 lg:pt-1">
-        <h2 id={headingId} className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-foreground">
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h2 id={headingId} className="text-sm font-semibold text-foreground">
           {title}
         </h2>
         {description ? (
-          <div className="mt-1.5 max-w-[46ch] text-sm leading-6 text-pretty text-muted-foreground">{description}</div>
+          <div className="text-sm text-muted-foreground">{description}</div>
         ) : null}
       </div>
-      <div className="flex min-w-0 flex-col gap-4">{children}</div>
+      <div className="flex min-w-0 flex-col gap-3">{children}</div>
     </section>
   );
 }
 
-/** The white surface that holds a form's fields. */
+/** The surface that holds a form's fields; field columns follow its own width. */
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn("rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(23,32,27,0.04)]", className)}>
+    <div className={cn("@container rounded-xl border border-border bg-card", className)}>
       {children}
     </div>
   );
 }
 
 export function PanelBody({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("flex flex-col gap-5 p-5 sm:p-6", className)}>{children}</div>;
+  return <div className={cn("flex flex-col gap-4 p-4", className)}>{children}</div>;
 }
 
-/** Two columns of fields from `sm` up; give a field `sm:col-span-2` to span both. */
+/** Two, then three columns as the panel widens; `@lg:col-span-2` makes a field wider. */
 export function FieldGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid gap-x-5 gap-y-5 sm:grid-cols-2", className)}>{children}</div>;
+  return <div className={cn("grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-3", className)}>{children}</div>;
 }
 
 /**
@@ -68,7 +65,7 @@ export function PanelFooter({ children, className }: { children: ReactNode; clas
   return (
     <div
       className={cn(
-        "sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-2 rounded-b-2xl border-t border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_45%)] px-5 py-3 sm:static sm:px-6",
+        "sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-2 rounded-b-xl border-t border-border bg-muted/50 px-4 py-2.5 sm:static",
         className,
       )}
     >
@@ -92,7 +89,7 @@ export function PanelHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-3 border-b border-border px-5 py-3.5 sm:px-6", className)}>
+    <div className={cn("flex items-center gap-3 border-b border-border px-4 py-2", className)}>
       {index !== undefined ? (
         <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary font-mono text-xs font-medium text-secondary-foreground">
           {index}
@@ -111,7 +108,7 @@ export function PanelHeader({
 export function UsageMeter({ used, limit, unit }: { used: number; limit: number; unit: string }) {
   const percent = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
   return (
-    <div className="flex max-w-56 flex-col gap-1.5 pt-1">
+    <div className="flex w-40 flex-col gap-1">
       <span className="text-xs text-muted-foreground">
         <span className="font-semibold text-foreground tabular-nums">{used}</span> / {limit} {unit} terpakai
       </span>

@@ -1,60 +1,80 @@
-import { ChevronRight, CircleCheck, Clock3, PencilLine, UserPlus } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 
-import { daysUntil, formatDay } from "@/components/admin/format";
+import { Box } from "@/components/admin/box";
+import { daysUntil, eventCountdownLabel, formatDay, formatEventDate } from "@/components/admin/format";
+import { InvitationThumb } from "@/components/admin/invitation-thumb";
+import { InvitationStatusBadge } from "@/components/admin/status-badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { AttentionItem } from "@/server/invitations/dashboard";
 
 const REASONS = {
-  expiring: { icon: Clock3, action: "Atur masa aktif", section: "publish", tone: "bg-[#f7e3dd] text-[#8a3324]" },
-  draft: { icon: PencilLine, action: "Cek kesiapan", section: "publish", tone: "bg-[#f6efdc] text-[#6a5220]" },
-  no_guests: { icon: UserPlus, action: "Tambah tamu", section: "guests", tone: "bg-[#e3ede0] text-[#24452b]" },
-};
+  expiring: { text: "Hampir berakhir", action: "Cek", section: "publish" },
+  draft: { text: "Belum terbit", action: "Lengkapi", section: "publish" },
+  no_guests: { text: "Belum ada tamu", action: "Tambah tamu", section: "guests" },
+} as const;
 
-function describe({ reason, invitation }: AttentionItem): string {
+const SOON_DAYS = 14;
+const rowLayout = "md:grid-cols-[minmax(0,2fr)_minmax(0,1.1fr)_6rem_minmax(0,1.3fr)_7.5rem]";
+
+function deadline({ reason, invitation }: AttentionItem): { date: string; left: string | null; soon: boolean } {
   if (reason === "expiring" && invitation.expiresAt) {
-    return `Berakhir ${formatDay(invitation.expiresAt)} · ${daysUntil(invitation.expiresAt)} hari lagi`;
+    return { date: formatDay(invitation.expiresAt), left: `${daysUntil(invitation.expiresAt)} hari lagi`, soon: true };
   }
-  if (reason === "draft") return "Draf belum diterbitkan";
-  return "Belum ada link personal untuk tamu";
+  const left = eventCountdownLabel(invitation.eventDate);
+  const days = left?.startsWith("H-") ? Number(left.slice(2)) : left === "Hari H" ? 0 : null;
+  return { date: formatEventDate(invitation.eventDate), left, soon: days !== null && days <= SOON_DAYS };
 }
 
 export function AttentionList({ items }: { items: AttentionItem[] }) {
   return (
-    <section aria-labelledby="attention-heading" className="min-w-0 rounded-xl border bg-card">
-      <h2 id="attention-heading" className="border-b px-4 py-4 text-base font-semibold">
-        Perlu ditindaklanjuti
-      </h2>
-
+    <Box id="attention-heading" title="Perlu dikerjakan">
       {items.length === 0 ? (
-        <p className="flex items-center gap-2.5 px-4 py-4 text-sm text-muted-foreground">
-          <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-[#3f6b47]" />
-          Belum ada undangan yang perlu ditindaklanjuti.
+        <p className="flex items-center gap-2.5 px-4 py-5 text-sm text-muted-foreground">
+          <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-success" />
+          Semua beres.
         </p>
       ) : (
-        <ul className="divide-y px-2 py-1">
-          {items.map((item) => {
-            const { icon: Icon, action, section, tone } = REASONS[item.reason];
-            return (
-              <li key={item.invitation.id}>
-                <Link
-                  href={`/admin/invitations/${item.invitation.id}/${section}`}
-                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2.5 rounded-md px-2 py-3 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-2px]"
-                >
-                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
-                    <Icon aria-hidden="true" className="size-4" />
-                  </span>
-                  <div className="min-w-0 text-sm">
-                    <p className="truncate font-medium" title={item.invitation.title}>{item.invitation.title}</p>
-                    <p className="text-muted-foreground">{describe(item)}</p>
-                    <p className="mt-1 text-xs font-semibold text-primary">{action}</p>
+        <>
+          <div aria-hidden="true" className={cn("hidden gap-4 border-b border-border bg-muted/55 px-4 py-2 text-xs font-medium text-muted-foreground md:grid", rowLayout)}>
+            <span>Undangan</span><span>Tenggat</span><span>Status</span><span>Kendala</span><span />
+          </div>
+          <ul className="divide-y divide-border">
+            {items.map((item) => {
+              const { invitation } = item;
+              const reason = REASONS[item.reason];
+              const due = deadline(item);
+              const href = `/admin/invitations/${invitation.id}`;
+              return (
+                <li key={invitation.id} className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 px-4 py-2.5", rowLayout)}>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <InvitationThumb path={invitation.coverPath} />
+                    <div className="min-w-0">
+                      <Link href={`${href}/overview`} title={invitation.title} className="block truncate rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+                        {invitation.title}
+                      </Link>
+                      <p className="truncate text-xs text-muted-foreground">{invitation.themeName}</p>
+                    </div>
                   </div>
-                  <ChevronRight aria-hidden="true" className="mt-2 size-4 text-muted-foreground" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                  <InvitationStatusBadge status={invitation.status} className="justify-self-end md:order-1 md:justify-self-start" />
+                  <p className="text-sm">
+                    {due.date}
+                    {due.left ? <span className={cn("ml-2 text-xs text-muted-foreground md:ml-0 md:block", due.soon && "font-semibold text-[#7a4d0c]")}>{due.left}</span> : null}
+                  </p>
+                  <p className="col-start-1 text-sm text-muted-foreground md:order-2 md:col-start-auto">{reason.text}</p>
+                  <Link
+                    href={`${href}/${reason.section}`}
+                    className={cn(buttonVariants({ variant: "outline", size: "sm" }), "col-start-2 row-span-2 row-start-2 h-11 self-center md:order-3 md:col-start-auto md:row-span-1 md:row-start-auto md:h-8 md:justify-self-end")}
+                  >
+                    {reason.action}<span className="sr-only"> {invitation.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
-    </section>
+    </Box>
   );
 }

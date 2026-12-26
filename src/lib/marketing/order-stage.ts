@@ -1,7 +1,7 @@
 export const ORDER_STAGES = {
-  payment: "Transfer belum terverifikasi",
+  payment: "Belum terverifikasi",
   ready: "Siap buat draf",
-  draft: "Dalam pengerjaan",
+  draft: "Dikerjakan",
   published: "Terbit",
   closed: "Berakhir",
 } as const;

@@ -25,9 +25,14 @@ import {
 
 type SitePage = "packages" | "contact" | "catalog";
 
-function back(page: SitePage, outcome: { ok: string } | { error: string }, hash = ""): never {
+function back(page: SitePage, outcome: { ok: string } | { error: string }, extra = ""): never {
   const query = "ok" in outcome ? `ok=${encodeURIComponent(outcome.ok)}` : `error=${encodeURIComponent(outcome.error)}`;
-  redirect(`/admin/site/${page}?${query}${hash}`);
+  redirect(`/admin/site/${page}?${query}${extra}`);
+}
+
+/** Reopens the edited template in the catalogue after a save. */
+function openTheme(themeId: string): string {
+  return `&tema=${encodeURIComponent(themeId)}`;
 }
 
 function text(formData: FormData, key: string): string {
@@ -85,22 +90,22 @@ export async function updateThemeCatalogueAction(formData: FormData) {
     description: text(formData, "description"),
     eventTypes: formData.getAll("eventTypes"),
   });
-  if (!parsed.success) back("catalog", { error: parsed.error.issues[0]?.message ?? "Input tidak valid" }, `#theme-${themeId}`);
+  if (!parsed.success) back("catalog", { error: parsed.error.issues[0]?.message ?? "Input tidak valid" }, openTheme(themeId));
 
   const result = await updateThemeCatalogue(parsed.data);
-  if (result) back("catalog", result, `#theme-${themeId}`);
+  if (result) back("catalog", result, openTheme(themeId));
 
   refreshMarketing(MARKETING_TAGS.catalogue);
-  back("catalog", { ok: "Template tersimpan." }, `#theme-${themeId}`);
+  back("catalog", { ok: "Template tersimpan." }, openTheme(themeId));
 }
 
 export async function setThemeDemoAction(formData: FormData) {
   const themeId = text(formData, "themeId");
   const parsed = themeDemoSchema.safeParse({ themeId, invitationId: text(formData, "invitationId") });
-  if (!parsed.success) back("catalog", { error: "Pilihan demo tidak valid." }, `#theme-${themeId}`);
+  if (!parsed.success) back("catalog", { error: "Pilihan demo tidak valid." }, openTheme(themeId));
 
   const result = await setThemeDemo({ themeId, invitationId: parsed.data.invitationId || null });
-  if ("error" in result) back("catalog", result, `#theme-${themeId}`);
+  if ("error" in result) back("catalog", result, openTheme(themeId));
 
   // The old and new demo leave / disappear from their public /[slug] pages.
   for (const slug of result.changedSlugs) revalidatePath(`/${slug}`);
@@ -113,7 +118,7 @@ export async function setThemeDemoAction(formData: FormData) {
   back(
     "catalog",
     { ok: parsed.data.invitationId ? "Undangan demo dipasang." : "Demo dilepas dari template." },
-    `#theme-${themeId}`,
+    openTheme(themeId),
   );
 }
 
@@ -121,10 +126,10 @@ export async function addThemeScreenshotsAction(formData: FormData) {
   const themeId = text(formData, "themeId");
   const files = formData.getAll("screenshots").filter((value): value is File => value instanceof File && value.size > 0);
   const result = await addThemeScreenshots(themeId, files);
-  if (result) back("catalog", result, `#theme-${themeId}`);
+  if (result) back("catalog", result, openTheme(themeId));
 
   refreshMarketing(MARKETING_TAGS.catalogue);
-  back("catalog", { ok: "Screenshot ditambahkan." }, `#theme-${themeId}`);
+  back("catalog", { ok: "Screenshot ditambahkan." }, openTheme(themeId));
 }
 
 export async function removeThemeScreenshotAction(formData: FormData) {
@@ -132,10 +137,10 @@ export async function removeThemeScreenshotAction(formData: FormData) {
   if (!parsed.success) back("catalog", { error: "Screenshot tidak valid." });
 
   const result = await removeThemeScreenshot(parsed.data.themeId, parsed.data.path);
-  if (result) back("catalog", result, `#theme-${parsed.data.themeId}`);
+  if (result) back("catalog", result, openTheme(parsed.data.themeId));
 
   refreshMarketing(MARKETING_TAGS.catalogue);
-  back("catalog", { ok: "Screenshot dihapus." }, `#theme-${parsed.data.themeId}`);
+  back("catalog", { ok: "Screenshot dihapus." }, openTheme(parsed.data.themeId));
 }
 
 export async function makeThemeScreenshotCoverAction(formData: FormData) {
@@ -143,8 +148,8 @@ export async function makeThemeScreenshotCoverAction(formData: FormData) {
   if (!parsed.success) back("catalog", { error: "Screenshot tidak valid." });
 
   const result = await makeThemeScreenshotCover(parsed.data.themeId, parsed.data.path);
-  if (result) back("catalog", result, `#theme-${parsed.data.themeId}`);
+  if (result) back("catalog", result, openTheme(parsed.data.themeId));
 
   refreshMarketing(MARKETING_TAGS.catalogue);
-  back("catalog", { ok: "Cover template diganti." }, `#theme-${parsed.data.themeId}`);
+  back("catalog", { ok: "Cover template diganti." }, openTheme(parsed.data.themeId));
 }

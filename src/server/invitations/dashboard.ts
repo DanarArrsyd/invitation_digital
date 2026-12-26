@@ -1,3 +1,4 @@
+import { sortByDeadline } from "@/lib/invitations/monitoring";
 import { effectiveInvitationStatus, type InvitationStatus } from "@/lib/invitations/status";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -10,6 +11,7 @@ export interface DashboardInvitation {
   expiresAt: string | null;
   updatedAt: string;
   themeName: string | null;
+  coverPath: string | null;
   guestCount: number;
   rsvpCount: number;
   wishCount: number;
@@ -33,12 +35,13 @@ export interface DashboardSummary {
   totals: { guests: number; rsvps: number; wishes: number };
   /** Most recently edited first. */
   recent: DashboardInvitation[];
+  /** Nearest deadline first. */
   attention: AttentionItem[];
 }
 
 const EXPIRING_SOON_WINDOW_DAYS = 14;
 const RECENT_LIMIT = 5;
-const ATTENTION_LIMIT = 6;
+const ATTENTION_LIMIT = 8;
 
 function embeddedCount(value: { count: number }[] | null | undefined): number {
   return value?.[0]?.count ?? 0;
@@ -50,7 +53,7 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
   const { data, error } = await supabase
     .from("invitations")
     .select(
-      "id, title, slug, status, event_date, expires_at, updated_at, theme:themes(name), guests(count), rsvps(count), wishes(count)",
+      "id, title, slug, status, event_date, expires_at, updated_at, cover_image_path, theme:themes(name), guests(count), rsvps(count), wishes(count)",
     )
     .eq("is_demo", false)
     .order("updated_at", { ascending: false });
@@ -69,6 +72,7 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     expiresAt: row.expires_at,
     updatedAt: row.updated_at,
     themeName: row.theme?.name ?? null,
+    coverPath: row.cover_image_path,
     guestCount: embeddedCount(row.guests),
     rsvpCount: embeddedCount(row.rsvps),
     wishCount: embeddedCount(row.wishes),
@@ -90,13 +94,12 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     return expiresAt > now && expiresAt - now <= windowMs;
   };
 
-  // Most urgent first: live links about to stop working, then unpublished
-  // drafts, then live invitations with no personal guest links yet.
+  // One entry per invitation, for its most urgent reason: live links about to
+  // stop working, then unpublished drafts, then no personal guest links yet.
   const listed = new Set<string>();
-  const attention: AttentionItem[] = [
+  const work: AttentionItem[] = [
     ...invitations
       .filter(isExpiringSoon)
-      .sort((a, b) => new Date(a.expiresAt!).getTime() - new Date(b.expiresAt!).getTime())
       .map((invitation) => ({ reason: "expiring" as const, invitation })),
     ...invitations
       .filter((invitation) => invitation.status === "draft")
@@ -104,9 +107,8 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     ...invitations
       .filter((invitation) => invitation.status === "published" && invitation.guestCount === 0)
       .map((invitation) => ({ reason: "no_guests" as const, invitation })),
-  ]
-    .filter(({ invitation }) => !listed.has(invitation.id) && Boolean(listed.add(invitation.id)))
-    .slice(0, ATTENTION_LIMIT);
+  ].filter(({ invitation }) => !listed.has(invitation.id) && Boolean(listed.add(invitation.id)));
+  const attention = sortByDeadline(work).slice(0, ATTENTION_LIMIT);
 
   return { counts, totals, recent: invitations.slice(0, RECENT_LIMIT), attention };
 }

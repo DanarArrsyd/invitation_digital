@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/admin/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /**
@@ -6,17 +7,14 @@ import { Skeleton } from "@/components/ui/skeleton";
  */
 export function AdminPageSkeleton({ withHeader = true }: { withHeader?: boolean }) {
   return (
-    <div className="flex flex-col gap-6" aria-busy="true" aria-label="Memuat halaman">
+    <div className="flex flex-col gap-4 sm:gap-5" aria-busy="true" aria-label="Memuat halaman">
       {withHeader ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-7 w-56" />
-          <Skeleton className="h-4 w-80 max-w-full" />
-        </div>
+        <PageHeader title={<Skeleton className="h-5 w-40" />} />
       ) : null}
       <div className="grid gap-4 sm:grid-cols-3">
-        <Skeleton className="h-24" />
-        <Skeleton className="h-24" />
-        <Skeleton className="h-24" />
+        <Skeleton className="h-16" />
+        <Skeleton className="h-16" />
+        <Skeleton className="h-16" />
       </div>
       <Skeleton className="h-64" />
     </div>

@@ -130,7 +130,7 @@ export function GalleryGrid({
               action={deleteGalleryItemAction}
               hiddenFields={{ id: item.id, invitationId, imagePath: item.imagePath }}
               title="Hapus foto ini?"
-              description="Foto akan hilang permanen dari galeri undangan. Tindakan ini tidak bisa dibatalkan."
+              description="Foto dihapus permanen."
             />
           </div>
         </div>

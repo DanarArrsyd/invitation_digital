@@ -59,13 +59,13 @@ function EventFields({ idPrefix, event }: { idPrefix: string; event?: EventDefau
       <FormField id={id("venueName")} label="Nama tempat">
         <Input id={id("venueName")} name="venueName" defaultValue={event?.venue_name ?? ""} />
       </FormField>
-      <FormField id={id("address")} label="Alamat" className="sm:col-span-2">
+      <FormField id={id("address")} label="Alamat" className="@lg:col-span-2">
         <Input id={id("address")} name="address" defaultValue={event?.address ?? ""} />
       </FormField>
-      <FormField id={id("mapsUrl")} label="Link Google Maps" hint="Salin dari tombol Bagikan di Google Maps.">
+      <FormField id={id("mapsUrl")} label="Link Google Maps" hint="Dari tombol Bagikan.">
         <Input id={id("mapsUrl")} name="mapsUrl" type="url" defaultValue={event?.maps_url ?? ""} />
       </FormField>
-      <FormField id={id("livestreamUrl")} label="Link live streaming" hint="Opsional. Tampil di paket Grand.">
+      <FormField id={id("livestreamUrl")} label="Link live streaming" hint="Opsional.">
         <Input id={id("livestreamUrl")} name="livestreamUrl" type="url" defaultValue={event?.livestream_url ?? ""} />
       </FormField>
     </>
@@ -98,7 +98,7 @@ export default async function EventsPage({
         title="Rangkaian acara"
         description={
           <>
-            <p>Setiap acara tampil berurutan di undangan, lengkap dengan peta dan tombol kalender.</p>
+            <p>Tampil sesuai urutan.</p>
             <UsageMeter used={events.length} limit={packageDefinition.limits.maxEvents} unit="acara" />
           </>
         }
@@ -114,7 +114,7 @@ export default async function EventsPage({
                   action={deleteEventAction}
                   hiddenFields={{ id: event.id, invitationId: invitation.id }}
                   title="Hapus acara ini?"
-                  description={`"${event.title}" akan dihapus dari undangan. Tindakan ini tidak bisa dibatalkan.`}
+                  description={`"${event.title}" dihapus permanen.`}
                 />
               }
             />
@@ -129,25 +129,25 @@ export default async function EventsPage({
               </PanelBody>
               <PanelFooter>
                 <UnsavedHint />
-                <SubmitButton>Simpan acara</SubmitButton>
+                <SubmitButton>Simpan</SubmitButton>
               </PanelFooter>
             </form>
           </Panel>
         ))}
 
-        <Panel className="border-dashed bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] shadow-none">
-          <PanelHeader title="Tambah acara" meta={limitReached ? "Batas acara paket ini sudah tercapai" : `Acara ke-${events.length + 1}`} />
+        <Panel className="border-dashed bg-muted/50 shadow-none">
+          <PanelHeader title="Tambah acara" meta={limitReached ? "Batas tercapai" : `Acara ke-${events.length + 1}`} />
           <form action={upsertEventAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />
             <input type="hidden" name="sortOrder" value={events.length} />
             <PanelBody>
-              <fieldset disabled={limitReached} className="grid gap-x-5 gap-y-5 border-0 p-0 sm:grid-cols-2 disabled:opacity-60">
+              <fieldset disabled={limitReached} className="grid gap-4 border-0 p-0 @lg:grid-cols-2 @4xl:grid-cols-3 disabled:opacity-60">
                 <EventFields idPrefix="event-new" />
               </fieldset>
             </PanelBody>
             <PanelFooter>
               {limitReached ? (
-                <p className="mr-auto text-sm text-muted-foreground">Hapus acara atau naikkan paket untuk menambah.</p>
+                <p className="mr-auto text-sm text-muted-foreground">Hapus satu acara untuk menambah.</p>
               ) : (
                 <SubmitButton pendingText="Menambahkan...">Tambah acara</SubmitButton>
               )}

@@ -1,17 +1,20 @@
-import { ExternalLink, ImagePlus, Star, Trash2 } from "lucide-react";
+import { ImagePlus, Star, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Box, boxLink } from "@/components/admin/box";
+import { EmptyState } from "@/components/admin/empty-state";
 import { FormField } from "@/components/admin/form-field";
+import { InvitationThumb } from "@/components/admin/invitation-thumb";
 import { PageHeader } from "@/components/admin/page-header";
 import { SubmitButton } from "@/components/admin/submit-button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { EVENT_TYPE_LABELS, EVENT_TYPES } from "@/lib/marketing/event-types";
 import { getMediaPublicUrl } from "@/lib/supabase/storage";
+import { cn } from "@/lib/utils";
 import { getAdminCatalogue, type AdminCatalogueTheme } from "@/server/marketing/admin-queries";
 
 import {
@@ -23,7 +26,7 @@ import {
 } from "../actions";
 
 export const metadata: Metadata = {
-  title: "Katalog Template",
+  title: "Katalog",
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -33,19 +36,45 @@ const STATUS_LABELS: Record<string, string> = {
   archived: "Diarsipkan",
 };
 
-export default async function SiteCataloguePage() {
-  const catalogue = await getAdminCatalogue();
+export default async function SiteCataloguePage({ searchParams }: { searchParams: Promise<{ tema?: string }> }) {
+  const [{ tema }, catalogue] = await Promise.all([searchParams, getAdminCatalogue()]);
+  const chosen = catalogue.find(({ theme }) => theme.id === tema);
+  const selected = chosen ?? catalogue[0];
+  const listed = catalogue.filter(({ theme }) => theme.is_listed).length;
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Katalog Template"
-        description="Atur template mana yang tampil di situs, screenshot, deskripsi, dan undangan demonya."
-      />
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <PageHeader title="Katalog" description={`${listed} dari ${catalogue.length} tampil di situs`} />
 
-      {catalogue.map((entry) => (
-        <ThemeSection key={entry.theme.id} entry={entry} />
-      ))}
+      {selected ? (
+        <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(15rem,20rem)_minmax(0,1fr)]">
+          {/* Phones show the list first, then only the chosen template. */}
+          <Box id="template-list" title="Template" className={cn("lg:sticky lg:top-[4.75rem]", chosen && "hidden lg:block")}>
+            <ul className="divide-y divide-border">
+              {catalogue.map(({ theme }) => (
+                <li key={theme.id}>
+                  <Link
+                    href={`/admin/site/catalog?tema=${theme.id}`}
+                    aria-current={theme.id === selected.theme.id ? "true" : undefined}
+                    className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-muted/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring lg:aria-[current=true]:bg-secondary"
+                  >
+                    <InvitationThumb path={theme.screenshot_paths[0] ?? theme.preview_image_path} />
+                    <span className="min-w-0 flex-1 truncate font-medium">{theme.name}</span>
+                    <span className="text-xs text-muted-foreground">{theme.is_listed ? "Tampil" : "Sembunyi"}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Box>
+          <div className={cn("min-w-0", !chosen && "hidden lg:block")}>
+            <Link href="/admin/site/catalog" className={cn(boxLink, "mb-2 min-h-11 lg:hidden")}>Semua template</Link>
+            {/* Remounted per template so unsaved field values never carry over. */}
+            <ThemeSection key={selected.theme.id} entry={selected} />
+          </div>
+        </div>
+      ) : (
+        <EmptyState title="Belum ada template" />
+      )}
     </div>
   );
 }
@@ -55,39 +84,25 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
   const id = (name: string) => `${theme.id}-${name}`;
 
   return (
-    <section
-      id={`theme-${theme.id}`}
-      aria-labelledby={id("heading")}
-      className="scroll-mt-20 rounded-2xl border border-border bg-card p-5 sm:p-6"
-    >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <h2 id={id("heading")} className="text-lg font-semibold tracking-[-0.02em]">
-            {theme.name}
-          </h2>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Badge variant="outline">{theme.is_listed ? "Tampil di situs" : "Disembunyikan"}</Badge>
-            <Badge variant="outline">{demo ? "Demo siap" : "Belum ada demo"}</Badge>
-            <span>{theme.slug}</span>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-3 text-sm">
+    <Box
+      id={id("heading")}
+      title={theme.name}
+      action={
+        <span className="flex gap-4">
           {theme.is_listed ? (
-            <Link href={`/template/${theme.slug}`} target="_blank" className="inline-flex items-center gap-1.5 font-medium text-[#3f5a45] hover:underline">
-              Halaman template <ExternalLink aria-hidden="true" className="size-3.5" />
-              <span className="sr-only">(tab baru)</span>
+            <Link href={`/template/${theme.slug}`} target="_blank" className={boxLink}>
+              Lihat<span className="sr-only"> halaman {theme.name} (tab baru)</span>
             </Link>
           ) : null}
           {theme.is_listed && demo ? (
-            <Link href={`/demo/${theme.slug}`} target="_blank" className="inline-flex items-center gap-1.5 font-medium text-[#3f5a45] hover:underline">
-              Buka demo <ExternalLink aria-hidden="true" className="size-3.5" />
-              <span className="sr-only">(tab baru)</span>
+            <Link href={`/demo/${theme.slug}`} target="_blank" className={boxLink}>
+              Demo<span className="sr-only"> {theme.name} (tab baru)</span>
             </Link>
           ) : null}
-        </div>
-      </div>
-
-      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        </span>
+      }
+    >
+      <div className="grid grid-cols-1 gap-6 p-4 xl:grid-cols-2">
         <form action={updateThemeCatalogueAction} className="flex flex-col gap-4">
           <input type="hidden" name="themeId" value={theme.id} />
 
@@ -96,18 +111,18 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
             <Switch id={id("listed")} name="isListed" defaultChecked={theme.is_listed} />
           </div>
 
-          <FormField id={id("tagline")} label="Tagline" hint="Satu baris di kartu template.">
+          <FormField id={id("tagline")} label="Tagline" hint="Satu baris.">
             <Input id={id("tagline")} name="tagline" maxLength={120} defaultValue={theme.tagline ?? ""} />
           </FormField>
 
-          <FormField id={id("description")} label="Deskripsi" hint="Tampil di halaman detail template.">
+          <FormField id={id("description")} label="Deskripsi" hint="Tampil di halaman detail.">
             <Textarea id={id("description")} name="description" rows={3} maxLength={600} defaultValue={theme.description ?? ""} />
           </FormField>
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-medium">Jenis acara</legend>
             <p className="text-xs text-muted-foreground">
-              Centang hanya jenis acara yang isi templatenya sudah sesuai. Jenis lain tampil sebagai “Segera hadir”.
+              Lainnya tampil “Segera hadir”.
             </p>
             <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {EVENT_TYPES.map((type) => (
@@ -125,18 +140,18 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
             </div>
           </fieldset>
 
-          <FormField id={id("sort")} label="Urutan" hint="Angka kecil tampil lebih dulu.">
+          <FormField id={id("sort")} label="Urutan" hint="Kecil tampil dulu.">
             <Input id={id("sort")} name="sortOrder" type="number" min={0} max={999} defaultValue={theme.sort_order} className="w-28" />
           </FormField>
 
-          <SubmitButton className="w-fit">Simpan template</SubmitButton>
+          <SubmitButton className="w-fit">Simpan</SubmitButton>
         </form>
 
         <div className="flex flex-col gap-6">
           <div>
             <h3 className="text-sm font-medium">Screenshot</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Ukuran HP (contoh 1080×2340). Screenshot pertama jadi cover di kartu dan mockup.
+              Ukuran HP. Yang pertama jadi cover.
             </p>
             {theme.screenshot_paths.length > 0 ? (
               <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -202,8 +217,7 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
               Undangan demo
             </label>
             <p className="text-xs text-muted-foreground">
-              Buat undangan biasa dengan template ini dan foto contoh, lalu pilih di sini. Undangan demo tidak bisa dibuka
-              lewat link biasa dan RSVP atau ucapannya tidak tersimpan.
+              Pilih undangan contoh. RSVP demo tidak tersimpan.
             </p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <select
@@ -220,12 +234,12 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
                 ))}
               </select>
               <SubmitButton variant="outline" className="w-fit">
-                Pasang demo
+                Pasang
               </SubmitButton>
             </div>
             {invitations.length === 0 ? (
               <p className="text-xs text-muted-foreground">
-                Belum ada undangan dengan template ini.{" "}
+                Belum ada undangan.{" "}
                 <Link href="/admin/invitations/new" className="font-medium text-foreground underline underline-offset-2">
                   Buat undangan
                 </Link>
@@ -233,12 +247,12 @@ function ThemeSection({ entry: { theme, invitations } }: { entry: AdminCatalogue
             ) : null}
             {demo ? (
               <Link href={`/admin/invitations/${demo.id}/general`} className="text-xs font-medium text-[#3f5a45] hover:underline">
-                Edit isi undangan demo
+                Edit demo
               </Link>
             ) : null}
           </form>
         </div>
       </div>
-    </section>
+    </Box>
   );
 }

@@ -6,5 +6,5 @@ export default async function InvitationEditIndexPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  redirect(`/admin/invitations/${id}/general`);
+  redirect(`/admin/invitations/${id}/overview`);
 }

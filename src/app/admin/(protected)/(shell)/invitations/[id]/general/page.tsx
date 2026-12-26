@@ -43,7 +43,7 @@ export default async function GeneralPage({
       <SettingsSection
         id="cover"
         title="Foto sampul"
-        description="Tampil di bagian pembuka setelah undangan dibuka dan di banner saat link dibagikan. Portrait 4:5, PNG, JPG atau WebP."
+        description="Portrait 4:5."
       >
         <Panel>
           <form action={uploadCoverImageAction}>
@@ -63,14 +63,14 @@ export default async function GeneralPage({
                 id="prewedding-photo"
                 accept="image/png,image/jpeg,image/webp"
                 required
-                label={coverUrl ? "Pilih foto pengganti" : "Pilih foto sampul"}
-                hint="Tarik foto ke sini atau klik untuk memilih."
+                label={coverUrl ? "Pilih foto pengganti" : "Pilih foto"}
+                hint="PNG, JPG, atau WebP."
                 className="flex-1"
               />
             </PanelBody>
             <PanelFooter>
               <SubmitButton pendingText="Mengunggah...">
-                {invitation.cover_image_path ? "Ganti foto sampul" : "Unggah foto sampul"}
+                {invitation.cover_image_path ? "Ganti foto" : "Unggah foto"}
               </SubmitButton>
             </PanelFooter>
           </form>
@@ -89,7 +89,7 @@ export default async function GeneralPage({
       <SettingsSection
         id="music"
         title="Musik"
-        description="Diputar setelah tamu membuka undangan, dengan tombol jeda yang selalu terlihat. MP3, M4A atau WAV."
+        description="MP3, M4A, atau WAV."
       >
         <Panel>
           <form action={uploadMusicAction}>
