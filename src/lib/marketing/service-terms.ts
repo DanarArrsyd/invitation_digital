@@ -1,4 +1,4 @@
-/** Order terms shown under the packages and in the FAQ; change them here only. */
+/** Order terms confirmed by the owner on 2026-12-26, shown on every storefront; change them here only. */
 export const SERVICE_TERMS = {
   workingDays: 3,
   revisions: 2,
