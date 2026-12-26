@@ -708,17 +708,9 @@ export function ThemeStyles() {
         z-index: 31;
         right: max(12px, env(safe-area-inset-right));
         bottom: calc(var(--ma-nav-offset) + var(--ma-nav-height) + 12px);
-        display: grid;
-        width: 48px;
-        min-height: 48px;
-        place-items: center;
-        border: 1px solid var(--ma-champagne);
-        border-radius: 0;
-        background: var(--ma-ink);
-        color: var(--ma-champagne);
-        cursor: pointer;
+        --music-disc: var(--ma-ink);
+        --music-label: var(--ma-champagne);
       }
-      .ma-music svg { width: 1.1rem; fill: currentColor; }
       /* Stage spotlight: chapter headings rest dim, then a warm light comes up
          once they reach the upper stage. Only opacity animates. */
       .ma-spotlight { position: relative; isolation: isolate; }

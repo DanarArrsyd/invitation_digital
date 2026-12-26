@@ -215,7 +215,7 @@ export function ThemeStyles() {
 
     .bs-theme .bs-nav { position: fixed; z-index: 45; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; width: min(calc(100% - 1.5rem), 850px); transform: translateX(-50%); background: var(--bs-light); box-shadow: 0 0 0 1px var(--bs-thread); color: var(--bs-ink); }
     .bs-theme .bs-nav a[aria-current="location"] { background: var(--bs-plum); color: var(--bs-light); }
-    .bs-theme .bs-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--bs-nav-space) + 1rem); display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--bs-thread); border-radius: 50%; background: var(--bs-light); color: var(--bs-plum); cursor: pointer; }
+    .bs-theme .bs-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--bs-nav-space) + 1rem); --music-disc: var(--bs-plum); --music-label: var(--bs-light); }
 
     @media (min-width: 768px) {
       .bs-theme .bs-gift-list { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }

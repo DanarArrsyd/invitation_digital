@@ -925,17 +925,9 @@ export function ThemeStyles() {
         right: max(12px, env(safe-area-inset-right));
         bottom: var(--cr-mobile-nav-clearance);
         z-index: 41;
-        display: grid;
-        width: 3rem;
-        min-height: 3rem;
-        padding: 0;
-        border: 1px solid var(--cr-sea-ink);
-        place-items: center;
-        background: var(--cr-citron);
-        color: var(--cr-sea-ink);
-        cursor: pointer;
+        --music-disc: var(--cr-sea-ink);
+        --music-label: var(--cr-citron);
       }
-      .cr-music svg { width: 1.1rem; fill: currentColor; }
       .cr-theme :is(a, button, input, textarea, select) { min-height: 48px; }
       :where(.cr-theme) a { display: inline-flex; align-items: center; }
       .cr-theme :is(a, button, input, textarea, select):focus-visible {

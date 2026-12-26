@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { MusicDisc } from "@/themes/shared/MusicDisc";
 import { useInvitationCover } from "@/themes/shared/use-invitation-cover";
 
 import { Botanical } from "./components/Botanical";
@@ -78,11 +79,7 @@ export function CoverGate({
 
       {opened ? <FloatingNav items={navItems} /> : null}
       {opened && canPlayMusic ? (
-        <button type="button" className="tb-music" onClick={toggleMusic} aria-label={playing ? "Jeda musik" : "Putar musik"} aria-pressed={playing}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
-            {playing ? <path d="M6 5h4v14H6zm8 0h4v14h-4z" /> : <path d="M7 4v16l13-8z" />}
-          </svg>
-        </button>
+        <MusicDisc playing={playing} onToggle={toggleMusic} className="tb-music" />
       ) : null}
     </div>
   );

@@ -220,3 +220,32 @@
     vertical-align: -0.125em;
   }
 }
+
+/* Music record in public themes (src/themes/shared/MusicDisc.tsx). Unlayered,
+   with a doubled class, so a theme's own button rules cannot restyle it. The
+   record is 40px; the button around it keeps a 48px touch target. */
+.theme-music.theme-music {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.theme-music > svg { grid-area: 1 / 1; }
+.theme-music-record {
+  width: 40px;
+  height: 40px;
+  animation: theme-music-turn 5s linear infinite paused;
+}
+.theme-music[aria-pressed="true"] .theme-music-record { animation-play-state: running; }
+.theme-music-glyph { width: 10px; height: 10px; fill: var(--music-disc); }
+@keyframes theme-music-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .theme-music-record { animation: none; }
+}
