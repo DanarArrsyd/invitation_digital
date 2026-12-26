@@ -12,40 +12,44 @@ export function TemplateCard({
   template,
   headingLevel = "h3",
   editorial = false,
-  editorialIndex = 0,
   href = `/template/${template.slug}`,
+  demoHref = `/demo/${template.slug}`,
 }: {
   template: MarketingTemplate;
   headingLevel?: "h2" | "h3";
   editorial?: boolean;
-  editorialIndex?: number;
   href?: string;
+  demoHref?: string;
 }) {
   const Heading = headingLevel;
   if (editorial) {
-    const tones = [styles.ivory, styles.city, styles.songket];
     return (
       <article className={styles.designCard}>
-        <Link href={href}>
-          <div className={`${styles.designImage} ${tones[editorialIndex % tones.length]}`}>
-            {template.coverUrl ? (
-              <Image
-                src={template.coverUrl}
-                alt=""
-                width={390}
-                height={844}
-                sizes="(max-width: 720px) 32vw, 13rem"
-              />
-            ) : null}
-          </div>
-          <div className={styles.designLabel}>
-            <div>
-              <Heading>{template.name}</Heading>
-              {template.tagline ? <p>{template.tagline}</p> : null}
-            </div>
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </div>
+        {/* The Detail link below goes to the same page, so the image stays out of the tab order. */}
+        <Link href={href} className={styles.designImage} tabIndex={-1} aria-hidden="true" draggable={false}>
+          {template.coverUrl ? (
+            <Image
+              src={template.coverUrl}
+              alt=""
+              width={390}
+              height={844}
+              sizes="(max-width: 720px) 52vw, 20rem"
+              draggable={false}
+            />
+          ) : null}
         </Link>
+        <Heading>{template.name}</Heading>
+        {template.tagline ? <p>{template.tagline}</p> : null}
+        <div className={styles.designActions}>
+          {template.hasDemo ? (
+            <Link href={demoHref} className={styles.primaryButton} draggable={false}>
+              Coba demo<span className="sr-only"> {template.name}</span>
+            </Link>
+          ) : null}
+          <Link href={href} className={styles.quietLink} draggable={false}>
+            Detail<span className="sr-only"> {template.name}</span>
+          </Link>
+        </div>
       </article>
     );
   }

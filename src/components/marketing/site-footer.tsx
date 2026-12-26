@@ -12,7 +12,7 @@ import styles from "./storefront.module.css";
 export function SiteFooter({ settings, singleOffer = false }: { settings: SiteSettings; singleOffer?: boolean }) {
   return (
     <footer className={singleOffer ? styles.footer : "border-t border-tr-line bg-tr-paper"}>
-      <div className={singleOffer ? cn(styles.container, styles.footerInner) : cn(mk.container, "flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between")}>
+      <div className={singleOffer ? cn(styles.wide, styles.footerInner) : cn(mk.container, "flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between")}>
         <div className="max-w-sm">
           <BrandMark />
           {singleOffer ? null : (
@@ -56,7 +56,7 @@ export function SiteFooter({ settings, singleOffer = false }: { settings: SiteSe
           ) : null}
         </nav>
       </div>
-      <div className={singleOffer ? cn(styles.container, styles.footerCopyright) : cn(mk.container, "border-t border-tr-line pt-5 text-xs text-tr-muted", settings.whatsappNumber ? "pb-28 sm:pb-5" : "pb-5")}>
+      <div className={singleOffer ? cn(styles.wide, styles.footerCopyright) : cn(mk.container, "border-t border-tr-line pt-5 text-xs text-tr-muted", settings.whatsappNumber ? "pb-28 sm:pb-5" : "pb-5")}>
         © {new Date().getFullYear()} Temuraya
       </div>
     </footer>

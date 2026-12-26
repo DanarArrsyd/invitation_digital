@@ -1,7 +1,7 @@
 # Landing dan katalog: brand, lalu desain yang bisa digeser
 
 Tanggal: 2026-12-26
-Status: menunggu persetujuan Danar
+Status: disetujui dan dibangun di branch `feat/landing-chooser-layout`, belum di-merge
 
 ## Tujuan
 
@@ -53,6 +53,10 @@ dengan jari. Harga dan WhatsApp pindah ke bar bawah.
   mengikuti lebar dan kartu baru.
 - Jumlah desain dihitung dari katalog. Acara tanpa desain tetap "Segera hadir".
 - Etalase tiga paket lama tidak berubah saat `TEMURAYA_SINGLE_OFFER` mati.
+
+- Ukuran dibuat ringkas atas permintaan Danar: nama brand 3,25-6,75rem, judul
+  bagian 1,7-2,5rem, kartu desain 12,5-17rem (sekitar 52% lebar layar di HP).
+- `/simulasi`, bar demo, dan checkout tetap memakai `.container` atau isi lama.
 
 ## Pemeriksaan
 

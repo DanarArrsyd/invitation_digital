@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { MobileOrderBar } from "@/components/marketing/mobile-order-bar";
 import { SiteFooter } from "@/components/marketing/site-footer";
-import { SingleOfferHeader } from "@/components/marketing/single-offer-landing";
+import { SingleOfferHeader } from "@/components/marketing/single-offer-header";
 import styles from "@/components/marketing/storefront.module.css";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { shareMetadata } from "@/lib/marketing/share-metadata";
@@ -34,7 +34,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
       >
         Langsung ke konten
       </a>
-      {singleOffer ? <SingleOfferHeader /> : <SiteHeader settings={settings} />}
+      {singleOffer ? <SingleOfferHeader settings={settings} /> : <SiteHeader settings={settings} />}
       <main id="konten" className="flex-1">
         {children}
       </main>
