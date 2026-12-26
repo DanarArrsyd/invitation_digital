@@ -656,16 +656,9 @@ export function ThemeStyles() {
         right: max(.75rem, env(safe-area-inset-right));
         bottom: calc(var(--kk-nav-clearance) + .75rem);
         z-index: 41;
-        display: grid;
-        width: 2.75rem;
-        height: 2.75rem;
-        place-items: center;
-        border: 1px solid var(--kk-kencana);
-        background: var(--kk-malam);
-        color: var(--kk-kencana);
-        cursor: pointer;
+        --music-disc: var(--kk-malam);
+        --music-label: var(--kk-kencana);
       }
-      .kk-music svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
       @media (min-width: 768px) {
         .kk-music { bottom: calc(var(--kk-nav-height) + 2rem); }
       }

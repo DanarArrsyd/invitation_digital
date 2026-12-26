@@ -244,7 +244,7 @@ export function ThemeStyles() {
     .tb-theme .tb-nav-label { display: block; max-width: 100%; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tb-theme .tb-nav a[aria-current="location"] { background: var(--tb-moss); color: var(--tb-bone); }
     .tb-theme .tb-nav a:focus-visible { outline-offset: -3px; }
-    .tb-theme .tb-music { position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: calc(var(--tb-nav-space) + .75rem); display: grid; place-items: center; min-width: 48px; min-height: 48px; border: 1px solid var(--tb-moss); background: var(--tb-bone); color: var(--tb-moss); cursor: pointer; }
+    .tb-theme .tb-music { position: fixed; z-index: 30; right: max(1rem, env(safe-area-inset-right)); bottom: calc(var(--tb-nav-space) + .75rem); --music-disc: var(--tb-moss); --music-label: var(--tb-bone); }
     /* Climbing vine: fixed to the page edge inside the gutter; its growth is
        a CSS read of --tb-progress, written by useScrollProgress. */
     .tb-theme .tb-vine { position: fixed; z-index: 1; top: 0; bottom: 0; left: max(2px, env(safe-area-inset-left)); width: clamp(18px, 3vw, 36px); pointer-events: none; color: var(--tb-moss); opacity: .55; --tb-progress: 0; }

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
 import { getCoupleInitials } from "@/lib/utils/coupleName";
+import { MusicDisc } from "@/themes/shared/MusicDisc";
 import { useInvitationCover } from "@/themes/shared/use-invitation-cover";
 
 import { MonogramBadge } from "./components/Botanical";
@@ -231,32 +232,12 @@ export function CoverGate({
       {/* Kept outside the animated wrapper: an ancestor transform would turn
           this fixed control into an absolutely positioned one. */}
       {opened && canPlayMusic ? (
-        <button
-          type="button"
-          onClick={toggleMusic}
-          aria-label={playing ? "Jeda musik" : "Putar musik"}
-          className="fixed right-5 z-40 flex size-12 items-center justify-center rounded-full border backdrop-blur transition-colors"
-          style={{
-            // Clears the floating nav, which only renders with 2+ items.
-            bottom: navItems.length >= 2
-              ? "var(--ni-nav-clearance)"
-              : "calc(1.25rem + env(safe-area-inset-bottom))",
-            borderColor: "var(--ni-line-strong)",
-            background: "rgba(248,241,228,0.88)",
-            color: "var(--ni-brown)",
-          }}
-        >
-          {playing ? (
-            <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="5" width="4" height="14" />
-              <rect x="14" y="5" width="4" height="14" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
-              <path d="M7 5v14l12-7z" />
-            </svg>
-          )}
-        </button>
+        <MusicDisc
+          playing={playing}
+          onToggle={toggleMusic}
+          // Clears the floating nav, which only renders with 2+ items.
+          className={navItems.length >= 2 ? "ni-music ni-music-above-nav" : "ni-music"}
+        />
       ) : null}
     </>
   );

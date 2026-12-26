@@ -297,6 +297,15 @@ const CSS = `
    that plus its bottom offset and a 12px breath, so page content and the
    music control both clear it. */
 .ni-theme { --ni-nav-clearance: calc(64px + max(12px, env(safe-area-inset-bottom)) + 12px); }
+.ni-music {
+  position: fixed;
+  z-index: 40;
+  right: 1rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  --music-disc: var(--ni-brown);
+  --music-label: var(--ni-ivory);
+}
+.ni-music-above-nav { bottom: var(--ni-nav-clearance); }
 .ni-content[data-ni-nav] { padding-bottom: var(--ni-nav-clearance); }
 .ni-floating-nav {
   padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));

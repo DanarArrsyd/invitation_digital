@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { MusicDisc } from "@/themes/shared/MusicDisc";
 import { useInvitationCover } from "@/themes/shared/use-invitation-cover";
 
 import { ChampagneToast } from "./components/ChampagneToast";
@@ -109,17 +110,7 @@ export function CoverGate({
       {opened ? <FloatingNav items={navItems} /> : null}
 
       {opened && canPlayMusic ? (
-        <button
-          type="button"
-          className="ma-music"
-          onClick={toggleMusic}
-          aria-label={playing ? "Jeda musik" : "Putar musik"}
-          aria-pressed={playing}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            {playing ? <path d="M7 5h3v14H7zm7 0h3v14h-3z" /> : <path d="M8 4v16l11-8L8 4Z" />}
-          </svg>
-        </button>
+        <MusicDisc playing={playing} onToggle={toggleMusic} className="ma-music" />
       ) : null}
     </div>
   );

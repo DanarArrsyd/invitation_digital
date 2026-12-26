@@ -82,7 +82,7 @@ export function ThemeStyles() {
     .rc-theme .rc-nav a[aria-current="location"] { background: var(--rc-raspberry); color: white; }
     .rc-theme .rc-nav-icon { width: clamp(18px, 5.2vw, 22px); height: clamp(18px, 5.2vw, 22px); flex: none; }
     .rc-theme .rc-nav-label { white-space: nowrap; }
-    .rc-theme .rc-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--rc-nav-space) + 1rem); display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--rc-ink); border-radius: 50%; background: var(--rc-white); color: var(--rc-raspberry); cursor: pointer; }
+    .rc-theme .rc-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--rc-nav-space) + 1rem); --music-disc: var(--rc-raspberry); --music-label: var(--rc-white); }
     .rc-theme .rc-lightbox { width: 100vw; max-width: 100vw; height: 100svh; max-height: 100svh; margin: 0; padding: 0; border: 0; background: transparent; color: white; }
     .rc-theme .rc-lightbox::backdrop { background: rgba(25, 18, 24, .94); }
     .rc-theme .rc-lightbox-body { display: flex; flex-direction: column; height: 100%; padding: max(1rem, env(safe-area-inset-top)) var(--rc-gutter) max(1rem, env(safe-area-inset-bottom)); pointer-events: none; }

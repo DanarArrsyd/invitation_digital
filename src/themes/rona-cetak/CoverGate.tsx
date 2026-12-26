@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { MusicDisc } from "@/themes/shared/MusicDisc";
 import { useInvitationCover } from "@/themes/shared/use-invitation-cover";
 import { FloatingNav, type NavItem } from "./components/FloatingNav";
 
@@ -56,11 +57,7 @@ export function CoverGate({
       <div id="rc-content" className="rc-content" ref={contentRef} tabIndex={-1} role="region" aria-label="Isi undangan" hidden={!opened}>{children}</div>
       {opened ? <FloatingNav items={navItems} /> : null}
       {opened && canPlayMusic ? (
-        <button type="button" className="rc-music" onClick={toggleMusic} aria-label={playing ? "Jeda musik" : "Putar musik"} aria-pressed={playing}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
-            {playing ? <path d="M6 5h4v14H6zm8 0h4v14h-4z" /> : <path d="M7 4v16l13-8z" />}
-          </svg>
-        </button>
+        <MusicDisc playing={playing} onToggle={toggleMusic} className="rc-music" />
       ) : null}
     </div>
   );

@@ -227,7 +227,7 @@ export function ThemeStyles() {
 
     .jk-theme .jk-nav { position: fixed; z-index: 45; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; width: min(calc(100% - 1.5rem), 850px); transform: translateX(-50%); overflow: hidden; border-radius: 2rem; background: var(--jk-asphalt); color: var(--jk-light); }
     .jk-theme .jk-nav a[aria-current="location"] { border-radius: 1.8rem; background: var(--jk-lamp); color: var(--jk-asphalt); }
-    .jk-theme .jk-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--jk-nav-space) + 1rem); display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--jk-lamp); color: var(--jk-asphalt); cursor: pointer; }
+    .jk-theme .jk-music { position: fixed; z-index: 46; right: 1rem; bottom: calc(var(--jk-nav-space) + 1rem); --music-disc: var(--jk-asphalt); --music-label: var(--jk-lamp); }
 
     @media (min-width: 768px) {
       .jk-theme .jk-hero .jk-section-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 3rem; }

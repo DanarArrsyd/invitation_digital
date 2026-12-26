@@ -494,7 +494,11 @@ Behavior:
 - visible play/pause control;
 - no intrusive large player.
 
-Control may use a compact fixed button.
+Every theme uses the shared `src/themes/shared/MusicDisc.tsx`: a 40px record
+in a 48px touch target, fixed above the bottom bar. The record turns only
+while music plays, the play/pause glyph stays upright, and reduced motion
+stops the turning. A theme sets the position plus `--music-disc` and
+`--music-label` from its own palette; it never draws its own button.
 
 ---
 
@@ -511,7 +515,7 @@ Allowed:
 Avoid:
 
 - bouncing;
-- spinning;
+- spinning (the music record in §19 is the only exception);
 - flying ornaments;
 - animation on every element;
 - slow intro sequences that block content.
