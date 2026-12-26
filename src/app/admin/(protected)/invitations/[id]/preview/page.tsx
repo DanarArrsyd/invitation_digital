@@ -26,8 +26,8 @@ export default async function InvitationPreviewPage({
       {/* Above the theme's fixed cover (z-50) so the mode stays visible. */}
       <div className="sticky top-0 z-[60] bg-primary px-4 py-1.5 text-center text-xs tracking-wide text-primary-foreground">
         {isLive
-          ? "Mode pratinjau — undangan terbit. Form respons dinonaktifkan."
-          : "Mode pratinjau — belum terlihat oleh tamu (draf atau kedaluwarsa)"}
+          ? "Pratinjau. Form dimatikan."
+          : "Pratinjau. Belum terlihat tamu."}
       </div>
       <ThemeRenderer invitation={asReadOnlyInvitationPreview(invitation)} guest={null} />
     </div>

@@ -8,14 +8,13 @@ export default async function NewInvitationPage() {
   const themes = await listActiveThemes();
 
   return (
-    <div>
+    <div className="flex flex-col gap-4 sm:gap-5">
       <PageHeader
         title="Undangan baru"
-        description="Isi dasarnya dulu. Mempelai, acara, foto dan tamu bisa dilengkapi setelah undangan dibuat."
+        description="Sisanya bisa diisi nanti."
+        back={{ href: "/admin/invitations", label: "Kembali ke daftar undangan" }}
       />
-      <div className="mt-6">
-        <NewInvitationForm themes={themes} showPackageSelection={!isSingleOfferEnabled()} />
-      </div>
+      <NewInvitationForm themes={themes} showPackageSelection={!isSingleOfferEnabled()} />
     </div>
   );
 }

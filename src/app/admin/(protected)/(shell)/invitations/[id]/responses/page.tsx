@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ConfirmDeleteForm } from "@/components/admin/confirm-delete-form";
 import { EmptyState } from "@/components/admin/empty-state";
 import { FormMessage } from "@/components/admin/form-message";
+import { StatStrip } from "@/components/admin/stat-strip";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -26,23 +27,6 @@ function formatDateTime(iso: string): string {
     timeStyle: "short",
     timeZone: "Asia/Jakarta",
   });
-}
-
-/** A row of figures with one label each; no card per number. */
-function StatStrip({ title, stats }: { title: string; stats: { label: string; value: number }[] }) {
-  return (
-    <div>
-      <h3 className="text-xs font-medium text-muted-foreground">{title}</h3>
-      <dl className="mt-2 grid grid-cols-2 divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(23,32,27,0.04)] sm:flex sm:divide-x">
-        {stats.map((stat) => (
-          <div key={stat.label} className="min-w-28 flex-1 px-5 py-4">
-            <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-            <dd className="mt-1 text-2xl font-semibold tracking-[-0.02em] text-foreground tabular-nums">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
 }
 
 export default async function ResponsesPage({
@@ -68,13 +52,13 @@ export default async function ResponsesPage({
   const hiddenWishes = wishes.filter((wish) => !wish.is_visible).length;
 
   return (
-    <div className="flex flex-col gap-10">
-      <FormMessage tone="error">{error}</FormMessage>
+    <div className="grid items-start gap-5 xl:grid-cols-2">
+      <FormMessage tone="error" className="xl:col-span-2">{error}</FormMessage>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-foreground">Ringkasan</h2>
+      <section className="flex min-w-0 flex-col gap-3 xl:col-span-2">
+        <h2 className="sr-only">Angka</h2>
         <StatStrip
-          title="Respons tamu"
+          label="Respons tamu"
           stats={[
             { label: "RSVP masuk", value: rsvps.length },
             { label: "Hadir", value: attending },
@@ -86,36 +70,35 @@ export default async function ResponsesPage({
           <div className="grid gap-2">
             {analytics ? (
               <StatStrip
-                title="Histori akses sepanjang masa"
+                label="Kunjungan"
                 stats={[
-                  { label: "Akses tercatat", value: analytics.totalOpens },
-                  { label: "Browser harian", value: analytics.uniqueDailyVisitors },
+                  { label: "Dibuka", value: analytics.totalOpens },
+                  { label: "Pengunjung harian", value: analytics.uniqueDailyVisitors },
                   { label: "Buka sampul", value: analytics.coverOpened },
                 ]}
               />
-            ) : <FormMessage tone="error">Histori akses belum bisa dimuat.</FormMessage>}
-            <p className="text-xs text-muted-foreground">Histori mencakup cara penghitungan sebelum pembaruan statistik.</p>
+            ) : <FormMessage tone="error">Data kunjungan gagal dimuat. Muat ulang halaman.</FormMessage>}
             <Link prefetch={false} href={`${CHECKOUT_PORTAL_PATH}/akses/${id}`} className="inline-flex min-h-11 w-fit items-center text-sm font-medium underline underline-offset-4">
-              Lihat statistik akses terbaru
+              Lihat kunjungan terbaru
             </Link>
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Statistik kunjungan tersedia di {analyticsPackage ? PACKAGE_DEFINITIONS[analyticsPackage].label : "paket lebih tinggi"}.
+            Data kunjungan ada di {analyticsPackage ? PACKAGE_DEFINITIONS[analyticsPackage].label : "paket lebih tinggi"}.
           </p>
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-foreground">RSVP</h2>
+      <section className="flex min-w-0 flex-col gap-3">
+        <h2 className="text-sm font-semibold text-foreground">RSVP</h2>
 
         {rsvps.length === 0 ? (
           <EmptyState
             title="Belum ada RSVP"
-            description="Konfirmasi kehadiran dari tamu akan muncul di sini begitu undangan diterbitkan dan dibagikan."
+            description="Muncul setelah undangan dibagikan."
           />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(23,32,27,0.04)]">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -128,7 +111,7 @@ export default async function ResponsesPage({
                 {rsvps.map((rsvp) => (
                   <TableRow key={rsvp.id}>
                     <TableCell className="font-medium">
-                      {rsvp.guest_name ?? "—"}
+                      {rsvp.guest_name ?? "Tanpa nama"}
                       {rsvp.guest_id ? (
                         <span className="ml-2 text-xs font-normal text-muted-foreground">link personal</span>
                       ) : null}
@@ -147,13 +130,12 @@ export default async function ResponsesPage({
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-foreground">Ucapan</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Ucapan langsung tampil di undangan. Sembunyikan yang tidak pantas; hapus hanya jika perlu
-            dihilangkan permanen.
-            {hiddenWishes > 0 ? ` ${hiddenWishes} sedang disembunyikan.` : ""}
+      <section id="wishes" className="flex min-w-0 scroll-mt-28 flex-col gap-3">
+        <div className="flex flex-wrap items-baseline gap-x-3">
+          <h2 className="text-sm font-semibold text-foreground">Ucapan</h2>
+          <p className="text-sm text-muted-foreground">
+            Langsung tampil di undangan.
+            {hiddenWishes > 0 ? ` ${hiddenWishes} disembunyikan.` : ""}
           </p>
         </div>
 
@@ -164,7 +146,7 @@ export default async function ResponsesPage({
             {wishes.map((wish) => (
               <li
                 key={wish.id}
-                className={`flex flex-col gap-3 rounded-xl border border-border p-4 shadow-[0_1px_2px_rgba(23,32,27,0.04)] sm:flex-row sm:items-start sm:justify-between sm:px-5 ${
+                className={`flex flex-col gap-3 rounded-xl border border-border p-4 sm:flex-row sm:items-start sm:justify-between sm:px-5 ${
                   wish.is_visible ? "bg-card" : "border-dashed bg-muted/50 opacity-80"
                 }`}
               >
@@ -198,7 +180,7 @@ export default async function ResponsesPage({
                     action={deleteWishAction}
                     hiddenFields={{ id: wish.id, invitationId: id }}
                     title="Hapus ucapan ini?"
-                    description={`Ucapan dari ${wish.guest_name} akan dihapus permanen. Untuk menyembunyikannya dari tamu tanpa menghapus, pakai Sembunyikan.`}
+                    description={`Ucapan dari ${wish.guest_name} dihapus permanen. Atau pakai Sembunyikan.`}
                   />
                 </div>
               </li>

@@ -180,13 +180,13 @@ test("responses admin skips analytics reads for locked packages but keeps RSVP t
     const { Page, tableReads } = loadFeatureAdminPage("responses", packageKey);
     const html = await renderAdminPage(Page);
     assert.equal(tableReads.includes("get_invitation_analytics_summary"), false);
-    assert.match(html, /Statistik kunjungan tersedia di Grand/);
+    assert.match(html, /Data kunjungan ada di Grand/);
     assert.match(html, /RSVP masuk<\/dt><dd[^>]*>2<\/dd>/);
     assert.match(html, />Hadir<\/dt><dd[^>]*>1<\/dd>/);
     assert.match(html, /Tidak hadir<\/dt><dd[^>]*>1<\/dd>/);
     assert.match(html, /Alya/);
     assert.match(html, /Bima/);
-    assert.doesNotMatch(html, /Akses tercatat<\/dt>|Browser harian|Buka sampul/);
+    assert.doesNotMatch(html, /Dibuka<\/dt>|Pengunjung harian|Buka sampul/);
   }
 });
 
@@ -194,12 +194,12 @@ test("responses admin queries and renders visitor analytics for Grand alongside 
   const { Page, tableReads } = loadFeatureAdminPage("responses", "grand");
   const html = await renderAdminPage(Page);
   assert.equal(tableReads.filter((table) => table === "get_invitation_analytics_summary").length, 1);
-  assert.match(html, /Akses tercatat<\/dt><dd[^>]*>2<\/dd>/);
-  assert.match(html, /Browser harian<\/dt><dd[^>]*>1<\/dd>/);
+  assert.match(html, /Dibuka<\/dt><dd[^>]*>2<\/dd>/);
+  assert.match(html, /Pengunjung harian<\/dt><dd[^>]*>1<\/dd>/);
   assert.match(html, /Buka sampul<\/dt><dd[^>]*>1<\/dd>/);
   assert.match(html, /RSVP masuk<\/dt><dd[^>]*>2<\/dd>/);
   assert.match(html, /Alya/);
-  assert.doesNotMatch(html, /Statistik kunjungan tersedia/);
+  assert.doesNotMatch(html, /Data kunjungan ada di/);
 });
 
 test("locked responses admin retains empty and error states", async () => {
@@ -715,8 +715,8 @@ test("shows package usage and disables only new uploads when gallery is full", a
   const GalleryPage = loadGalleryPage(8);
   const html = renderToStaticMarkup(await GalleryPage({ params: Promise.resolve({ id: "invitation-id" }) }));
 
-  assert.match(html, /8 dari 8 foto · Paket Intimate · drag foto untuk mengubah urutan/);
-  assert.match(html, /Batas galeri paket tercapai\. Hapus foto atau upgrade paket\./);
+  assert.match(html, /8 dari 8 foto\. Geser untuk mengurutkan/);
+  assert.match(html, /Batas tercapai\. Hapus foto untuk menambah\./);
   assert.match(html, /<gallery-grid/);
   assert.match(html, /<fieldset disabled=""/);
   assert.doesNotMatch(html, /<form[^>]*disabled/);
@@ -727,9 +727,9 @@ test("keeps new uploads available below gallery capacity", async () => {
   const GalleryPage = loadGalleryPage(7);
   const html = renderToStaticMarkup(await GalleryPage({ params: Promise.resolve({ id: "invitation-id" }) }));
 
-  assert.match(html, /7 dari 8 foto · Paket Intimate/);
+  assert.match(html, /7 dari 8 foto/);
   assert.match(html, /<fieldset class=/);
-  assert.doesNotMatch(html, /Batas galeri paket tercapai/);
+  assert.doesNotMatch(html, /Batas tercapai/);
 });
 
 test("shows upload errors returned through the gallery action", async () => {

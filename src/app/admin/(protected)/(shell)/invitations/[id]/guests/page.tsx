@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/admin/empty-state";
 import { FormField } from "@/components/admin/form-field";
 import { FormMessage } from "@/components/admin/form-message";
 import { Panel, PanelBody, PanelFooter, SettingsSection } from "@/components/admin/settings-section";
+import { StatStrip } from "@/components/admin/stat-strip";
 import { SubmitButton } from "@/components/admin/submit-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +36,7 @@ const RSVP_LABEL = {
 
 const RSVP_FILTERS = [
   { value: "all", label: "Semua" },
-  { value: "pending", label: "Belum RSVP" },
+  { value: "pending", label: "Belum jawab" },
   { value: "attending", label: "Hadir" },
   { value: "not_attending", label: "Tidak hadir" },
 ] as const;
@@ -95,32 +96,19 @@ export default async function GuestsPage({
   };
   const stats = [
     { label: "Tamu", value: guests.length },
-    {
-      label: "Sudah RSVP",
-      value: responded,
-      note: guests.length > 0 ? `${Math.round((responded / guests.length) * 100)}%` : null,
-    },
+    { label: "Sudah jawab", value: responded, note: guests.length > 0 ? `${Math.round((responded / guests.length) * 100)}%` : undefined },
     { label: "Hadir", value: attending },
     { label: "Tidak hadir", value: notAttending },
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <FormMessage tone="error">{error}</FormMessage>
 
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-border bg-card px-4 py-3.5 shadow-[0_1px_2px_rgba(23,32,27,0.04)]">
-            <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-            <dd className="mt-1 flex items-baseline gap-1.5 text-2xl font-semibold tracking-[-0.02em] tabular-nums">
-              {stat.value}
-              {stat.note ? <span className="text-xs font-medium text-muted-foreground">{stat.note}</span> : null}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <StatStrip label="Ringkasan tamu" stats={stats} />
 
-      <section aria-labelledby="guest-list-heading" className="flex flex-col gap-3">
+      <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <section aria-labelledby="guest-list-heading" className="flex min-w-0 flex-col gap-3">
         <h2 id="guest-list-heading" className="sr-only">
           Daftar tamu
         </h2>
@@ -134,7 +122,7 @@ export default async function GuestsPage({
                   href={filterHref(filter.value)}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition hover:text-foreground",
+                    "flex h-11 shrink-0 md:h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition hover:text-foreground",
                     isActive && "bg-card text-foreground shadow-[0_1px_2px_rgba(23,32,27,0.08)]",
                   )}
                 >
@@ -155,7 +143,7 @@ export default async function GuestsPage({
                   aria-hidden="true"
                   className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
                 />
-                <Input id="guest-search" name="q" type="search" defaultValue={q} placeholder="Cari nama atau catatan" className="pl-9" />
+                <Input id="guest-search" name="q" type="search" defaultValue={q} placeholder="Cari nama" className="pl-9" />
               </form>
             ) : null}
             {query ? (
@@ -163,7 +151,7 @@ export default async function GuestsPage({
                 Reset
               </Link>
             ) : null}
-            <Link href="#add-guests" className={buttonVariants()}>
+            <Link href="#add-guests" className={cn(buttonVariants(), "xl:hidden")}>
               <Plus aria-hidden="true" />
               Tambah tamu
             </Link>
@@ -173,19 +161,19 @@ export default async function GuestsPage({
         {guests.length === 0 ? (
           <EmptyState
             title="Belum ada tamu"
-            description="Tambahkan nama tamu di bawah untuk membuat link undangan personal."
+            description="Tambah nama untuk membuat link."
           />
         ) : visibleGuests.length === 0 ? (
-          <EmptyState title={query ? `Tidak ada tamu yang cocok dengan "${q}"` : "Tidak ada tamu di filter ini"} />
+          <EmptyState title={query ? `"${q}" tidak ditemukan` : "Tidak ada tamu"} />
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(23,32,27,0.04)]">
+          <div className="overflow-x-auto rounded-xl border border-border bg-card">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)] hover:bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)]">
-                  <TableHead className="pl-5">Nama</TableHead>
+                <TableRow className="bg-muted/50 hover:bg-muted/50">
+                  <TableHead className="pl-4">Nama</TableHead>
                   <TableHead>RSVP</TableHead>
-                  <TableHead>Link personal</TableHead>
-                  <TableHead className="pr-5 text-right">
+                  <TableHead>Catatan</TableHead>
+                  <TableHead className="pr-4 text-right">
                     <span className="sr-only">Aksi</span>
                   </TableHead>
                 </TableRow>
@@ -201,15 +189,10 @@ export default async function GuestsPage({
                   const rsvp = attendance ? RSVP_LABEL[attendance as keyof typeof RSVP_LABEL] : null;
                   return (
                     <TableRow key={guest.id}>
-                      <TableCell className="max-w-64 py-3 pl-5">
+                      <TableCell className="max-w-64 py-2 pl-4">
                         <p className="truncate font-medium" title={guest.display_name}>
                           {guest.display_name}
                         </p>
-                        {guest.notes ? (
-                          <p className="truncate text-xs text-muted-foreground" title={guest.notes}>
-                            {guest.notes}
-                          </p>
-                        ) : null}
                       </TableCell>
                       <TableCell>
                         {rsvp ? (
@@ -218,21 +201,17 @@ export default async function GuestsPage({
                           <span className="text-sm text-muted-foreground">Belum</span>
                         )}
                       </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <code className="max-w-56 truncate font-mono text-xs text-muted-foreground" title={link}>
-                            {link}
-                          </code>
-                          <CopyLinkButton link={link} />
-                        </div>
-                      </TableCell>
-                      <TableCell className="pr-5 text-right">
+                      <TableCell className="max-w-48 truncate text-muted-foreground" title={guest.notes ?? undefined}>{guest.notes}</TableCell>
+                      <TableCell className="pr-4">
+                        <div className="flex items-center justify-end gap-2">
+                        <CopyLinkButton link={link} />
                         <ConfirmDeleteForm
                           action={deleteGuestAction}
                           hiddenFields={{ id: guest.id, invitationId: invitation.id }}
                           title="Hapus tamu ini?"
-                          description={`Link personal untuk ${guest.display_name} akan berhenti berfungsi, termasuk yang sudah terkirim. Tindakan ini tidak bisa dibatalkan.`}
+                          description={`Link ${guest.display_name} akan mati. Ini tidak bisa dibatalkan.`}
                         />
+                        </div>
                       </TableCell>
                     </TableRow>
                   );
@@ -246,8 +225,7 @@ export default async function GuestsPage({
       <SettingsSection
         id="add-guests"
         title="Tambah tamu"
-        description={`Tempel daftar nama, satu per baris (maks. ${MAX_GUESTS_PER_SUBMIT}). Nama yang sudah ada dilewati, dan setiap tamu mendapat link personal sendiri.`}
-        className="scroll-mt-20 border-t pt-8"
+        description={`Satu nama per baris, maks. ${MAX_GUESTS_PER_SUBMIT}.`}
       >
         <Panel>
           <form action={createGuestsAction}>
@@ -265,7 +243,7 @@ export default async function GuestsPage({
               <FormField
                 id="guest-notes"
                 label="Catatan (opsional)"
-                hint="Berlaku untuk semua nama di atas, mis. Keluarga mempelai pria. Tidak tampil ke tamu."
+                hint="Tidak tampil ke tamu."
               >
                 <Input id="guest-notes" name="notes" maxLength={300} />
               </FormField>
@@ -276,6 +254,7 @@ export default async function GuestsPage({
           </form>
         </Panel>
       </SettingsSection>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { FormMessage } from "@/components/admin/form-message";
 import { EmptyState } from "@/components/admin/empty-state";
 import { SubmitButton } from "@/components/admin/submit-button";
-import { Panel, PanelBody, PanelFooter, SettingsSection, UsageMeter } from "@/components/admin/settings-section";
+import { Panel, PanelBody, PanelFooter, SettingsSection } from "@/components/admin/settings-section";
 import { FileDrop } from "@/components/admin/file-drop";
 import { getPackageDefinition, type PackageKey } from "@/lib/packages/entitlements";
 import { getMediaPublicUrl } from "@/lib/supabase/storage";
@@ -46,23 +46,18 @@ export default async function GalleryPage({
         id="gallery"
         title="Galeri foto"
         description={
-          <>
-            <p>
-              {gallery.length} dari {packageDefinition.limits.maxGalleryImages} foto · Paket {packageDefinition.label} · drag foto untuk mengubah urutan
-            </p>
-            <UsageMeter used={gallery.length} limit={packageDefinition.limits.maxGalleryImages} unit="foto" />
-          </>
+          <>{gallery.length} dari {packageDefinition.limits.maxGalleryImages} foto. Geser untuk mengurutkan.</>
         }
       >
         {items.length === 0 ? (
-          <EmptyState title="Belum ada foto" description="Unggah foto untuk mengisi galeri undangan." />
+          <EmptyState title="Belum ada foto" description="Unggah foto pertama." />
         ) : (
           <Panel className="p-4 sm:p-5">
             <GalleryGrid invitationId={invitation.id} items={items} />
           </Panel>
         )}
 
-        <Panel className="border-dashed bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] shadow-none">
+        <Panel className="border-dashed bg-muted/50 shadow-none">
           <form action={uploadGalleryItemsAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />
             <fieldset disabled={limitReached} className="border-0 p-0 disabled:opacity-60">
@@ -73,14 +68,14 @@ export default async function GalleryPage({
                   accept="image/png,image/jpeg,image/webp"
                   multiple
                   required
-                  label="Tambah foto ke galeri"
-                  hint="Bisa pilih banyak sekaligus. PNG, JPG atau WebP."
+                  label="Pilih foto"
+                  hint="Bisa banyak sekaligus."
                 />
               </PanelBody>
               <PanelFooter>
                 {limitReached ? (
                   <p className="mr-auto text-sm text-muted-foreground">
-                    Batas galeri paket tercapai. Hapus foto atau upgrade paket.
+                    Batas tercapai. Hapus foto untuk menambah.
                   </p>
                 ) : null}
                 <SubmitButton pendingText="Mengunggah...">Unggah foto</SubmitButton>

@@ -28,33 +28,29 @@ export default async function CheckoutCustomerPage({ params, searchParams }: {
   const path = `/admin/orders/customers/${customer.id}`;
 
   return (
-    <div className="flex max-w-3xl flex-col gap-5">
-      <Link href="/admin/orders" className="inline-flex min-h-11 w-fit items-center text-sm underline underline-offset-4">Kembali ke pesanan</Link>
-      <PageHeader title={customer.full_name} description="Detail pelanggan" />
-      <dl className="rounded-xl border bg-card p-4">
-        <dt className="text-sm text-muted-foreground">Email</dt>
-        <dd className="break-all">{customer.email}</dd>
-      </dl>
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <PageHeader title={customer.full_name} description={customer.email} back={{ href: "/admin/orders", label: "Kembali ke pesanan" }} />
+      <p className="text-sm break-all text-muted-foreground md:hidden">{customer.email}</p>
       {portal ? (
         <section aria-labelledby="customer-portal" className="grid gap-3 rounded-xl border bg-card p-4">
           <h2 id="customer-portal" className="font-semibold">Akses portal</h2>
           {portal.owner_user_id ? (
-            <p className="text-sm text-muted-foreground">Akun pelanggan sudah terhubung.</p>
+            <p className="text-sm text-muted-foreground">Akun sudah terhubung.</p>
           ) : portal.portal_claimed_at ? (
-            <p className="text-sm text-muted-foreground">Akun yang terhubung sudah dihapus. Verifikasi identitas pelanggan sebelum memulihkan akses.</p>
+            <p className="text-sm text-muted-foreground">Akun sudah dihapus. Cek identitas sebelum memulihkan.</p>
           ) : portal.portal_approved_at ? (
-            <p className="text-sm text-muted-foreground">Akses aktif. Pelanggan dapat meminta kode masuk melalui <Link className="underline underline-offset-4" href="/portal/pelanggan">portal pelanggan</Link>.</p>
+            <p className="text-sm text-muted-foreground">Akses aktif. Kode masuk ada di <Link className="underline underline-offset-4" href="/portal/pelanggan">portal pelanggan</Link>.</p>
           ) : (
             <form action={approveCheckoutPortalAction} className="grid gap-3">
-              <p className="text-sm text-muted-foreground">Verifikasi transfer dan cocokkan email pesanan dengan pelanggan sebelum mengaktifkan akses. Pelanggan meminta kode masuk dari portal.</p>
+              <p className="text-sm text-muted-foreground">Cek transfer dan email sebelum mengaktifkan.</p>
               <input type="hidden" name="customerId" value={customer.id} />
-              <SubmitButton className="min-h-11 w-fit">Aktifkan akses portal</SubmitButton>
+              <SubmitButton className="min-h-11 w-fit">Aktifkan</SubmitButton>
             </form>
           )}
         </section>
       ) : null}
       <section aria-labelledby="customer-orders" className="space-y-3">
-        <h2 id="customer-orders" className="text-lg font-semibold">Pesanan pelanggan</h2>
+        <h2 id="customer-orders" className="text-sm font-semibold">Pesanan</h2>
         <OrderList rows={rows} showCustomer={false} />
         {page > 1 || hasMore ? (
           <nav aria-label="Halaman pesanan pelanggan" className="flex gap-4 text-sm">

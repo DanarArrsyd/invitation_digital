@@ -23,7 +23,7 @@ import type { Tables } from "@/types/database";
 
 import { updateGeneralAction } from "./actions";
 
-/** Identity, theme, date and place: one form split over two settings groups. */
+/** Identity, theme, date and place: saved together. */
 export function GeneralForm({
   invitation,
   themes,
@@ -41,22 +41,20 @@ export function GeneralForm({
 
       <SettingsSection
         id="identity"
-        title="Identitas undangan"
-        description="Judul tampil di tab browser dan di banner saat link dibagikan. Alamat URL jadi bagian link yang dikirim ke tamu."
+        title="Info dasar"
       >
         <FormMessage tone="error">{error}</FormMessage>
-        <FormMessage tone="success">{!error && saved ? "Perubahan tersimpan." : null}</FormMessage>
+        <FormMessage tone="success">{!error && saved ? "Tersimpan." : null}</FormMessage>
         <Panel>
           <PanelBody>
             <FieldGrid>
-              <FormField id="title" label="Judul" className="sm:col-span-2">
+              <FormField id="title" label="Judul" className="@lg:col-span-2">
                 <Input id="title" name="title" defaultValue={invitation.title} required />
               </FormField>
               <FormField
                 id="slug"
-                label="Alamat URL"
-                hint="Huruf kecil, angka dan tanda hubung. Mengubahnya membuat link lama tidak berlaku."
-                className="sm:col-span-2"
+                label="Alamat link"
+                hint="Kalau diubah, link lama mati."
               >
                 <div className="flex h-10 items-stretch overflow-hidden rounded-[10px] border border-input bg-card focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/25">
                   <span className="flex items-center border-r border-border bg-muted/60 px-3 font-mono text-xs text-muted-foreground">
@@ -103,30 +101,12 @@ export function GeneralForm({
                   </SelectContent>
                 </Select>
               </FormField>
-            </FieldGrid>
-          </PanelBody>
-          <PanelFooter>
-            <span className="mr-auto text-xs text-muted-foreground">Disimpan bersama Waktu &amp; tempat.</span>
-            <SubmitButton variant="outline">Simpan</SubmitButton>
-          </PanelFooter>
-        </Panel>
-      </SettingsSection>
-
-      <SettingsSection
-        id="schedule"
-        title="Waktu & tempat"
-        description="Tanggal utama dipakai untuk hitung mundur dan masa berlaku. Jam setiap acara diisi di bagian Acara."
-      >
-        <Panel>
-          <PanelBody>
-            <FieldGrid>
               <FormField id="eventDate" label="Tanggal acara">
                 <Input id="eventDate" name="eventDate" type="date" defaultValue={invitation.event_date ?? ""} />
               </FormField>
               <FormField
                 id="timeZone"
-                label="Zona waktu acara"
-                hint="Label di undangan, hitung mundur dan kalender tamu mengikuti zona ini."
+                label="Zona waktu"
               >
                 <Select name="timeZone" defaultValue={resolveInvitationTimeZone(invitation.settings)}>
                   <SelectTrigger id="timeZone" className="w-full">
@@ -137,13 +117,13 @@ export function GeneralForm({
                   <SelectContent>
                     {INVITATION_TIME_ZONE_KEYS.map((zone) => (
                       <SelectItem key={zone} value={zone}>
-                        {INVITATION_TIME_ZONES[zone].label} — {INVITATION_TIME_ZONES[zone].region}
+                        {INVITATION_TIME_ZONES[zone].label} · {INVITATION_TIME_ZONES[zone].region}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </FormField>
-              <FormField id="venueSummary" label="Ringkasan lokasi" hint="Contoh: Pendopo Ndalem, Surakarta." className="sm:col-span-2">
+              <FormField id="venueSummary" label="Lokasi" hint="Contoh: Pendopo Ndalem, Surakarta.">
                 <Input id="venueSummary" name="venueSummary" defaultValue={invitation.venue_summary ?? ""} />
               </FormField>
             </FieldGrid>

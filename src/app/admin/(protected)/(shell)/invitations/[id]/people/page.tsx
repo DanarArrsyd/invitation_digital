@@ -60,7 +60,7 @@ function PersonFields({ idPrefix, person }: { idPrefix: string; person?: PersonD
       <FormField id={id("motherName")} label="Nama ibu">
         <Input id={id("motherName")} name="motherName" defaultValue={person?.mother_name ?? ""} />
       </FormField>
-      <FormField id={id("bio")} label="Bio" className="sm:col-span-2">
+      <FormField id={id("bio")} label="Bio" className="@lg:col-span-2">
         <Textarea id={id("bio")} name="bio" defaultValue={person?.bio ?? ""} rows={2} />
       </FormField>
     </>
@@ -96,7 +96,7 @@ export default async function PeoplePage({
       <SettingsSection
         id="people"
         title="Mempelai & tuan rumah"
-        description="Nama, orang tua dan foto yang tampil di sampul dan bagian Mempelai. Untuk acara selain pernikahan, isi tuan rumah atau yang dirayakan."
+        description="Bukan pernikahan? Isi tuan rumah."
       >
         {people.map((person, index) => {
           const photoUrl = getMediaPublicUrl(person.photo_path);
@@ -110,8 +110,8 @@ export default async function PeoplePage({
                   <ConfirmDeleteForm
                     action={deletePersonAction}
                     hiddenFields={{ id: person.id, invitationId: invitation.id }}
-                    title="Hapus data mempelai ini?"
-                    description={`${person.full_name} beserta fotonya akan hilang dari undangan. Tindakan ini tidak bisa dibatalkan.`}
+                    title="Hapus orang ini?"
+                    description={`${person.full_name} dan fotonya dihapus permanen.`}
                   />
                 }
               />
@@ -134,7 +134,7 @@ export default async function PeoplePage({
                     accept="image/png,image/jpeg,image/webp"
                     required
                     label={photoUrl ? `Ganti foto ${person.full_name}` : `Pilih foto ${person.full_name}`}
-                    hint="Portrait, PNG, JPG atau WebP."
+                    hint="Portrait."
                     className="flex-1"
                   />
                   <SubmitButton variant="outline" pendingText="Mengunggah..." className="sm:self-center">
@@ -154,14 +154,14 @@ export default async function PeoplePage({
                 </PanelBody>
                 <PanelFooter>
                   <UnsavedHint />
-                  <SubmitButton>Simpan data</SubmitButton>
+                  <SubmitButton>Simpan</SubmitButton>
                 </PanelFooter>
               </form>
 
               <form action={updatePersonInstagramAction} className="border-t border-border">
                 <input type="hidden" name="invitationId" value={invitation.id} />
                 <input type="hidden" name="personId" value={person.id} />
-                <fieldset disabled={instagramLocked} className="flex flex-col gap-3 p-5 disabled:opacity-60 sm:flex-row sm:items-end sm:p-6">
+                <fieldset disabled={instagramLocked} className="flex flex-col gap-3 p-4 disabled:opacity-60 sm:flex-row sm:items-end">
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <label htmlFor={`instagram-${person.id}`} className="text-sm font-medium">
                       Instagram (opsional)
@@ -172,25 +172,25 @@ export default async function PeoplePage({
                       maxLength={200}
                       autoCapitalize="none"
                       spellCheck={false}
-                      placeholder="@username atau https://www.instagram.com/username/"
+                      placeholder="@username"
                       defaultValue={getPersonInstagram(invitation.settings, person.id)?.url ?? ""}
                       aria-describedby={`instagram-help-${person.id}`}
                     />
                     <p id={`instagram-help-${person.id}`} className="text-xs leading-5 text-muted-foreground">
                       {instagramLocked && instagramPackage
-                        ? `Tersedia di ${PACKAGE_DEFINITIONS[instagramPackage].label}. Konten tersimpan tetap disimpan.`
-                        : "Tampil di bawah profil pada undangan. Kosongkan untuk menyembunyikan tautan."}
+                        ? `Tersedia di ${PACKAGE_DEFINITIONS[instagramPackage].label}. Isi lama tetap aman.`
+                        : "Kosongkan untuk menyembunyikan."}
                     </p>
                   </div>
-                  <SubmitButton variant="outline" className="sm:mb-6">Simpan Instagram</SubmitButton>
+                  <SubmitButton variant="outline" className="sm:mb-6">Simpan</SubmitButton>
                 </fieldset>
               </form>
             </Panel>
           );
         })}
 
-        <Panel className="border-dashed bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] shadow-none">
-          <PanelHeader title="Tambah orang" meta="Mempelai, tuan rumah atau yang dirayakan" />
+        <Panel className="border-dashed bg-muted/50 shadow-none">
+          <PanelHeader title="Tambah orang" meta="Mempelai atau tuan rumah" />
           <form action={upsertPersonAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />
             <input type="hidden" name="sortOrder" value={people.length} />

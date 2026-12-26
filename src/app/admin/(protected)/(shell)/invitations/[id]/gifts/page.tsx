@@ -75,7 +75,7 @@ export default async function GiftsPage({
       <SettingsSection
         id="gifts"
         title="Rekening hadiah"
-        description="Tampil di bagian Tanda Kasih dengan tombol salin nomor. Bisa rekening bank atau dompet digital."
+        description="Bank atau dompet digital."
       >
         {gifts.map((gift, index) => (
           <Panel key={gift.id}>
@@ -88,7 +88,7 @@ export default async function GiftsPage({
                   action={deleteGiftAccountAction}
                   hiddenFields={{ id: gift.id, invitationId: invitation.id }}
                   title="Hapus rekening ini?"
-                  description={`Rekening ${gift.provider_name} a.n. ${gift.account_name} akan hilang dari undangan. Tindakan ini tidak bisa dibatalkan.`}
+                  description={`Rekening ${gift.provider_name} a.n. ${gift.account_name} dihapus permanen.`}
                 />
               }
             />
@@ -103,13 +103,13 @@ export default async function GiftsPage({
               </PanelBody>
               <PanelFooter>
                 <UnsavedHint />
-                <SubmitButton>Simpan rekening</SubmitButton>
+                <SubmitButton>Simpan</SubmitButton>
               </PanelFooter>
             </form>
           </Panel>
         ))}
 
-        <Panel className="border-dashed bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] shadow-none">
+        <Panel className="border-dashed bg-muted/50 shadow-none">
           <PanelHeader title="Tambah rekening" meta={`Rekening ke-${gifts.length + 1}`} />
           <form action={upsertGiftAccountAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />

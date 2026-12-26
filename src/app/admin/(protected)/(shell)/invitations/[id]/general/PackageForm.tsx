@@ -26,7 +26,7 @@ export function PackageForm({
     <SettingsSection
       id="package"
       title="Paket"
-      description="Menentukan fitur dan jumlah menu di undangan. Turun paket hanya bisa disimpan setelah konten yang melebihi batas paket dirapikan."
+      description="Rapikan isi yang melebihi batas sebelum turun paket."
     >
       <FormMessage tone="error">{error}</FormMessage>
       <FormMessage tone="success">{saved ? "Paket tersimpan." : null}</FormMessage>
@@ -71,7 +71,7 @@ export function PackageForm({
           </PanelBody>
           <PanelFooter>
             <UnsavedHint />
-            <SubmitButton>Simpan paket</SubmitButton>
+            <SubmitButton>Simpan</SubmitButton>
           </PanelFooter>
         </form>
       </Panel>

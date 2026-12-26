@@ -45,7 +45,7 @@ export function FileDrop({
       onDragLeave={() => setDragging(false)}
       onDrop={() => setDragging(false)}
       className={cn(
-        "relative flex min-h-24 cursor-pointer items-center gap-4 rounded-xl border border-dashed border-input bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)] px-4 py-4 transition-colors hover:border-ring hover:bg-muted/60 has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/25",
+        "relative flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-input bg-muted/50 px-3 py-2.5 transition-colors hover:border-ring hover:bg-muted/60 has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/25",
         dragging && "border-ring bg-muted/70",
         className,
       )}
@@ -56,7 +56,7 @@ export function FileDrop({
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="text-sm font-medium text-foreground">{picked ?? label}</span>
         <span className="text-xs leading-5 text-muted-foreground">
-          {picked ? "Siap diunggah. Tekan tombol unggah untuk menyimpan." : hint ?? "Pilih file atau tarik ke sini."}
+          {picked ? "Siap diunggah." : hint ?? "Klik atau tarik ke sini."}
         </span>
       </span>
       {/* Covers the whole area so a dropped file lands on the input itself. */}

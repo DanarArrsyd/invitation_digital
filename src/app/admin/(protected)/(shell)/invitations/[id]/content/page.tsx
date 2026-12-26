@@ -50,20 +50,20 @@ export default async function ContentPage({
       {error || saved ? (
         <div className="mb-2 flex flex-col gap-2">
           <FormMessage tone="error">{error}</FormMessage>
-          <FormMessage tone="success">{!error && saved ? "Perubahan tersimpan." : null}</FormMessage>
+          <FormMessage tone="success">{!error && saved ? "Tersimpan." : null}</FormMessage>
         </div>
       ) : null}
 
       <SettingsSection
         id="texts"
         title="Pembuka & penutup"
-        description="Kutipan tampil di awal undangan, pesan pembuka di bawah nama, dan pesan penutup di bagian akhir. Kosongkan untuk menyembunyikan."
+        description="Kosongkan untuk menyembunyikan."
       >
         <Panel>
           <form action={updateContentAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />
             <PanelBody>
-              <FormField id="openingQuote" label="Kutipan pembuka" hint="Misalnya ayat atau kutipan puisi beserta sumbernya.">
+              <FormField id="openingQuote" label="Kutipan pembuka" hint="Tulis juga sumbernya.">
                 <Textarea id="openingQuote" name="openingQuote" defaultValue={invitation.opening_quote ?? ""} rows={3} />
               </FormField>
               <FormField id="openingMessage" label="Pesan pembuka">
@@ -75,7 +75,7 @@ export default async function ContentPage({
             </PanelBody>
             <PanelFooter>
               <UnsavedHint />
-              <SubmitButton>Simpan teks</SubmitButton>
+              <SubmitButton>Simpan</SubmitButton>
             </PanelFooter>
           </form>
         </Panel>
@@ -86,8 +86,8 @@ export default async function ContentPage({
         title="Dress Code"
         description={
           dressCodeLocked && dressCodePackage
-            ? `Tersedia di ${PACKAGE_DEFINITIONS[dressCodePackage].label}. Konten tersimpan tetap disimpan.`
-            : "Saran warna busana untuk tamu, bisa dibagi dua kelompok. Tampil bila bagian Dress Code dinyalakan di Fitur."
+            ? `Tersedia di ${PACKAGE_DEFINITIONS[dressCodePackage].label}. Isi lama tetap aman.`
+            : "Nyalakan juga di Fitur."
         }
       >
         <Panel>
@@ -105,13 +105,13 @@ export default async function ContentPage({
                   />
                 </FormField>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <div className="flex flex-col gap-4 rounded-xl border border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] p-4">
+                  <div className="flex flex-col gap-4 rounded-xl border border-border bg-muted/50 p-4">
                     <FormField id="group1Label" label="Kelompok 1">
                       <Input id="group1Label" name="group1Label" defaultValue={group1?.label ?? ""} placeholder="Pria" />
                     </FormField>
                     <ColorListInput name="group1Colors" defaultValue={group1?.colors.join(", ") ?? ""} label="Warna kelompok 1" />
                   </div>
-                  <div className="flex flex-col gap-4 rounded-xl border border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] p-4">
+                  <div className="flex flex-col gap-4 rounded-xl border border-border bg-muted/50 p-4">
                     <FormField id="group2Label" label="Kelompok 2">
                       <Input id="group2Label" name="group2Label" defaultValue={group2?.label ?? ""} placeholder="Wanita" />
                     </FormField>
@@ -121,7 +121,7 @@ export default async function ContentPage({
               </PanelBody>
               <PanelFooter>
                 <UnsavedHint />
-                <SubmitButton>Simpan dress code</SubmitButton>
+                <SubmitButton>Simpan</SubmitButton>
               </PanelFooter>
             </fieldset>
           </form>
@@ -131,7 +131,7 @@ export default async function ContentPage({
       <SettingsSection
         id="stories"
         title="Love Story"
-        description="Perjalanan pasangan, tampil berurutan seperti linimasa. Setiap cerita bisa diberi satu foto."
+        description="Satu foto per cerita."
       >
         {stories.map((story, index) => (
           <Panel key={story.id}>
@@ -144,7 +144,7 @@ export default async function ContentPage({
                   action={deleteStoryAction}
                   hiddenFields={{ id: story.id, invitationId: invitation.id }}
                   title="Hapus cerita ini?"
-                  description={`"${story.title}" akan dihapus dari Love Story. Tindakan ini tidak bisa dibatalkan.`}
+                  description={`"${story.title}" dihapus permanen.`}
                 />
               }
             />
@@ -165,7 +165,7 @@ export default async function ContentPage({
                   <FileDrop
                     accept="image/png,image/jpeg,image/webp"
                     required
-                    label={story.image_path ? "Ganti foto cerita" : "Tambahkan foto cerita"}
+                    label={story.image_path ? "Ganti foto" : "Tambah foto"}
                   />
                 </div>
               </PanelBody>
@@ -178,23 +178,23 @@ export default async function ContentPage({
           </Panel>
         ))}
 
-        <Panel className="border-dashed bg-[color-mix(in_oklch,var(--card),var(--muted)_30%)] shadow-none">
+        <Panel className="border-dashed bg-muted/50 shadow-none">
           <PanelHeader title="Tambah cerita" meta={`Cerita ke-${stories.length + 1}`} />
           <form action={upsertStoryAction}>
             <input type="hidden" name="invitationId" value={invitation.id} />
             <input type="hidden" name="sortOrder" value={stories.length} />
             <PanelBody>
               <FieldGrid>
-                <FormField id="story-new-title" label="Judul" className="sm:col-span-2">
+                <FormField id="story-new-title" label="Judul" className="@lg:col-span-2">
                   <Input id="story-new-title" name="title" required />
                 </FormField>
-                <FormField id="story-new-yearLabel" label="Label tahun" hint="Ditampilkan menggantikan tanggal.">
+                <FormField id="story-new-yearLabel" label="Label tahun" hint="Menggantikan tanggal.">
                   <Input id="story-new-yearLabel" name="yearLabel" placeholder="2019" />
                 </FormField>
                 <FormField id="story-new-storyDate" label="Tanggal">
                   <Input id="story-new-storyDate" name="storyDate" type="date" />
                 </FormField>
-                <FormField id="story-new-description" label="Cerita" className="sm:col-span-2">
+                <FormField id="story-new-description" label="Cerita" className="@lg:col-span-2">
                   <Textarea id="story-new-description" name="description" rows={3} />
                 </FormField>
               </FieldGrid>

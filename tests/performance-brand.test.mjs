@@ -122,7 +122,6 @@ test("every brand spot uses the Temuraya gapura mark", () => {
     "src/components/marketing/brand-mark.tsx",
     "src/components/admin/app-sidebar.tsx",
     "src/app/admin/login/page.tsx",
-    "src/app/admin/(protected)/(shell)/layout.tsx",
   ]) {
     const text = source(file);
     assert.match(text, /<TemurayaMark\b/, file);

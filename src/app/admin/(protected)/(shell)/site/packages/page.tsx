@@ -26,7 +26,7 @@ export default async function SitePackagesPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Paket & Harga"
-        description="Harga yang tampil di situs Temuraya. Kosongkan harga untuk menampilkan “Tanya harga”."
+        description="Kosong berarti “Tanya harga”"
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

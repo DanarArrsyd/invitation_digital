@@ -1,7 +1,7 @@
 # Admin: area kerja selebar layar
 
 Tanggal: 2026-12-26
-Status: menunggu persetujuan Danar
+Status: disetujui dan dibangun di branch `feat/admin-workspace-layout`, belum di-merge
 
 ## Tujuan
 
@@ -30,9 +30,12 @@ baru, portal pelanggan, dan halaman login.
   dan undangan yang terakhir diubah. Ringkasan pesanan di kanan hanya tampil
   saat checkout dibuka. Tanpa undangan, isinya tiga langkah mulai.
 - **Undangan:** filter dan pencarian satu baris, lalu tabel selebar layar.
-- **Editor:** sepuluh bagian menjadi tab di bawah bar atas pada semua ukuran
+- **Editor:** sebelas bagian menjadi tab di bawah bar atas pada semua ukuran
   layar dan keluar dari sidebar. Tab yang belum lengkap diberi tanda. Kesiapan
   terbit tampil di kanan setiap bagian.
+- **Ringkasan undangan:** tab pertama setiap undangan, ditambahkan atas permintaan
+  Danar. Isinya kehadiran, RSVP 14 hari, respons terbaru, kunjungan, jadwal, dan
+  kesiapan. Semua dari data yang sudah ada.
 - **Tamu:** daftar di kiri dan form tambah tamu di kanan.
 - **Katalog template:** daftar template di kiri, form satu template di kanan.
   Pilihan disimpan di `?tema=`.

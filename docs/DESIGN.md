@@ -719,26 +719,27 @@ leave no dead route item or decorative gap, while controls remain at least
 ---
 
 
-## 27a. Admin editor layout (Oct 2026)
+## 27a. Admin workspace layout (Dec 2026)
 
-Admin pages (shadcn, forest/paper tokens) follow one pattern:
+Admin pages use the full screen width (shadcn, forest/paper tokens):
 
-- Editor sections are `SettingsSection`s from `src/components/admin/settings-section.tsx`:
-  title and a short "what and why" on the left (16rem), a `Panel` on the
-  right with `FieldGrid` (two columns from `sm`) and a `PanelFooter` holding
-  `UnsavedHint` and the save button. On phones the footer sticks to the
-  bottom while its form is in view.
-- Lists of items (events, people, gifts, stories) are one `Panel` per item
-  with a `PanelHeader` (index, title, meta, delete), plus a dashed "Tambah"
-  panel last. Package limits show as a `UsageMeter` under the description.
-- Uploads use `FileDrop` (a real file input dressed as a drop area).
-- Controls: inputs, selects 40px, radius 10px, card fill, sage focus ring;
-  buttons 36px default, 40px `lg`.
-- The editor header shows cover, status, package, theme, event date with
-  H-countdown and publish readiness (`getPublishReadiness`); the detail
-  query is request-cached so the layout and page share one fetch.
-- The invitation list is a table (lg) / stacked rows (phones) with status
-  counts, "Acara terdekat" sort and an RSVP-over-guests bar.
+- `PageHeader` is the bar on top of every page: menu button, title, a few
+  words of context and the page actions. It spans the shell's padding, so it
+  must be the page's first element. The sidebar is 14rem.
+- The dashboard opens with "Perlu dikerjakan", ordered by the nearest
+  deadline (`sortByDeadline`), then one row of figures and recent work.
+- Each invitation opens on "Ringkasan": attendance, RSVPs per day, latest
+  responses, visits, schedule and readiness. Its sections are tabs under the
+  header (`EDITOR_SECTIONS`); incomplete ones carry a brass dot.
+- Form sections use `SettingsSection` with a `Panel` per form or item.
+  `FieldGrid` goes from one to three columns with the panel's own width, so
+  widen a field with `@lg:col-span-2`, never `sm:col-span-2`. `EditorFrame`
+  puts the readiness list beside forms on wide screens.
+- Lists and tables sit in a `Box`; figures use `StatStrip`.
+- Chart colours: attending `#2a7a4b`, not attending `#c2851f`, no answer
+  neutral. The pair passed a colour-blind check; always write the label too.
+- Copy: button labels of one or two words, help text of one short sentence.
+- Controls are 36px on desktop and 44px on phones; titles 18px, text 14px.
 
 ## 28. New Template Checklist (every future template)
 

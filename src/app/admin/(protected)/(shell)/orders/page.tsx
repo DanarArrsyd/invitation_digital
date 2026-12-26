@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 import { PageHeader } from "@/components/admin/page-header";
+import { buttonVariants } from "@/components/ui/button";
 import { isOrderStage, ORDER_STAGES } from "@/lib/marketing/order-stage";
+import { cn } from "@/lib/utils";
 import { getCheckoutOrders } from "@/server/checkout/orders";
 
 import { OrderList } from "./order-list";
@@ -22,14 +24,13 @@ export default async function CheckoutOrdersPage({ searchParams }: {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <PageHeader
         title="Pesanan"
-        description="Verifikasi transfer dan lanjutkan pengerjaan undangan dari pesanan."
-        actions={<Link href="/admin/orders/account" className="inline-flex min-h-11 items-center rounded-lg border bg-card px-4 text-sm font-medium hover:bg-muted">Atur rekening</Link>}
+        actions={<Link href="/admin/orders/account" className={cn(buttonVariants({ variant: "outline" }), "h-11 md:h-9")}>Rekening</Link>}
       />
 
-      <nav aria-label="Tahap pesanan" className="flex flex-wrap gap-2">
+      <nav aria-label="Tahap pesanan" className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
         {[["", "Semua"], ...Object.entries(ORDER_STAGES)].map(([value, label]) => {
           const selected = value === (stage ?? "");
           return (
@@ -37,7 +38,7 @@ export default async function CheckoutOrdersPage({ searchParams }: {
               key={value}
               href={value ? `/admin/orders?tahap=${value}` : "/admin/orders"}
               aria-current={selected ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-sm ${selected ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-sm md:min-h-9 ${selected ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
             >
               {label}
             </Link>

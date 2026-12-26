@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, BadgePercent, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, Plus, ReceiptText } from "lucide-react";
+import { BadgePercent, ExternalLink, FileHeart, LayoutDashboard, LayoutTemplate, LogOut, MessageCircle, ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,27 +19,18 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import { EDITOR_GROUPS, editingInvitationId } from "./editor-sections";
-
-export { editingInvitationId } from "./editor-sections";
-
 const MAIN_NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/invitations", label: "Undangan", icon: FileHeart },
-  { href: "/admin/invitations/new", label: "Undangan baru", icon: Plus },
 ] as const;
 
 const SITE_NAV = [
-  { href: "/admin/site/catalog", label: "Katalog Template", icon: LayoutTemplate },
-  { href: "/admin/site/packages", label: "Paket & Harga", icon: BadgePercent },
+  { href: "/admin/site/catalog", label: "Katalog", icon: LayoutTemplate },
+  { href: "/admin/site/packages", label: "Paket", icon: BadgePercent },
   { href: "/admin/site/contact", label: "Kontak", icon: MessageCircle },
 ] as const;
 
-/**
- * One navigation surface for the whole admin. Opening an invitation adds
- * its editor sections below the main links instead of swapping in a second
- * sidebar, so "where am I" and "how do I get back" live in the same place.
- */
+/** Main navigation. An open invitation's sections live in tabs above its content. */
 export function AppSidebar({
   userEmail,
   logoutAction,
@@ -53,7 +44,6 @@ export function AppSidebar({
 }) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
-  const invitationId = editingInvitationId(pathname);
   const siteNav = SITE_NAV.filter(({ href }) => !singleOffer || href !== "/admin/site/packages");
   const isOrdersActive = pathname === "/admin/orders" || pathname.startsWith("/admin/orders/");
 
@@ -64,12 +54,12 @@ export function AppSidebar({
 
   return (
     <Sidebar collapsible="offcanvas">
-      <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
-        <Link href="/admin/dashboard" onClick={closeOnMobile} className="flex items-center gap-3">
-          <TemurayaMark tone="light" className="h-9 text-white" />
+      <SidebarHeader className="border-b border-sidebar-border px-3 py-3">
+        <Link href="/admin/dashboard" onClick={closeOnMobile} className="flex items-center gap-2">
+          <TemurayaMark tone="light" className="h-8 text-white" />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium text-white">Temuraya</span>
-            <span className="block truncate text-xs text-white/55">Ruang kerja pengelola</span>
+            <span className="block truncate text-xs text-white/55">Ruang kerja</span>
           </span>
         </Link>
       </SidebarHeader>
@@ -79,9 +69,7 @@ export function AppSidebar({
           <SidebarGroupContent>
             <SidebarMenu>
               {MAIN_NAV.map(({ href, label, icon: Icon }) => {
-                // Inside an invitation the editor section carries the highlight.
-                const isActive =
-                  href === "/admin/invitations" ? pathname === href : pathname.startsWith(href);
+                const isActive = pathname.startsWith(href);
                 return (
                   <SidebarMenuItem key={href}>
                     <SidebarMenuButton
@@ -107,7 +95,7 @@ export function AppSidebar({
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="text-white/45">Situs Temuraya</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-white/45">Situs</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {siteNav.map(({ href, label, icon: Icon }) => (
@@ -124,43 +112,9 @@ export function AppSidebar({
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        {invitationId ? (
-          <>
-            <div className="mx-4 mt-2 flex items-center gap-2 border-t border-sidebar-border pt-4 text-xs text-white/55">
-              <ArrowLeft aria-hidden="true" className="size-3.5" />
-              <Link href="/admin/invitations" onClick={closeOnMobile} className="hover:text-white">
-                Sedang mengedit undangan
-              </Link>
-            </div>
-            {EDITOR_GROUPS.map((group) => (
-              <SidebarGroup key={group.label}>
-                <SidebarGroupLabel className="text-white/45">{group.label}</SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {group.sections.map(({ slug, label, icon: Icon }) => {
-                      const href = `/admin/invitations/${invitationId}/${slug}`;
-                      return (
-                        <SidebarMenuItem key={slug}>
-                          <SidebarMenuButton
-                            render={<Link href={href} onClick={closeOnMobile} />}
-                            isActive={pathname === href}
-                          >
-                            <Icon aria-hidden="true" />
-                            <span>{label}</span>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      );
-                    })}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            ))}
-          </>
-        ) : null}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border p-3">
+      <SidebarFooter className="border-t border-sidebar-border p-2">
         {userEmail ? (
           <div className="flex items-center gap-3 px-1 py-1">
             <span
@@ -174,6 +128,10 @@ export function AppSidebar({
             </p>
           </div>
         ) : null}
+        <SidebarMenuButton render={<a href="/" target="_blank" rel="noreferrer" />}>
+          <ExternalLink aria-hidden="true" />
+          <span>Lihat situs<span className="sr-only"> (tab baru)</span></span>
+        </SidebarMenuButton>
         <form action={logoutAction}>
           <SidebarMenuButton type="submit">
             <LogOut aria-hidden="true" />

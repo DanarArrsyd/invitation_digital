@@ -31,8 +31,8 @@ const STATUS_FILTERS = [
 ] as const satisfies readonly { value: keyof InvitationStatusCounts; label: string }[];
 
 const SORTS = [
-  { value: "recent", label: "Terbaru dibuat" },
-  { value: "event", label: "Acara terdekat" },
+  { value: "recent", label: "Terbaru" },
+  { value: "event", label: "Terdekat" },
 ] as const satisfies readonly { value: InvitationSort; label: string }[];
 
 function listHref(status: string, search: string, sort: InvitationSort): string {
@@ -60,12 +60,12 @@ export default async function InvitationsListPage({
   const isFiltered = status !== "all" || search !== "";
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-5">
       <PageHeader
         title="Undangan"
-        description={`${counts.all} undangan pelanggan · ${counts.published} terbit · ${counts.draft} draf`}
+        description={`${counts.published} terbit, ${counts.draft} draf`}
         actions={
-          <Link href="/admin/invitations/new" className={buttonVariants({ size: "lg" })}>
+          <Link href="/admin/invitations/new" className={cn(buttonVariants(), "h-11 md:h-9")}>
             <Plus aria-hidden="true" />
             Undangan baru
           </Link>
@@ -74,15 +74,15 @@ export default async function InvitationsListPage({
 
       {deleted === "1" || cleanup === "done" ? (
         <p role="status" className="rounded-xl border border-border bg-card px-4 py-3 text-sm">
-          {deleted === "1" ? "Undangan dan medianya berhasil dihapus." : "Pembersihan media selesai."}
+          {deleted === "1" ? "Undangan dihapus." : "File sudah bersih."}
         </p>
       ) : null}
 
       {pendingDeletions.length > 0 ? (
         <section aria-labelledby="pending-media-cleanup" className="rounded-xl border border-destructive/40 bg-card p-4">
-          <h2 id="pending-media-cleanup" className="text-sm font-semibold">Pembersihan media tertunda</h2>
+          <h2 id="pending-media-cleanup" className="text-sm font-semibold">File belum terhapus</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Data undangan sudah dihapus. Ulangi pembersihan file sampai antrean ini kosong.
+            Ulangi sampai daftar ini kosong.
           </p>
           <ul className="mt-3 space-y-2">
             {pendingDeletions.map((job) => (
@@ -100,7 +100,7 @@ export default async function InvitationsListPage({
         </section>
       ) : cleanup === "pending" ? (
         <p role="status" className="rounded-xl border border-border bg-card px-4 py-3 text-sm">
-          Tidak ada pembersihan media yang tertunda.
+          Tidak ada file tertunda.
         </p>
       ) : null}
 
@@ -114,7 +114,7 @@ export default async function InvitationsListPage({
                 href={listHref(filter.value, search, sort)}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition hover:text-foreground",
+                  "flex h-11 shrink-0 md:h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition hover:text-foreground",
                   isActive && "bg-card text-foreground shadow-[0_1px_2px_rgba(23,32,27,0.08)]",
                 )}
               >
@@ -141,7 +141,7 @@ export default async function InvitationsListPage({
               type="search"
               name="q"
               defaultValue={search}
-              placeholder="Cari judul atau slug"
+              placeholder="Cari undangan"
               className="h-10 w-full rounded-[10px] border border-input bg-card pr-3 pl-9 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25"
             />
           </form>
@@ -156,7 +156,7 @@ export default async function InvitationsListPage({
                   href={listHref(status, search, option.value)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "flex h-8 items-center rounded-lg px-2.5 font-medium text-muted-foreground transition hover:text-foreground",
+                    "flex h-11 items-center rounded-lg md:h-8 px-2.5 font-medium text-muted-foreground transition hover:text-foreground",
                     isActive && "bg-card text-foreground ring-1 ring-border",
                   )}
                 >
@@ -171,8 +171,8 @@ export default async function InvitationsListPage({
       {invitations.length === 0 ? (
         isFiltered ? (
           <EmptyState
-            title="Tidak ada undangan yang cocok"
-            description="Coba kata kunci lain atau ganti filter status."
+            title="Tidak ditemukan"
+            description="Coba kata lain atau ganti filter."
             action={
               <Link href="/admin/invitations" className={buttonVariants({ variant: "outline", size: "sm" })}>
                 Hapus filter
@@ -182,28 +182,29 @@ export default async function InvitationsListPage({
         ) : (
           <EmptyState
             title="Belum ada undangan"
-            description="Buat undangan pertama untuk mulai mengatur tema, konten, dan tamu."
+            description="Mulai dari undangan pertama."
             action={
               <Link href="/admin/invitations/new" className={buttonVariants({ size: "sm" })}>
-                Buat undangan pertama
+                Buat undangan
               </Link>
             }
           />
         )
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(23,32,27,0.04)]">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <div
             aria-hidden="true"
             className={cn(
-              "hidden gap-x-5 border-b border-border bg-[color-mix(in_oklch,var(--card),var(--muted)_40%)] px-5 py-2.5 text-xs font-medium text-muted-foreground lg:grid",
+              "hidden gap-x-4 border-b border-border bg-muted/55 px-4 py-2 text-xs font-medium text-muted-foreground lg:grid",
               INVITATION_LIST_COLUMNS,
             )}
           >
             <span>Undangan</span>
             <span>Acara</span>
-            <span>Tema &amp; paket</span>
-            <span>Respons</span>
-            <span className="text-right">Status</span>
+            <span>Status</span>
+            <span>RSVP</span>
+            <span>Ucapan</span>
+            <span />
           </div>
           <ul>
             {invitations.map((invitation) => (
@@ -212,12 +213,6 @@ export default async function InvitationsListPage({
           </ul>
         </div>
       )}
-
-      {invitations.length > 0 ? (
-        <p className="px-1 text-xs text-muted-foreground">
-          {invitations.length} undangan ditampilkan · klik baris untuk mengelola
-        </p>
-      ) : null}
     </div>
   );
 }

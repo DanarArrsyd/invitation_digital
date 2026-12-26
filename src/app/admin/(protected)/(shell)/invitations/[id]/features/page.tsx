@@ -22,30 +22,30 @@ type FeatureCopy = { label: string; description: string; contentSection?: string
 /** What each toggle shows guests, and where its content is filled in. */
 const FEATURE_COPY: Record<keyof InvitationFeatures, FeatureCopy> = {
   countdown: { label: "Hitung mundur", description: "Hari, jam, menit menuju acara pertama, plus tombol simpan ke kalender." },
-  maps: { label: "Tombol lokasi", description: "Tombol Lihat Lokasi di setiap acara yang punya link Maps.", contentSection: "events" },
-  story: { label: "Love story", description: "Linimasa cerita pasangan.", contentSection: "content" },
-  gallery: { label: "Galeri", description: "Kumpulan foto pasangan.", contentSection: "gallery" },
-  dressCode: { label: "Dress code", description: "Saran warna busana untuk tamu.", contentSection: "content" },
-  livestream: { label: "Live streaming", description: "Link siaran untuk acara yang punya link livestream.", contentSection: "events" },
-  rsvp: { label: "RSVP", description: "Tamu mengonfirmasi hadir atau tidak hadir." },
-  wishes: { label: "Ucapan & doa", description: "Tamu mengirim ucapan; tampil langsung dan bisa disembunyikan di RSVP & Ucapan." },
-  gift: { label: "Wedding gift", description: "Rekening untuk tanda kasih, dengan tombol salin nomor.", contentSection: "gifts" },
-  guestPersonalization: { label: "Nama tamu di cover", description: "Link personal menampilkan nama tamu di halaman pembuka.", contentSection: "guests" },
-  music: { label: "Musik latar", description: "Diputar setelah tamu membuka undangan, dengan tombol jeda.", contentSection: "general" },
+  maps: { label: "Tombol lokasi", description: "Butuh link Maps.", contentSection: "events" },
+  story: { label: "Love story", description: "Cerita pasangan.", contentSection: "content" },
+  gallery: { label: "Galeri", description: "Foto pasangan.", contentSection: "gallery" },
+  dressCode: { label: "Dress code", description: "Warna busana tamu.", contentSection: "content" },
+  livestream: { label: "Live streaming", description: "Butuh link siaran.", contentSection: "events" },
+  rsvp: { label: "RSVP", description: "Hadir atau tidak hadir." },
+  wishes: { label: "Ucapan & doa", description: "Langsung tampil." },
+  gift: { label: "Wedding gift", description: "Rekening dan tombol salin.", contentSection: "gifts" },
+  guestPersonalization: { label: "Nama tamu di cover", description: "Dari link tiap tamu.", contentSection: "guests" },
+  music: { label: "Musik latar", description: "Ada tombol jeda.", contentSection: "general" },
 };
 
 const FEATURE_GROUPS: { label: string; description: string; keys: (keyof InvitationFeatures)[] }[] = [
   {
     label: "Isi undangan",
-    description: "Bagian yang tampil di halaman undangan. Bagian tanpa isi tetap tersembunyi walau dinyalakan.",
+    description: "Bagian kosong tetap tersembunyi.",
     keys: ["countdown", "maps", "story", "gallery", "dressCode", "livestream"],
   },
   {
     label: "Interaksi tamu",
-    description: "Yang bisa dilakukan tamu: konfirmasi hadir, mengirim ucapan, memberi hadiah.",
+    description: "Yang bisa dilakukan tamu.",
     keys: ["rsvp", "wishes", "gift", "guestPersonalization"],
   },
-  { label: "Suasana", description: "Musik diputar setelah tamu membuka undangan.", keys: ["music"] },
+  { label: "Suasana", description: "Diputar setelah dibuka.", keys: ["music"] },
 ];
 
 export default async function FeaturesPage({
@@ -86,7 +86,7 @@ export default async function FeaturesPage({
                 const requiredPackage = getRequiredPackageForFeature(key);
                 const granted = allowed[key];
                 return (
-                  <div key={key} className="flex items-start justify-between gap-5 px-5 py-4 sm:px-6">
+                  <div key={key} className="flex items-start justify-between gap-5 px-4 py-2.5">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <Label htmlFor={key}>{copy.label}</Label>
@@ -96,7 +96,7 @@ export default async function FeaturesPage({
                           </span>
                         ) : null}
                       </div>
-                      <p id={`${key}-description`} className="mt-1 text-sm leading-6 text-muted-foreground">
+                      <p id={`${key}-description`} className="text-sm text-muted-foreground">
                         {copy.description}
                         {copy.contentSection ? (
                           <>
@@ -105,7 +105,7 @@ export default async function FeaturesPage({
                               href={`/admin/invitations/${invitation.id}/${copy.contentSection}`}
                               className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
                             >
-                              Atur isinya
+                              Isi
                             </Link>
                           </>
                         ) : null}
@@ -128,7 +128,7 @@ export default async function FeaturesPage({
             {groupIndex === FEATURE_GROUPS.length - 1 ? (
               <PanelFooter>
                 <UnsavedHint />
-                <SubmitButton>Simpan fitur</SubmitButton>
+                <SubmitButton>Simpan</SubmitButton>
               </PanelFooter>
             ) : null}
           </Panel>
