@@ -8,10 +8,18 @@ The latest checkpoint and full history live in
 [`docs/operations/`](docs/operations/). If `docs/HANDOFF.md` exists in the
 local checkout, continue from its "Next step".
 
-State on 2026-12-26 (`main` = production = `c23fc1a`, PR #61):
+State on 2026-12-26 (application code on `main` and production: `146ff69`,
+PR #66):
 
 - **Storefront:** one offer, Rp150.000 one-time (`TEMURAYA_SINGLE_OFFER=1`).
-  Customers ask through WhatsApp.
+  Customers ask through WhatsApp. The landing opens with the brand and phone
+  previews, then one draggable row of every design with an event filter.
+- **Order terms:** 3 working days from complete data, up to 2 revisions, 50%
+  down payment. They live in `src/lib/marketing/service-terms.ts`. Checkout
+  still charges the full price, so align the two before opening it.
+- **Admin:** full-width workspace. The dashboard lists work by nearest
+  deadline, and every invitation opens on "Ringkasan" with attendance, RSVPs,
+  visits and readiness. Layout rules are in `docs/DESIGN.md` §27a.
 - **Checkout and customer portal:** built and tested on staging, closed in
   production (both return 404). Do not set `TEMURAYA_CHECKOUT` or
   `TEMURAYA_PORTAL` in production without the owner's approval.
@@ -55,7 +63,9 @@ with WhatsApp ordering. Transfer checkout (`/template/[themeSlug]/pesan`) and
 the customer portal (`/portal/pelanggan`) sit behind server flags. Admins still
 edit and publish every invitation; customers manage guests, distribution and
 RSVP only. See
-`docs/superpowers/specs/2026-10-05-temuraya-landing-design.md`.
+`docs/superpowers/specs/2026-12-26-landing-chooser-design.md` for the current
+landing and `2026-10-05-temuraya-landing-design.md` in the same folder for the
+original catalogue.
 
 No customer invitation is live yet. The earlier "Rayhana & Febri" invitation
 and `sample-1..3` were demo data only and were removed from the database on

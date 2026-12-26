@@ -17,9 +17,39 @@ checkout, or invitation themes. Earlier approved theme references follow:
 - `docs/superpowers/specs/2026-10-20-janji-kota-theme-design.md`
 - `docs/superpowers/specs/2026-10-21-benang-sriwijaya-theme-design.md`
 
+Current landing and admin references:
+
+- `docs/superpowers/specs/2026-12-26-landing-chooser-design.md`
+- `docs/superpowers/specs/2026-12-26-admin-workspace-design.md`
+
 ## Checkpoint — 26 December 2026
 
-Production and `main` are at `c23fc1a` (PR #61).
+Application code on `main` and in production is at `146ff69` (PR #66).
+
+- **PR #63, storefront:** brand hero with phone previews, every design in one
+  draggable row, an event filter in `?acara=`, full-width sections and a phone
+  order bar. The catalogue and detail pages share the new cards.
+- **PR #65, order terms:** the owner confirmed 3 working days from complete
+  data, up to 2 revisions, and a 50% down payment with the rest due when the
+  invitation is published. `src/lib/marketing/service-terms.ts` is the only
+  source. The closed checkout still charges the full Rp150.000; decide how the
+  down payment works there before opening it.
+- **PR #64, admin:** full-width pages, work ordered by the nearest deadline, an
+  overview for every invitation, editor sections as tabs, a list-and-form
+  catalogue and order tables. It added no migration.
+- **PR #66, admin polish:** a real `/favicon.ico` (it used to fall through to
+  the invitation page), Geist as the only admin typeface, and a roomier sidebar.
+
+644 tests, lint and a build passed. The admin was checked with sample data from
+320 to 1920 px. Public pages, the demos and the admin sign-in redirect were
+checked in production; the signed-in production admin still needs a look by the
+owner.
+
+**Owner's interface preferences:** full screen width, compact sizes at every
+breakpoint, one or two word buttons, one short sentence of help, and a clickable
+mockup before a layout change.
+
+### Earlier on 26 December (PRs #56 to #61)
 
 - **PR #56:** published invitations send `noindex`, the wish trigger limits
   public wishes, and the publish page warns when an invitation expires before
@@ -31,11 +61,13 @@ Production and `main` are at `c23fc1a` (PR #61).
 - **PRs #58 to #60:** new layouts for Rona Cetak, Janji Kota and Benang
   Sriwijaya. Their specs in `docs/superpowers/specs/` describe each one.
 
-The combined changes passed 637 tests, lint and a build. Each rebuilt theme
+Those changes passed 637 tests, lint and a build. Each rebuilt theme
 passed its 21-page QA matrix. The walkthrough and all eight demos were opened
 in production. Checkout and the portal still return 404.
 
-**Open:** what blocks the paid pilot is unchanged since 30 November. Dependency
+**Open:** the paid pilot still waits on participants, cancellation and refund
+rules, a sender domain with SMTP, and how the down payment fits the checkout.
+Terra Botanica is the last theme on the old layout. Dependency
 patches are pending, and an invitation's expiry cannot be extended from the
 dashboard yet.
 
@@ -503,7 +535,7 @@ in `public/demo/kelir-kencana/`, test `tests/kelir-kencana.test.mjs`.
   Admin login, sidebar and metadata renamed to Temuraya; the "T" monogram
   was replaced by the gapura mark in #24. Pending: buy domain, PDKI
   trademark check.
-- 2026-10-05 admin redesign: the admin shell follows the login page palette
+- 2026-10-05 admin redesign (layout replaced by PR #64, palette kept): the admin shell follows the login page palette
   (forest #1f2b25, paper #f4f5f1, ink #17201b, sage #53634e) through a
   `:root:has([data-admin-theme])` token override in `globals.css`, so shadcn
   components and portals restyle without touching public themes. Dashboard =

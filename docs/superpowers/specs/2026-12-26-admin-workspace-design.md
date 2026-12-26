@@ -1,7 +1,7 @@
 # Admin: area kerja selebar layar
 
 Tanggal: 2026-12-26
-Status: disetujui dan dibangun di branch `feat/admin-workspace-layout`, belum di-merge
+Status: tayang di Production sejak 2026-12-26 (PR #64, dirapikan di PR #66)
 
 ## Tujuan
 
