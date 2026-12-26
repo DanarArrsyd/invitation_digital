@@ -1,7 +1,7 @@
 # Landing dan katalog: brand, lalu desain yang bisa digeser
 
 Tanggal: 2026-12-26
-Status: disetujui dan dibangun di branch `feat/landing-chooser-layout`, belum di-merge
+Status: tayang di Production sejak 2026-12-26 (PR #63, ketentuan pesanan di PR #65)
 
 ## Tujuan
 
@@ -64,9 +64,11 @@ dengan jari. Harga dan WhatsApp pindah ke bar bawah.
 - Lebar 320, 375, 414, 768, 1024, 1366, 1440, dan 1920 tanpa geser samping.
 - Keyboard, fokus, kontras AA, reduced motion, lint, typecheck, dan build.
 
-## Perlu keputusan pemilik
+## Keputusan pemilik
 
-- Lama pengerjaan, jumlah revisi, dan cara bayar yang berlaku. Sebelum ada
-  jawaban, pertanyaan itu tidak ditampilkan di situs.
+- Ketentuan pesanan: 3 hari kerja sejak data lengkap, revisi 2 kali, DP 50%.
+
+## Masih terbuka
+
 - Sampul Janji Kota dan Benang Sriwijaya masih bertema pernikahan, termasuk
   saat dipilih untuk acara lain.

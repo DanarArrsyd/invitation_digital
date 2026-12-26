@@ -614,25 +614,28 @@ Publish
 Inside invitation edit header:
 
 ```text
-Invitation Name
-Status
-[Save Draft] [Preview] [Publish]
+Invitation Name · event date
+Status  [Pratinjau] [Terbitkan]
+Ringkasan | Umum | Mempelai | Acara | ... | Terbit
 ```
+
+`/admin/invitations/[id]` opens on `overview` ("Ringkasan"), which monitors
+RSVPs, wishes, visits and readiness.
 
 ---
 
 ## 14. Admin Navigation
 
-MVP sidebar:
+Sidebar:
 
 ```text
 Dashboard
-Invitations
-Themes
-Settings
+Undangan
+Pesanan   (only while checkout is enabled)
+Situs: Katalog, Paket (hidden with the single offer), Kontak
 ```
 
-RSVP, wishes, guests, and analytics live under each invitation detail.
+RSVP, wishes, guests, and analytics live in tabs under each invitation.
 
 Avoid a crowded global sidebar.
 

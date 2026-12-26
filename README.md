@@ -12,11 +12,12 @@ presentasi dan bagian yang sesuai desainnya.
 
 | Area | Status |
 | --- | --- |
-| Kode aplikasi | `main` dan Production berada di `c23fc1a` ([PR #61](https://github.com/DanarArrsyd/invitation_digital/pull/61)). |
-| Storefront | Landing baru dengan judul “Bagikan undangan. Pantau siapa yang hadir.” dan satu harga Rp150.000 tampil di Production. Katalog, detail desain, dan demo tersedia. |
+| Kode aplikasi | `main` dan Production berada di `146ff69` ([PR #66](https://github.com/DanarArrsyd/invitation_digital/pull/66)). |
+| Storefront | Landing dengan pembuka brand, deretan desain yang bisa digeser, dan satu harga Rp150.000 tampil di Production. Ketentuan: 3 hari kerja, revisi 2 kali, DP 50%. |
+| Admin | Dashboard urut tenggat, Ringkasan untuk memantau tiap undangan, editor dengan tab, katalog, dan pesanan. |
 | Checkout dan portal | Terimplementasi dan diuji di staging. Kedua rute mengembalikan HTTP 404 di Production sesuai persetujuan rollout awal. |
 | Database | Sembilan migrasi restrukturisasi sudah diterapkan ke Production. Ledger Production berisi 46 migrasi dan satu operator terkonfirmasi memiliki role admin Temuraya. |
-| Verifikasi | 637 tes, lint, typecheck, build, dan Vercel Preview lulus pada kandidat rilis. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Login operator dengan akun asli masih menunggu verifikasi browser. |
+| Verifikasi | 644 tes, lint, typecheck, build, dan Vercel Preview lulus. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Admin Production setelah login masih menunggu konfirmasi pemilik. |
 
 ## Lanjut dari sini
 
@@ -24,7 +25,7 @@ presentasi dan bagian yang sesuai desainnya.
    [checkpoint Project Memory](docs/PROJECT_MEMORY.md#checkpoint--26-december-2026).
 2. Verifikasi login operator Production melalui browser sebelum mengatur
    rekening bisnis atau mengubah flag checkout.
-3. Konfirmasi peserta, cakupan layanan, ketentuan pembatalan dan refund,
+3. Konfirmasi peserta, ketentuan pembatalan dan refund, penerapan DP di checkout,
    serta SMTP produksi sebelum membuka pilot berbayar. Gunakan
    [runbook checkout](docs/operations/checkout.md) dan
    [runbook portal](docs/operations/customer-portal.md).
