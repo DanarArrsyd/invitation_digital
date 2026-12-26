@@ -8,14 +8,18 @@ The latest checkpoint and full history live in
 [`docs/operations/`](docs/operations/). If `docs/HANDOFF.md` exists in the
 local checkout, continue from its "Next step".
 
-State on 2026-12-25 (`main` = production = `785ad59`, PR #54):
+State on 2026-12-26 (`main` = production = `c23fc1a`, PR #61):
 
 - **Storefront:** one offer, Rp150.000 one-time (`TEMURAYA_SINGLE_OFFER=1`).
   Customers ask through WhatsApp.
 - **Checkout and customer portal:** built and tested on staging, closed in
   production (both return 404). Do not set `TEMURAYA_CHECKOUT` or
   `TEMURAYA_PORTAL` in production without the owner's approval.
-- **Themes:** 8 registered, each with a catalogue row and demo.
+- **Walkthrough:** `/simulasi` shows the order journey with fixed sample data.
+  It is `noindex`, writes nothing and is not linked from the public site.
+- **Themes:** 8 registered, each with a catalogue row and demo. Rona Cetak,
+  Janji Kota and Benang Sriwijaya got their own layouts in December 2026.
+  Terra Botanica still uses the older shared section skeleton.
 - **Database:** migrations in this folder and the production ledger have
   different version numbers. Never push the whole folder to production; see
   the checkpoint in `docs/PROJECT_MEMORY.md`.
@@ -36,8 +40,8 @@ This repository contains a reusable digital invitation platform.
 Brand name: **Temuraya** ("temu raya", a big gathering worth celebrating),
 decided 2026-10-05. It covers every event type (weddings, birthdays,
 aqiqah, graduations, reunions, corporate events), so never brand it as
-wedding-only. Target domains: `temuraya.com` (available on 2026-10-05,
-not yet purchased) and `temuraya.id` (check with a PANDI registrar).
+wedding-only. Target domains: `temuraya.com` and `temuraya.id`. Both were
+already registered on 2026-12-25; confirm who owns them before using either.
 Trademark check at PDKI is still pending. The admin UI (login, sidebar,
 metadata) already uses "Temuraya" with the gapura mark
 (`src/components/brand/temuraya-mark.tsx`, a double arch framing a T).

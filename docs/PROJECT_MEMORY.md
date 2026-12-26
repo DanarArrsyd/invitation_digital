@@ -1,6 +1,6 @@
 # Project Memory
 
-Last updated: 25 December 2026 (Asia/Jakarta)
+Last updated: 26 December 2026 (Asia/Jakarta)
 
 ## Purpose
 
@@ -16,6 +16,28 @@ checkout, or invitation themes. Earlier approved theme references follow:
 - `docs/superpowers/plans/2026-10-01-cobalt-riviera-theme.md`
 - `docs/superpowers/specs/2026-10-20-janji-kota-theme-design.md`
 - `docs/superpowers/specs/2026-10-21-benang-sriwijaya-theme-design.md`
+
+## Checkpoint — 26 December 2026
+
+Production and `main` are at `c23fc1a` (PR #61).
+
+- **PR #56:** published invitations send `noindex`, the wish trigger limits
+  public wishes, and the publish page warns when an invitation expires before
+  its last event. Migration `20261225000001_wish_rate_limit` is in the
+  production ledger as `20261225101926`, which now has 46 entries. Staging was
+  paused and does not have it yet.
+- **PRs #57 and #61:** `/simulasi`, a clickable order walkthrough with sample
+  data. QRIS, virtual accounts and the order status page shown there are plans.
+- **PRs #58 to #60:** new layouts for Rona Cetak, Janji Kota and Benang
+  Sriwijaya. Their specs in `docs/superpowers/specs/` describe each one.
+
+The combined changes passed 637 tests, lint and a build. Each rebuilt theme
+passed its 21-page QA matrix. The walkthrough and all eight demos were opened
+in production. Checkout and the portal still return 404.
+
+**Open:** what blocks the paid pilot is unchanged since 30 November. Dependency
+patches are pending, and an invitation's expiry cannot be extended from the
+dashboard yet.
 
 ## Checkpoint — 25 December 2026
 
