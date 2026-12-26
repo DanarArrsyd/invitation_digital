@@ -1,7 +1,9 @@
 import Image from "next/image";
 
 import { PhoneMockup } from "@/components/marketing/phone-mockup";
-import { SINGLE_OFFER_INQUIRY, SINGLE_OFFER_PRICE } from "@/lib/marketing/single-offer";
+import { formatRupiah } from "@/lib/marketing/price";
+import { SERVICE_TERMS } from "@/lib/marketing/service-terms";
+import { SINGLE_OFFER_INQUIRY, SINGLE_OFFER_PRICE, SINGLE_OFFER_PRICE_IDR } from "@/lib/marketing/single-offer";
 import type { MarketingTemplate, SiteSettings } from "@/server/marketing/queries";
 
 import { DesignRail } from "./design-rail";
@@ -33,6 +35,8 @@ const guestView = [
   { title: "Galeri, musik, dan ucapan", text: "Musik baru diputar setelah undangan dibuka." },
 ];
 
+const downPayment = formatRupiah((SINGLE_OFFER_PRICE_IDR * SERVICE_TERMS.downPaymentPercent) / 100);
+
 /** `preview` describes ordering through the customer portal, which is closed in production. */
 function buildCopy(preview: boolean) {
   return {
@@ -40,7 +44,7 @@ function buildCopy(preview: boolean) {
       { title: "Pilih", customer: "Coba demo dan tentukan desain.", temuraya: "Menjawab pertanyaanmu lewat WhatsApp." },
       {
         title: "Siapkan",
-        customer: preview ? "Bayar pesanan, lalu kirim data acara dan foto." : "Kirim data acara dan foto, lalu sepakati pembayaran.",
+        customer: preview ? "Bayar pesanan, lalu kirim data acara dan foto." : `Kirim data acara dan foto, lalu bayar DP ${SERVICE_TERMS.downPaymentPercent}%.`,
         temuraya: "Menyusun undangan sesuai data yang kamu kirim.",
       },
       { title: "Periksa", customer: "Cek nama, jam, alamat, dan foto.", temuraya: "Menerbitkan undangan setelah kamu setuju." },
@@ -51,6 +55,15 @@ function buildCopy(preview: boolean) {
       },
     ],
     questions: [
+      {
+        question: "Berapa lama pengerjaannya?",
+        answer: `${SERVICE_TERMS.workingDays} hari kerja sejak datamu lengkap, termasuk revisi hingga ${SERVICE_TERMS.revisions} kali.`,
+      },
+      // The portal checkout takes the full amount up front, so its preview leaves the down payment out.
+      ...(preview ? [] : [{
+        question: "Bagaimana cara bayarnya?",
+        answer: `DP ${SERVICE_TERMS.downPaymentPercent}% (${downPayment}) di awal, sisanya saat undangan terbit. Totalnya ${SINGLE_OFFER_PRICE}.`,
+      }]),
       { question: "Berapa lama undangan bisa dibuka?", answer: "Undangan aktif selama 3 bulan sejak diterbitkan." },
       {
         question: "Kalau jam atau lokasi berubah setelah terbit?",
