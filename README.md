@@ -8,20 +8,20 @@ presentasi dan bagian yang sesuai desainnya.
 
 [Temuraya Production](https://invitation-digital-delta.vercel.app)
 
-## Status per 25 Desember 2026
+## Status per 26 Desember 2026
 
 | Area | Status |
 | --- | --- |
-| Kode aplikasi | `main` dan Production berada di `785ad59` ([PR #54](https://github.com/DanarArrsyd/invitation_digital/pull/54)). |
+| Kode aplikasi | `main` dan Production berada di `c23fc1a` ([PR #61](https://github.com/DanarArrsyd/invitation_digital/pull/61)). |
 | Storefront | Landing baru dengan judul “Bagikan undangan. Pantau siapa yang hadir.” dan satu harga Rp150.000 tampil di Production. Katalog, detail desain, dan demo tersedia. |
 | Checkout dan portal | Terimplementasi dan diuji di staging. Kedua rute mengembalikan HTTP 404 di Production sesuai persetujuan rollout awal. |
-| Database | Sembilan migrasi restrukturisasi sudah diterapkan ke Production. Ledger Production berisi 45 migrasi dan satu operator terkonfirmasi memiliki role admin Temuraya. |
-| Verifikasi | 615 tes, lint, typecheck, build, dan Vercel Preview lulus pada kandidat rilis. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Login operator dengan akun asli masih menunggu verifikasi browser. |
+| Database | Sembilan migrasi restrukturisasi sudah diterapkan ke Production. Ledger Production berisi 46 migrasi dan satu operator terkonfirmasi memiliki role admin Temuraya. |
+| Verifikasi | 637 tes, lint, typecheck, build, dan Vercel Preview lulus pada kandidat rilis. Landing, katalog, halaman login admin, dan demo lulus smoke test Production. Login operator dengan akun asli masih menunggu verifikasi browser. |
 
 ## Lanjut dari sini
 
 1. Baca [aturan Claude](CLAUDE.md), [aturan agen](AGENTS.md), dan
-   [checkpoint Project Memory](docs/PROJECT_MEMORY.md#checkpoint--25-december-2026).
+   [checkpoint Project Memory](docs/PROJECT_MEMORY.md#checkpoint--26-december-2026).
 2. Verifikasi login operator Production melalui browser sebelum mengatur
    rekening bisnis atau mengubah flag checkout.
 3. Konfirmasi peserta, cakupan layanan, ketentuan pembatalan dan refund,
